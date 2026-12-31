@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic'
 import { useRef } from 'react'
 import { ArrowUpRight, RotateCcw, Settings, X } from 'lucide-react'
 import type { Profile, Project } from '@/data/portfolio'
+import type { Inventory } from '@/data/github'
+import { Repositories } from './sections/repositories'
 import { ordinal, qualityLevels, realms, type Quality } from '@/data/realms'
 import { useRealm } from './realm-provider'
 import { RealmLink } from './navigation'
@@ -55,16 +57,17 @@ function RealmMenu() {
   )
 }
 
-export function Overlays({ profile, projects }: { profile: Profile; projects: Project[] }) {
+export function Overlays({ profile, projects, github }: { profile: Profile; projects: Project[]; github: Inventory }) {
   const { panel, open } = useRealm()
   const input = useRef<HTMLInputElement>(null)
   const kind = typeof panel === 'object' ? 'project' : panel
   return (
     <Dialog open={!!panel} onOpenChange={(value) => { if (!value) open(null) }}>
       <DialogContent data-panel={kind} data-lenis-prevent className="realm-dialog" showCloseButton={false}
-        initialFocus={panel === 'terminal' ? input : undefined}>
+        initialFocus={panel === 'terminal' || panel === 'repositories' ? input : undefined}>
         <DialogClose className="dismiss" aria-label="Close"><X aria-hidden="true" size={21} strokeWidth={1.6} /></DialogClose>
         {panel === 'terminal' && <AroraOS input={input} profile={profile} />}
+        {panel === 'repositories' && <Repositories input={input} github={github} profileUrl={profile.github} projects={projects} />}
         {panel === 'settings' && <Preferences />}
         {panel === 'menu' && <RealmMenu />}
         {panel === 'laboratory' && <Laboratory />}
