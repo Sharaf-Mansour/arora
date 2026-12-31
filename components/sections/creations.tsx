@@ -1,14 +1,14 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
 import type { Project } from '@/data/portfolio'
 import { ordinal } from '@/data/realms'
 import { useRealm } from '@/components/realm-provider'
 import { ProjectRelic } from '@/components/cinematic/project-relic'
 import { RealmHeading } from './realm-heading'
 
-export function Creations({ projects }: { projects: Project[] }) {
+export function Creations({ projects, repoCount }: { projects: Project[]; repoCount: number }) {
   const [anchor, setAnchor] = useState(0)
   const [columns, setColumns] = useState(3)
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -22,7 +22,16 @@ export function Creations({ projects }: { projects: Project[] }) {
     window.addEventListener('resize', measure)
     return () => window.removeEventListener('resize', measure)
   }, [])
-  if (!projects.length) return null
+  const browse = (
+    <button className="script-link" type="button" aria-haspopup="dialog" onClick={() => open('repositories')}>
+      <Search size={16} aria-hidden="true" /> Browse {repoCount} public repositories
+    </button>
+  )
+  if (!projects.length) return (
+    <section id="creations" className="realm creations" tabIndex={-1}>
+      <div className="realm-inner"><RealmHeading id="creations" caption="Public GitHub" />{browse}</div>
+    </section>
+  )
   const pages = Math.ceil(projects.length / columns)
   const pageFor = (index: number) => Math.min(Math.floor(index / columns), pages - 1)
   const page = pageFor(anchor)
@@ -36,7 +45,7 @@ export function Creations({ projects }: { projects: Project[] }) {
     <section id="creations" className="realm creations" aria-labelledby="creations-title" aria-roledescription="carousel" tabIndex={-1}>
       <div className="realm-inner">
         <div className="creation-top">
-          <RealmHeading id="creations" caption="Project multiverse" />
+          <RealmHeading id="creations" caption="Selected public repositories" />
           <div className="gallery-controls">
             <p aria-live="polite" className="micro"><span>{ordinal(first+1)}{last>first+1 && `–${ordinal(last)}`}</span> / {ordinal(projects.length)}</p>
             <button type="button" aria-label="Previous projects" onClick={() => shift(-1)}><ArrowLeft size={22} strokeWidth={1.5} aria-hidden="true" /></button>
@@ -71,6 +80,7 @@ export function Creations({ projects }: { projects: Project[] }) {
             ))}
           </div>
         </div>
+        <div className="browse-repos">{browse}</div>
       </div>
     </section>
   )
