@@ -10,7 +10,7 @@ import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 const commands = {
   help: 'List commands', whoami: 'Read the architect’s profile', skills: 'Explore the Arsenal',
   experience: 'Read the Chronicle', projects: 'Browse the Creations', achievements: 'Visit the Monument',
-  github: 'Open GitHub profile', contact: 'Go to the Portal', clear: 'Clear the terminal',
+  github: 'Open GitHub profile', repos: 'Search public repositories', contact: 'Go to the Portal', clear: 'Clear the terminal',
   theme: 'Switch visual mode', awaken: 'Invoke the alternative realm', lab: 'Enter the Laboratory',
 }
 const destinations = { skills: 'arsenal', experience: 'chronicle', projects: 'creations', achievements: 'monument', contact: 'portal' } as const
@@ -37,7 +37,8 @@ export function AroraOS({ profile, input }: { profile: Profile; input: RefObject
     switch (command) {
       case 'clear': setLines([]); break
       case 'help': print(names.join('  /  ')); break
-      case 'whoami': print(`${profile.title} — ${profile.alias}\n${profile.role} at ${profile.organization}. Founder of ${profile.venture}. ${profile.otherRole}.\n${profile.bio}`); break
+      case 'whoami': print(`${profile.title} — ${profile.alias}\n${profile.leadership}\n${profile.bio}`); break
+      case 'repos': open('repositories'); break
       case 'github':
         print(profile.github)
         window.open(profile.github, '_blank', 'noopener,noreferrer')
