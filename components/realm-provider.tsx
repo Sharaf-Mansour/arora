@@ -6,7 +6,7 @@ import type { Detail, Quality, RealmId } from '@/data/realms'
 import { useDirector } from '@/hooks/use-director'
 import { Soundscape, type Cue } from '@/lib/soundscape'
 
-type Panel = 'menu' | 'settings' | 'terminal' | 'laboratory' | { project: string } | null
+type Panel = 'menu' | 'settings' | 'terminal' | 'laboratory' | 'repositories' | { project: string } | null
 interface RealmState {
   panel: Panel
   open: (panel: Panel) => void
