@@ -15,7 +15,7 @@ const space = localFont({
 export async function generateMetadata(): Promise<Metadata> {
   const p = await getProfile()
   const title = `${p.alias.toUpperCase()} — ${p.epithet} | ${p.title}`
-  const description = `${p.title}, ${p.role} at ${p.organization} and founder of ${p.venture}. Explore his career, software projects, and interactive engineering laboratory.`
+  const description = `${p.title}, ${p.role} at ${p.organization}. Explore his work in radiation medicine, software architecture and public GitHub projects.`
   const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
   return {
     metadataBase: new URL(domain ? `https://${domain}` : 'http://localhost:3000'),
