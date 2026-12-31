@@ -26,15 +26,20 @@ export function CaseStudy({ projects, slug }: { projects: Project[]; slug: strin
         <p className="eyebrow">{project.phase}</p>
         <DialogTitle>{project.title}</DialogTitle>
         <DialogDescription>{project.overview}</DialogDescription>
-        {[["The problem",project.problem],["Technical approach",project.approach],["Technology stack",project.stack.join(' · ') || 'Not publicly disclosed.'],["Verified outcome",project.outcome]].map(([heading,copy]) => (
+        {[["The problem",project.problem],["Technical approach",project.approach],["Technology stack",project.stack.join(' · ')],["Result",project.outcome]].map(([heading,copy]) => (
           <div className="case-detail" key={heading}>
             <h3>{heading}</h3>
             <p>{copy}</p>
           </div>
         ))}
-        {project.link && <a className="script-link" href={project.link} target="_blank" rel="noopener noreferrer">
-          {project.linkTitle || 'Open website'} <ArrowUpRight size={18} aria-hidden="true" />
-        </a>}
+        <div className="case-links">
+          <a className="script-link" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
+            View repository <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
+          {project.link && <a className="script-link" href={project.link} target="_blank" rel="noopener noreferrer">
+            {project.linkTitle || 'Open website'} <ArrowUpRight size={18} aria-hidden="true" />
+          </a>}
+        </div>
       </article>
     </div>
   )
