@@ -71,7 +71,34 @@
 .case-detail { margin-top: 1.55rem; }
 .case-detail h3 { font-size: .875rem; font-weight: 500; color: var(--light-gold); text-transform: uppercase; letter-spacing: .12em; }
 .case-detail p { font-size: 1rem; line-height: 1.55; margin-top: .45rem; color: var(--copy); }
-.case-text a { margin-top: 1.4rem; }
+.case-links { display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; margin-top: 1.4rem; }
+
+.realm-dialog[data-panel='repositories'] { width: min(92vw, 48rem); }
+.repository-index { padding: clamp(1.2rem, 3vw, 2.4rem); }
+.repository-filters { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .7rem; margin-top: 1.5rem; }
+.repository-filters label { display: flex; align-items: center; gap: .65rem; }
+.repository-filters input { width: 100%; min-width: 0; }
+.repository-filters select, .repository-filters label {
+  background: var(--obsidian); border: 1px solid var(--input); padding: .55rem .7rem; min-height: 44px; min-width: 0;
+}
+.repository-summary, .repository-rows li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
+.repository-summary, .repository-rows small { color: var(--muted-foreground); font-size: .9rem; }
+.repository-summary { margin: 1rem 0 .6rem; }
+.repository-rows { height: min(48dvh, 28rem); overflow: auto; overscroll-behavior: contain; }
+.repository-rows li { padding: .8rem .5rem .8rem 0; border-top: 1px solid var(--border); }
+.repository-rows a { overflow-wrap: anywhere; }
+.repository-rows a svg { display: inline; color: var(--gold); }
+.repository-rows small { display: flex; flex-wrap: wrap; gap: 0 .65rem; margin-top: .2rem; }
+.repository-rows time { white-space: nowrap; }
+.repository-rows button, .repository-summary a { flex: none; color: var(--light-gold); }
+.repository-rows button { min-height: 44px; font-size: .9rem; }
+.repository-index a:hover, .repository-rows button:hover { text-decoration: underline; }
+@media (max-width: 679px) {
+  .repository-filters { grid-template-columns: 1fr 1fr; margin-top: 1rem; }
+  .repository-filters select { padding-inline: .4rem; font-size: .9rem; }
+  .repository-filters label { grid-column: 1 / -1; }
+  .repository-rows { height: clamp(8rem, 87dvh - 19rem, 22rem); }
+}
 
 .laboratory [data-slot='toggle-group'] { margin-block: 1.5rem; }
 .experiment { display: grid; grid-template-columns: minmax(0,1fr) 15rem; gap: 2rem; }
