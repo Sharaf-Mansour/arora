@@ -16,7 +16,6 @@ export function Gamer({ profile }: { profile: Profile }) {
   const [selected, setSelected] = useState(0)
   const { cue } = useRealm()
   const talent = profile.talents[selected]
-  const hours = profile.achievements.find((row) => row.context.includes('Dota 2'))
   if (!talent) return null
   return (
     <section id="gamer" tabIndex={-1} className="realm gamer" aria-labelledby="gamer-title">
@@ -26,8 +25,9 @@ export function Gamer({ profile }: { profile: Profile }) {
       <div className="realm-inner gamer-layout">
         <div>
           <RealmHeading id="gamer" caption="Competitive instinct" />
-          <p className="hours"><Swords size={22} aria-hidden="true" /> Dota 2 {hours && `· ≈ ${hours.value.toLocaleString('en-US')} hours`}</p>
+          <p className="hours"><Swords size={22} aria-hidden="true" /> Dota 2</p>
           <p className="prose-copy">{profile.gamer}</p>
+          <a className="script-link mt-4" href={profile.gamerSource} target="_blank" rel="noopener noreferrer">Gaming and code on LinkedIn ↗</a>
         </div>
         <div className="talent-tree" role="group" aria-label="Explore competitive talents">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
