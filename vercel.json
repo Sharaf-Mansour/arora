@@ -2,6 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "bunVersion": "1.4.x",
-  "installCommand": "bunx bun@latest install --frozen-lockfile",
-  "buildCommand": "bunx bun@latest run build"
+  "installCommand": "bun i",
+  "buildCommand": "bun run build"
 }
