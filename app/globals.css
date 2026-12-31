@@ -1,0 +1,129 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+@import 'lenis/dist/lenis.css';
+@import './throne.css';
+@import './realms.css';
+@import './overlays.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--space), Arial, sans-serif;
+  --font-serif: var(--cinzel), Georgia, serif;
+  --font-mono: var(--space), monospace;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-accent-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-secondary: var(--obsidian);
+  --color-primary-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-destructive: var(--imperial);
+  --color-popover-foreground: var(--foreground);
+  --color-popover: var(--obsidian);
+  --color-card-foreground: var(--foreground);
+  --color-card: var(--obsidian);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --color-ember: var(--ember);
+  --color-gold: var(--gold);
+  --color-flare: var(--flare);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+:root {
+  color-scheme: dark;
+  --background: #030303;
+  --obsidian: #09090b;
+  --blood: #8b0000;
+  --imperial: #b11226;
+  --ember: #ff3b24;
+  --gold: #b89b72;
+  --muted-foreground: #a1a1aa;
+  --foreground: #e8e3dc;
+  --primary: var(--imperial);
+  --flare: color-mix(in srgb, var(--ember) 64%, var(--imperial));
+  --light-gold: color-mix(in srgb, var(--gold) 73%, var(--foreground));
+  --copy: color-mix(in srgb, var(--foreground) 63%, var(--muted-foreground));
+  --accent: color-mix(in srgb, var(--imperial) 20%, var(--obsidian));
+  --muted: color-mix(in srgb, var(--foreground) 10%, var(--obsidian));
+  --ring: var(--light-gold);
+  --input: color-mix(in srgb, var(--foreground) 28%, transparent);
+  --border: color-mix(in srgb, var(--foreground) 16%, transparent);
+  --radius: 2px;
+  --frame: clamp(1.25rem, 4.6vw, 6rem);
+  --gutter: clamp(1.25rem, 7.5vw, 10rem);
+  --mast: clamp(4.5rem, 10svh, 6.5rem);
+  --display: var(--cinzel), Georgia, serif;
+}
+
+:root[data-abyss] {
+  --imperial: #8b0000;
+  --blood: color-mix(in srgb, #8b0000 60%, var(--background));
+  --gold: color-mix(in srgb, var(--ember) 60%, var(--foreground));
+  --flare: color-mix(in srgb, #b11226 78%, var(--foreground));
+  --obsidian: color-mix(in srgb, var(--blood) 12%, var(--background));
+}
+
+@layer base {
+  * { @apply border-border outline-ring; }
+  body { line-height: 1.55; overflow-x: clip; }
+  svg { flex: none; }
+  button:not(:disabled), a, summary { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button, a { touch-action: manipulation; }
+  :focus-visible { outline: 2px solid var(--light-gold); outline-offset: 5px; }
+  section:focus, main:focus { outline: none; }
+  ::selection { background: var(--blood); color: var(--foreground); }
+  html { scrollbar-width: thin; scrollbar-color: var(--blood) var(--background); }
+  .font-mono { font-variant-numeric: tabular-nums; letter-spacing: .045em; }
+}
+
+.skip-link { position: fixed; top: -10rem; left: 1rem; z-index: 100; padding: .8rem 1rem; background: var(--blood); color: var(--foreground); }
+.skip-link:focus { top: 1rem; }
+
+.engraved {
+  font-family: var(--display);
+  font-weight: 560;
+  text-transform: uppercase;
+  color: var(--foreground);
+  line-height: 1.06;
+  text-wrap: balance;
+}
+
+@supports (background-clip: text) {
+  .engraved {
+    background-image: linear-gradient(176deg, color-mix(in srgb, var(--foreground) 16%, transparent) 8%, transparent 47%, color-mix(in srgb, var(--gold) 27%, transparent)), url('/realms/metal.webp');
+    background-size: cover, 500px auto;
+    background-clip: text;
+    color: transparent;
+    filter: sepia(.16) brightness(1.1);
+  }
+}
+
+.eyebrow, .micro {
+  font-size: .875rem;
+  font-weight: 500;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  line-height: 1.45;
+}
+.eyebrow { color: var(--light-gold); }
+.micro { color: var(--muted-foreground); letter-spacing: .1em; }
+.brand-mark { flex: none; display: block; aspect-ratio: 64 / 72; mask: url('/icon.svg') center / contain no-repeat; background: linear-gradient(165deg, var(--ember), var(--imperial) 52%, var(--flare)); }
+
+@media (max-width: 800px) {
+  :root { --gutter: 6vw; --mast: 4.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not([data-motion='full']) *, html:not([data-motion='full']) *::before, html:not([data-motion='full']) *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+html[data-motion='reduced'] *, html[data-motion='reduced'] *::before, html[data-motion='reduced'] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+@media (forced-colors: active) { .engraved { color: CanvasText; background: none; filter: none; } }
