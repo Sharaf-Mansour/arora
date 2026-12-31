@@ -16,7 +16,8 @@ export function Portal({ profile }: { profile: Profile }) {
         <h2 className="engraved font-serif" id="portal-title" data-reveal>The next reality has yet to be built.</h2>
         <p className="prose-copy" data-reveal>Let us create something that does not exist yet.</p>
         <nav className="contact-links" aria-label="Contact" data-reveal>
-          {[[profile.github,'GitHub'],[profile.linkedin,'LinkedIn'],[profile.company,profile.venture]].map(([href, label]) => (
+          {[[profile.github,'GitHub'],[profile.linkedin,'LinkedIn'],[profile.employerUrl,profile.organization],
+            [profile.company,profile.venture],[profile.partnerUrl,profile.partner]].map(([href, label]) => (
             <a className="script-link" key={href} href={href} target="_blank" rel="noopener noreferrer" onClick={() => cue('portal')}>
               {label} <ArrowUpRight size={18} aria-hidden="true" />
             </a>
