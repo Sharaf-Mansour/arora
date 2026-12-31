@@ -26,6 +26,7 @@
 .chapter-list button { position: relative; display: flex; align-items: center; text-align: left; font-family: var(--display); font-size: clamp(1.02rem, 1.6vw, 1.8rem); min-height: 4rem; font-weight: 500; text-transform: uppercase; color: var(--muted-foreground); transition: color .35s; }
 .chapter-list i { display: block; position: relative; margin: 0 2rem 0 4px; width: 9px; height: 9px; border: 1px solid currentColor; rotate: 45deg; background: var(--background); }
 .chapter-list .roman { min-width: 2.75rem; font-size: .95rem; color: var(--gold); }
+.chapter-name small { display: block; font: 400 .9rem/1.4 var(--space),sans-serif; color: var(--copy); text-transform: none; }
 .chapter-list button:hover, .chapter-list button[aria-pressed='true'] { color: var(--foreground); }
 .chapter-list button[aria-pressed='true'] i { background: var(--flare); border-color: var(--flare); box-shadow: 0 0 16px var(--imperial); }
 .chapter-list button[aria-pressed='true'] i::after { position: absolute; content: ''; inset: -6px; border: 1px solid var(--imperial); }
@@ -37,6 +38,9 @@
 .record-role span::before { content: ' / '; margin-inline: .8rem; color: var(--muted-foreground); }
 .record .prose-copy { margin-top: 1rem; }
 .record-actions { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 1rem; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; }
+.chapter-links li:has(span) { flex-basis: 100%; display: grid; grid-template-columns: 9rem 1fr; align-items: center; }
+.chapter-links span { font-size: .96rem; line-height: 1.45; color: var(--copy); }
 
 .arsenal { background: linear-gradient(var(--background),var(--obsidian),var(--background)); color: var(--foreground); }
 .arsenal-layout { display: grid; grid-template-columns: 1.18fr .82fr; align-items: center; gap: 7vw; margin-top: 2rem; }
@@ -87,6 +91,8 @@
 .project-title { font-size: clamp(1.45rem, 2.3vw, 2.65rem); font-weight: 530; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
 .door-label .script-link { margin-top: .4rem; }
 .door button:hover .script-link { color: var(--foreground); }
+.browse-repos { text-align: center; margin-top: 1.75rem; }
+.browse-repos button { border-bottom: 1px solid var(--gold); }
 
 .monument { background: linear-gradient(to bottom,var(--background), var(--obsidian) 70%,var(--background)); color: var(--foreground); }
 .monument::before { content: ''; position: absolute; inset: 0; background: url('/realms/metal.webp') center/580px auto; opacity: .065; z-index: -1; mix-blend-mode: overlay; }
@@ -167,7 +173,7 @@
   .chapter-list li:not(:last-child)::before { top: 43px; height: 1px; width: 100%; left: 50%; }
   .chapter-list button { flex-direction: column-reverse; gap: .8rem; justify-content: start; align-items: center; text-align: center; width: 100%; min-height: 3.5rem; }
   .chapter-list .chapter-name { display: none; }
-  .chapter-list .roman { font-size: 1.06rem; }
+  .chapter-list .roman { font-size: clamp(.85rem, 4vw, 1.06rem); }
   .chapter-list i { margin: 0; }
   .record-landscape { inset: 8rem 0 0; }
   .chapter-camera { bottom: auto; height: 62%; }
@@ -195,6 +201,9 @@
   .contact-links { gap: .3rem 1.3rem; }
 }
 @media (max-width: 679px) {
+  .chapter-links li:has(span) { display: block; }
+  .chapter-links span { display: block; }
+  .browse-repos button { font-size: .8rem; letter-spacing: .05em; }
   .creation-top { flex-direction: column; gap: 1.5rem; align-items: start; }
   .gallery-controls { width: 100%; }
   .creation-top .gallery-controls .micro { flex: 1; }
@@ -205,7 +214,7 @@
   .door-label .micro { font-size: .875rem; }
   .project-title { font-size: 1.6rem; }
   .tally-band .eyebrow { gap: .85rem; }
-  .tally-band .tally { font-size: clamp(2.1rem,10vw,3rem); }
+  .tally-band .tally { font-size: clamp(1.9rem,9.5vw,3rem); }
   .tally-band small { max-width: 17ch; }
   .tally-band li, .tally-band a { font-size: .95rem; }
   .star-chart { aspect-ratio: .88; width: min(94%,25rem); }
