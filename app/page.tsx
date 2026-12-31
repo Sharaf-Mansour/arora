@@ -15,17 +15,23 @@ import { getPortfolio } from '@/data/portfolio'
 export const revalidate = 21600
 
 export default async function Page() {
-  const { profile, chapters, domains, projects, repoCount } = await getPortfolio()
+  const { profile, chapters, domains, projects, github, snapshot } = await getPortfolio()
   const employer = { '@type': 'Organization', name: profile.organization, url: profile.employerUrl }
   const venture = { '@type': 'Organization', name: profile.venture, url: profile.company }
+  const partner = { '@type': 'Organization', name: profile.partner, url: profile.partnerUrl }
+  const person = { '@type': 'Person', name: profile.title }
   const structured = {
     '@context': 'https://schema.org',
     '@graph': [{
       '@type': 'Person', name: profile.title, alternateName: profile.alias,
       jobTitle: profile.role, description: profile.bio, worksFor: employer,
-      sameAs: [profile.github, profile.linkedin], affiliation: venture,
+      sameAs: [profile.github, profile.linkedin], affiliation: [venture, partner],
       knowsAbout: domains.map(({ title }) => title),
-    }, employer, { ...venture, founder: { '@type': 'Person', name: profile.title } }],
+    }, employer, { ...venture, founder: person }, { ...partner, founder: person },
+    ...projects.map(project => ({
+      '@type': 'SoftwareSourceCode', name: project.title, codeRepository: project.repositoryUrl,
+      description: project.overview, author: person,
+    }))],
   }
   return (
     <>
@@ -38,13 +44,13 @@ export default async function Page() {
           <Throne profile={profile} />
           <Chronicle chapters={chapters} projects={projects} />
           <Arsenal domains={domains} projects={projects} />
-          <Creations projects={projects} />
-          <Monument profile={profile} repoCount={repoCount} />
+          <Creations projects={projects} repoCount={github.repositories.length} />
+          <Monument profile={profile} github={github} snapshot={snapshot} />
           <Mind profile={profile} />
           <Gamer profile={profile} />
           <Portal profile={profile} />
         </main>
-        <Overlays profile={profile} projects={projects} />
+        <Overlays profile={profile} projects={projects} github={github} />
       </RealmProvider>
     </>
   )
