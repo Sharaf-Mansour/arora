@@ -12,12 +12,12 @@ export function Mind({ profile }: { profile: Profile }) {
             <Image src="/realms/mind.webp" alt="" fill unoptimized className="object-cover" data-camera />
           </div>
           <h3 className="font-serif">{profile.title}</h3>
-          <p className="prose-copy">{profile.role} at {profile.organization}. Founder of {profile.venture}. {profile.otherRole}.</p>
+          <p className="prose-copy">{profile.leadership}</p>
           <p className="prose-copy">{profile.bio}</p>
         </div>
         <div className="manifesto">
           {profile.manifesto.map((line) => <p key={line} data-reveal className="text-pretty">{line}</p>)}
-          <p className="eyebrow" data-reveal>{profile.philosophy[1]}</p>
+          <p className="eyebrow" data-reveal>{profile.philosophy}</p>
         </div>
       </div>
     </section>
