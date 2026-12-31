@@ -17,7 +17,7 @@ Open `http://localhost:3000`. The Next.js scripts run under Bun. Commit [bun.loc
 
 Import the project root into Vercel with the Next.js preset. [vercel.json](vercel.json) uses `bun@latest` for frozen installs and builds. Vercel manages the Functions runtime separately: `1.4.x` is the newest [supported Bun runtime](https://vercel.com/docs/functions/runtimes/bun#configuring-the-runtime). No API keys or dashboard command overrides are needed.
 
-Keep server rendering enabled. The page revalidates and [data/portfolio.ts](data/portfolio.ts) fetches the public GitHub repository count with a six-hour cache. On timeout or invalid response, the site uses the count in the profile.
+Keep server rendering enabled. The page and GitHub requests revalidate every six hours. [The loader](data/github.ts) reads every page of the public GitHub user endpoint without credentials and checks the owner and visibility of each entry. The gallery, repository search, public total and structured data share one inventory. If any request fails, the site uses the complete [dated snapshot](data/github.json).
 
 To run a production build locally:
 
@@ -30,19 +30,30 @@ Before publishing, check the throne scene on High and Ultra. Three.js 0.188.0 is
 
 ## Content updates
 
-Edit [data/content.json](data/content.json), commit the changes and redeploy. The server validates the records, HTTPS links, local image paths and project references when loading the data. The `order` field controls the display sequence within each list.
+Review [the source notes and agent checklist](AGENT_TASKS.md) and [open questions for Sharaf](HUMAN_TASKS.md) before changing a claim. LinkedIn roles, product descriptions, package milestones and featured case studies are editorial records in [data/content.json](data/content.json). They do not update automatically.
 
-- `profile`: identity, contact links, achievements, repository count, philosophy and talents. If changing the site owner, also update the GitHub API path in [data/portfolio.ts](data/portfolio.ts) and regenerate the social share image.
-- `chapters`: organization, role, dates, expanded record, optional project slug and local environment image.
-- `domains`: technical tools and related project slugs.
-- `projects`: unique slug, title, domain, release status, problem, approach, stack, outcome, optional HTTPS link and procedural form. Update any references in `chapters` and `domains` when renaming a slug. Keep unknown stacks empty; do not turn announcements into launch claims.
+Refresh the fallback before a release or after changing the public status of a repository. Review the resulting diff and redeploy. A repository that changes visibility can remain in an older cached page or offline snapshot until that data is replaced.
+
+```sh
+bun run refresh:github
+bun test
+bun run tsc --noEmit --incremental false
+bun run build
+```
+
+The refresh rejects missing, archived or forked featured repositories and missing GitHub companion links before writing. Remove or replace those references in the content file and rerun the command. The deployed site hides affected case studies when a successful refresh no longer finds an eligible repository. The search index still includes public forks and archives with labels.
+
+- `profile` supplies identity, contact links, source-linked achievements, philosophy and talents. Use the canonical GitHub profile URL without a trailing slash. Keep the current title in sync with the last chapter.
+- `chapters` contains dated roles, education, company products, evidence links and optional related project slugs. The highest `order` opens first.
+- `domains` connects tools to featured projects by slug.
+- `projects` contains one case study per selected public non-fork. Use the exact GitHub repository name in `repository`. The site builds its primary link from the profile. An optional `link` and `linkTitle` point to a demo, package or related repository. Update references in chapters and domains when renaming a slug.
 - Artwork is in `public/realms/`. The original throne painting is registered to the projected crystal coordinates in `components/three/throne-scene.tsx`. A differently composed painting requires matching UVs. The eclipse, citadel and neural images are optimized derivatives of the supplied materials. The portal is original artwork inspired by the architectural reference. Project visuals are generative illustrations, not screenshots. GitHub and LinkedIn marks are from theSVG.org and remain the trademarks of their respective owners. Confirm usage rights before publishing.
 
 ## Controls and rendering
 
 - First visit: Escape, scroll or **Skip intro** dismisses the opening. A first-party `arora_seen` preference cookie suppresses it for 30 days. Replay it in settings. Reduced motion skips the opening.
 - The gear chooses **Auto**, **Low**, **Medium**, **High**, or **Ultra**. The active renderer adapts resolution below that tier’s ceiling. Higher tiers add postprocessing. Reduced motion uses still scenes, and WebGL failure retains the portfolio, DOM domain controls and a CPU field in the lab. Heavy scenes load on demand and stop when not visible. The sound switch starts original synthesized ambience only on request.
-- **Ctrl/Cmd + K** or the terminal icon opens ARORA OS. Try `help`, `whoami`, `skills`, `experience`, `projects`, `achievements`, `github`, `contact`, `clear`, `theme`, `awaken` and `lab`. `theme` switches back from The Abyss. The hidden sequence is Up, Up, Down, Down, Left, Right, Left, Right, B, A.
+- **Ctrl/Cmd + K** or the terminal icon opens ARORA OS. Try `help`, `whoami`, `skills`, `experience`, `projects`, `achievements`, `repos`, `github`, `contact`, `clear`, `theme`, `awaken` and `lab`. Use `repos` to search the public index and `github` to open the profile. `theme` switches back from The Abyss. The hidden sequence is Up, Up, Down, Down, Left, Right, Left, Right, B, A.
 - The footer sigil also opens the laboratory. Move or drag across a simulation, or focus it and use arrows and Space. Each experiment has adjustable inputs, playback, reset and measured frame timing. These are illustrative simulations, not medical or production benchmarks.
 
 ## Implementation map
