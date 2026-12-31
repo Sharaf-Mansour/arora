@@ -5,6 +5,7 @@ import { useVisible } from '@/hooks/use-visible'
 import { useRealm } from '@/components/realm-provider'
 import { RealmHeading } from './realm-heading'
 import type { Profile } from '@/data/portfolio'
+import type { Inventory } from '@/data/github'
 
 function Counter({ value, decimals = 0, suffix = '' }: { value: number; decimals?: number; suffix?: string }) {
   const anchor = useRef<HTMLSpanElement>(null)
@@ -34,8 +35,7 @@ function Counter({ value, decimals = 0, suffix = '' }: { value: number; decimals
   )
 }
 
-export function Monument({ profile, repoCount }: { profile: Profile; repoCount: number | null }) {
-  const different = repoCount != null && repoCount !== profile.publicRepos
+export function Monument({ profile, github, snapshot }: { profile: Profile; github: Inventory; snapshot: boolean }) {
   return (
     <section id="monument" className="realm monument" aria-labelledby="monument-title" tabIndex={-1}>
       <div className="realm-inner">
@@ -45,17 +45,19 @@ export function Monument({ profile, repoCount }: { profile: Profile; repoCount: 
             <h3 className="eyebrow">{group} records</h3>
             <ul>
               {group === 'Personal' && <li>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer">
-                  <Counter value={repoCount ?? profile.publicRepos} />
+                <a href={profile.github + '?tab=repositories'} target="_blank" rel="noopener noreferrer">
+                  <Counter value={github.repositories.length} />
                   <span>Public repositories</span>
-                  <small>{different ? `${profile.publicRepos} at time of research` : repoCount != null ? 'GitHub · cached count' : 'GitHub · research snapshot'}</small>
+                  <small>{snapshot ? 'Snapshot with forks' : 'GitHub with forks'}<br />{github.asOf}</small>
                 </a>
               </li>}
               {profile.achievements.filter((item) => item.group === group).map((item) => (
                 <li key={item.label}>
-                  <Counter value={item.value} suffix={item.suffix} decimals={item.decimals} />
-                  <span>{item.label}</span>
-                  <small>{item.context}</small>
+                  <a href={item.source} target="_blank" rel="noopener noreferrer">
+                    <Counter value={item.value} suffix={item.suffix} decimals={item.decimals} />
+                    <span>{item.label}</span>
+                    <small>{item.context}</small>
+                  </a>
                 </li>
               ))}
             </ul>
