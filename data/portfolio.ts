@@ -1,5 +1,7 @@
 import { z } from "zod";
 import content from "./content.json";
+import snapshot from "./github.json";
+import { fetchInventory, inventory, repositoryName } from "./github";
 
 const text = z.string().trim().min(1);
 const link = z.url({ protocol: /^https$/ });
@@ -8,6 +10,9 @@ const ordered = { title: text, order: z.number().int().positive() };
 function byOrder(left: { order: number }, right: { order: number }) {
   return left.order - right.order;
 }
+
+const fallback = inventory.parse(snapshot);
+const resource = z.object({ label: text, href: link, description: text.optional() });
 
 const profile = z
   .object({
@@ -21,25 +26,32 @@ const profile = z
     venture: text,
     otherRole: text,
     bio: text,
-    github: link,
+    github: z.literal(`https://github.com/${fallback.owner}`),
     linkedin: link,
     company: link,
-    publicRepos: z.number().int().nonnegative(),
+    partner: text,
+    partnerUrl: link,
     achievements: z.array(
       z.object({
         value: z.number().nonnegative(),
         suffix: z.string().optional(),
         label: text,
         context: text,
+        source: link,
         group: z.enum(["Personal", "Team"]),
         decimals: z.number().int().min(0).max(2).optional(),
       }),
     ),
-    philosophy: z.array(text),
+    philosophy: text,
+    gamerSource: link,
     manifesto: z.array(text),
     gamer: text,
     talents: z.array(z.object({ name: text, description: text })),
   })
+  .transform(p => ({
+    ...p,
+    leadership: `${p.role} at ${p.organization}. Founder and owner of ${p.venture}. ${p.otherRole} at ${p.partner}.`,
+  }))
   .parse(content.profile);
 
 const projects = z
@@ -47,6 +59,10 @@ const projects = z
     z.object({
       ...ordered,
       slug: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+      repository: repositoryName.refine(name =>
+        fallback.repositories.some(repo => repo.name === name && !repo.fork && !repo.archived),
+        "Featured projects need an active public non-fork in the GitHub snapshot",
+      ),
       domain: text,
       phase: text,
       overview: text,
@@ -55,7 +71,7 @@ const projects = z
       outcome: text,
       stack: z.array(text),
       link: link.optional(),
-      linkTitle: z.string().optional(),
+      linkTitle: text.optional(),
       form: z.enum([
         "beam",
         "shield",
@@ -74,6 +90,10 @@ const projects = z
       new Set(entries.map((entry) => entry.slug)).size === entries.length,
     "Duplicate project slug",
   )
+  .refine(
+    entries => new Set(entries.map(entry => entry.repository)).size === entries.length,
+    "Duplicate featured repository",
+  )
   .parse(content.projects)
   .sort(byOrder);
 
@@ -88,6 +108,8 @@ const chapters = z
       summary: text,
       record: text,
       project: projectRef.optional(),
+      links: z.array(resource),
+      recordLinks: z.array(resource).optional(),
       image: text.regex(
         /^\/realms\/[a-zA-Z0-9_/-]+\.(?:jpg|jpeg|png|webp|avif)$/,
       ),
@@ -108,7 +130,7 @@ const domains = z
   .sort(byOrder);
 
 export type Profile = typeof profile;
-export type Project = (typeof projects)[number];
+export type Project = Portfolio["projects"][number];
 export type Chapter = (typeof chapters)[number];
 export type Domain = (typeof domains)[number];
 export type Portfolio = Awaited<ReturnType<typeof getPortfolio>>;
@@ -117,39 +139,23 @@ export async function getProfile() {
   return profile;
 }
 
-async function getRepoCount() {
-  try {
-    const response = await fetch(
-      "https://api.github.com/users/Sharaf-Mansour",
-      {
-        headers: { Accept: "application/vnd.github+json" },
-        signal: AbortSignal.timeout(2200),
-        next: { revalidate: 21600 },
-      },
-    );
-    if (!response.ok) return null;
-    const data: unknown = await response.json();
-    if (data && typeof data === "object" && "public_repos" in data) {
-      const count = data.public_repos;
-      if (
-        typeof count === "number" &&
-        Number.isSafeInteger(count) &&
-        count >= 0
-      )
-        return count;
-    }
-  } catch {
-    // The published snapshot remains available offline and during API rate limits.
-  }
-  return null;
-}
-
-export async function getPortfolio() {
+export async function getPortfolio(request = fetch) {
+  const current = await fetchInventory(fallback.owner, request).catch(() => null);
+  const github = current ?? fallback;
+  const active = new Set(github.repositories.filter(repo => !repo.fork && !repo.archived).map(repo => repo.name));
+  const visible = projects.filter(project => active.has(project.repository)).map(project => {
+    const repositoryUrl = `${profile.github}/${project.repository}`;
+    const related = project.link?.startsWith(profile.github + "/");
+    const link = related && !github.repositories.some(repo => project.link === `${profile.github}/${repo.name}`)
+      ? undefined : project.link;
+    return { ...project, repositoryUrl, link };
+  });
   return {
     profile,
-    repoCount: await getRepoCount(),
+    github,
+    snapshot: current === null,
     chapters,
-    projects,
+    projects: visible,
     domains,
   };
 }
