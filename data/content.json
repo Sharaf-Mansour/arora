@@ -3,72 +3,83 @@
     "title": "Sharaf Mansour",
     "alias": "Lord Arora",
     "epithet": "The Architect of Realms",
-    "statement": "I turn imagination into architecture, architecture into systems, and systems into realities.",
-    "role": "Chief Technology Officer",
+    "statement": "I lead technology and operations at ProCare Experts and build developer tools in C# and TypeScript.",
+    "role": "Chief Technology & Operations Officer",
     "organization": "ProCare Experts",
-    "employerUrl": "https://procare.expert/",
+    "employerUrl": "https://www.procare.expert/",
     "venture": "ElitesXTech",
-    "otherRole": "Co-Founder and CTO of Inovext",
-    "bio": "Software architect, senior software engineer and entrepreneur. Formerly a Software Engineer II at Microsoft and a software architect at the Egyptian Ministry of Justice. My work now brings together engineering leadership, medical physics, AI and data engineering.",
-    "github": "https://github.com/Sharaf-Mansour",
-    "linkedin": "https://www.linkedin.com/in/sharaf-mansour",
     "company": "https://www.linkedin.com/company/elitesxtech/",
-    "publicRepos": 128,
+    "otherRole": "Co-Founder and CTO",
+    "partner": "Inovext LTD",
+    "partnerUrl": "https://www.inovext.co.uk/",
+    "bio": "I design software for radiation medicine and build tools for developers. Before joining ProCare, I was a Software Engineer II at Microsoft and a software architect at Egypt’s Ministry of Justice.",
+    "github": "https://github.com/Sharaf-Mansour",
+    "linkedin": "https://www.linkedin.com/in/sharaf-mansour/",
     "achievements": [
       {
-        "value": 4,
-        "label": "GPA",
-        "context": "ALX Software Engineering",
+        "value": 13000,
+        "suffix": "+",
+        "label": "NuGet downloads",
+        "context": "8 packages · December 2026",
         "group": "Personal",
-        "decimals": 1
+        "source": "https://www.nuget.org/profiles/LordArora"
+      },
+      {
+        "value": 4,
+        "label": "Diploma GPA",
+        "context": "Cairo University · 2022",
+        "decimals": 1,
+        "group": "Personal",
+        "source": "https://www.linkedin.com/in/sharaf-mansour/details/education/"
       },
       {
         "value": 97,
         "suffix": "%",
-        "label": "Training score",
-        "context": "ExploreAI",
-        "group": "Personal"
-      },
-      {
-        "value": 25000,
-        "label": "Hours of play",
-        "context": "Dota 2 · approximate",
-        "group": "Personal"
+        "label": "Data science internship",
+        "context": "ExploreAI · 2024",
+        "group": "Personal",
+        "source": "https://www.linkedin.com/in/sharaf-mansour/details/experience/"
       },
       {
         "value": 55,
         "label": "Team repositories",
-        "context": "ProCare Experts · six months",
-        "group": "Team"
+        "context": "ProCare · first six months as CTO",
+        "group": "Team",
+        "source": "https://www.linkedin.com/feed/update/urn:li:activity:7448474457897345024/"
       },
       {
         "value": 2500,
         "suffix": "+",
         "label": "Team commits",
-        "context": "ProCare Experts · six months",
-        "group": "Team"
+        "context": "ProCare · first six months as CTO",
+        "group": "Team",
+        "source": "https://www.linkedin.com/feed/update/urn:li:activity:7448474457897345024/"
       },
       {
         "value": 17,
         "label": "Engineers",
-        "context": "ElitesXTech · reported team size",
-        "group": "Team"
+        "context": "ElitesXTech · 2023 team",
+        "group": "Team",
+        "source": "https://www.linkedin.com/company/elitesxtech/"
+      },
+      {
+        "value": 49,
+        "label": "QA test routes",
+        "context": "ProART · 2026 field guide",
+        "group": "Team",
+        "source": "https://artatlas.procare.expert/"
       }
     ],
-    "philosophy": [
-      "Invest in youth before products.",
-      "Think more. Code less.",
-      "Engineering is not merely a profession. It is an expression of imagination."
-    ],
+    "philosophy": "Think more. Code less.",
     "manifesto": [
-      "I was never interested in following the boundaries of what already existed.",
-      "I was interested in understanding them, breaking through them, and building beyond them.",
-      "Code is my medium. Architecture is my language. Curiosity is my fuel.",
-      "I build because creation is the closest thing to turning imagination into reality.",
-      "I invest in people because technology without human potential is nothing.",
-      "There is no final form. Only evolution."
+      "Invest in youth before products.",
+      "In 2023, an engineer asked for a chance to work with me. Three years later, I handed him the CTO role at ProCare.",
+      "I love the details of C# language design. I also love finding out what another framework can teach me.",
+      "That’s how learning Svelte turned into a tournament platform and a dedicated SvelteKit team.",
+      "The best part of building a team is seeing someone else ready to lead it."
     ],
-    "gamer": "As a former competitive professional Dota 2 player, I learned to read a changing map, make decisions with incomplete information and trust a team. Those habits follow me into software architecture, engineering leadership and entrepreneurship.",
+    "gamer": "I’ve played games since I was about four. Dota 2 taught me to read a changing map and trust my team. I bring the same curiosity to code. Even when I’m working mostly in C# and Blazor, I’ll build something in SvelteKit just to see how it changes my approach.",
+    "gamerSource": "https://www.linkedin.com/feed/update/urn:li:activity:7398399415302029312/",
     "talents": [
       {
         "name": "Strategic thinking",
@@ -104,269 +115,445 @@
     {
       "title": "The Foundation",
       "order": 1,
-      "organization": "Computer Science",
-      "role": "Software Engineering",
-      "summary": "My first systems were games. I wanted to understand their rules, the decisions behind them, and what it would take to build a world of my own.",
-      "record": "That curiosity led me to computer science and software engineering. My training includes the ALX Software Engineering program, where I graduated with a 4.0 GPA, and ExploreAI, where I scored 97%.",
-      "image": "/realms/foundation.webp"
+      "organization": "Future Academy",
+      "role": "Bachelor’s in Management Information Systems",
+      "period": "October 2016 – July 2020",
+      "summary": "At Future Academy, I built tools for tracking library attendance and managing credit hours. I also turned my Microsoft exam preparation into a practice app.",
+      "record": "I started with VB.NET, WinForms and Access. The credit hours project took me into Blazor and Flutter. In 2020, I brought exam practice to the browser with a progressive web app for AI-900 and MTA 98-361.",
+      "image": "/realms/foundation.webp",
+      "project": "exam-training",
+      "links": [
+        {
+          "label": "Student projects",
+          "href": "https://www.linkedin.com/in/sharaf-mansour/details/projects/"
+        }
+      ]
     },
     {
       "title": "The Architect",
       "order": 2,
-      "organization": "Egyptian Ministry of Justice",
+      "organization": "Ministry of Justice (Egypt)",
       "role": "Software Architect",
       "period": "January 2020 – October 2021",
-      "summary": "At the Ministry of Justice, I worked on software architecture for government reporting and secure digital certification.",
-      "record": "Two projects define this chapter of my career. One was a World Bank-funded reporting system. The other was the Eco Courts Secure Certificate Project, focused on secure digital certification in the courts.",
+      "summary": "I led the development team in the Ministry’s technical department. My work included a reporting system and secure digital certificates for the courts.",
+      "record": "From February 2020 to April 2021, I worked on a World Bank–funded reporting system using WinForms, Blazor, Telerik and amCharts 4. The Eco Courts Secure Certificate Project ran from March to July 2021, in collaboration with NASPS, MCIT, MOD and MOMP.",
       "image": "/realms/architect.webp",
-      "project": "eco-courts"
+      "links": [
+        {
+          "label": "Project history",
+          "href": "https://www.linkedin.com/in/sharaf-mansour/details/projects/"
+        }
+      ]
+    },
+    {
+      "title": "The Counsel",
+      "organization": "Engineering consulting",
+      "role": "Consultant and team lead",
+      "period": "August 2021 – June 2025",
+      "summary": "At WOLves Tech, I led two developers building a Java point-of-sale system and a database backup tool. I later advised SpecXviu and served as its interim CTO from June to August 2022.",
+      "record": "I consulted on application development for Trainers Team from June 2022 to June 2025. I also led .NET development at Cydista from October 2022 to April 2023 and served as CTO at 7th & 1 for Marketing and Innovation in January and February 2024.",
+      "image": "/realms/throne.webp",
+      "links": [
+        {
+          "label": "Experience",
+          "href": "https://www.linkedin.com/in/sharaf-mansour/details/experience/"
+        }
+      ],
+      "order": 3
+    },
+    {
+      "title": "The Scholar",
+      "order": 4,
+      "organization": "Cairo University",
+      "role": "Software Engineering & Data Science",
+      "period": "October 2021 – July 2024",
+      "summary": "I finished first in my software engineering diploma class in July 2022 with a 4.0 GPA. I went on to earn two master’s degrees at the Faculty of Graduate Studies for Statistical Research.",
+      "record": "I completed my master’s in computer software engineering in July 2023, focusing on software quality assurance. A year later, I earned my master’s in data science with honors. I worked with PyTorch and YOLO. My later courses included Fullstack Svelte with SvelteKit in 2025 and ALX AI Career Essentials in 2026.",
+      "image": "/realms/mind.webp",
+      "links": [
+        {
+          "label": "Education",
+          "href": "https://www.linkedin.com/in/sharaf-mansour/details/education/"
+        },
+        {
+          "label": "Certifications",
+          "href": "https://www.linkedin.com/in/sharaf-mansour/details/certifications/"
+        }
+      ]
     },
     {
       "title": "The Ascension",
-      "order": 3,
+      "order": 5,
       "organization": "Microsoft",
       "role": "Software Engineer II",
       "period": "April 2022 – April 2024",
-      "summary": "I spent two years at Microsoft as a Software Engineer II, deepening my experience in enterprise software development.",
-      "record": "Enterprise engineering brought a different question into focus for me. Beyond making a system work, how do you make it understandable to the next engineer who has to change it?",
-      "image": "/realms/ascension.webp"
+      "summary": "I worked as a Software Engineer II at Microsoft in Redmond for two years. During that time I completed a master’s in software engineering and began a second in data science.",
+      "record": "I interned in software engineering at ALX from May to August 2023. My data science internship with ExploreAI ran from September 2023 to September 2024. I finished with a score of 97% and started an AI and data engineering department at ElitesXTech.",
+      "image": "/realms/ascension.webp",
+      "links": [
+        {
+          "label": "Experience",
+          "href": "https://www.linkedin.com/in/sharaf-mansour/details/experience/"
+        }
+      ]
     },
     {
       "title": "The Empire",
-      "order": 4,
+      "order": 6,
       "organization": "ElitesXTech",
-      "role": "Founder and CEO",
-      "summary": "We started with five developers. At the reported milestone, ElitesXTech had grown to 17 engineers delivering software for European and American markets.",
-      "record": "Invest in youth before products. Mentoring young engineers is central to how I build a company, alongside my interest in AI, data engineering and international software delivery.",
+      "role": "Founder and Owner",
+      "period": "June 2022 – present",
+      "summary": "In June 2022, I founded ElitesXTech with a team of five developers. A German company acquired the original team. In 2023, we built a new team of 17 engineers serving clients in Europe and the US.",
+      "record": "Our first SvelteKit project was a tournament platform. We later built a website, ERP, attendance system and game master app for Haunted Escape Room. In March 2025, I stepped down as CEO and handed day-to-day leadership to our general manager.",
       "image": "/realms/empire.webp",
-      "project": "elitesxtech"
+      "links": [
+        {
+          "label": "ElitesXTech",
+          "href": "https://www.linkedin.com/company/elitesxtech/"
+        },
+        {
+          "label": "SvelteKit story",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7264763005777666048/"
+        }
+      ],
+      "recordLinks": [
+        {
+          "label": "Haunted Escape Room",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7262056615711793152/"
+        }
+      ]
+    },
+    {
+      "title": "The Alliance",
+      "order": 7,
+      "organization": "Inovext LTD",
+      "role": "Co-Founder and CTO",
+      "period": "February 2025 – present",
+      "summary": "I co-founded Inovext LTD and serve as CTO. I wanted young engineers to have a first project they could take from design to deployment.",
+      "record": "In 2025, we designed a six-week frontend internship around a concrete brief. Students would translate Figma designs into responsive landing pages with SvelteKit, Next.js and Tailwind CSS, wire up a contact form and ship the site.",
+      "image": "/realms/portal.webp",
+      "links": [
+        {
+          "label": "Inovext",
+          "href": "https://www.inovext.co.uk/"
+        },
+        {
+          "label": "Internship brief",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7336129034759618560/"
+        }
+      ]
     },
     {
       "title": "The Frontier",
-      "order": 5,
+      "order": 8,
       "organization": "ProCare Experts",
-      "role": "Chief Technology Officer",
-      "summary": "I lead engineering at the intersection of healthcare and medical physics, building software for radiation protection and automated quality assurance.",
-      "record": "In a reported six-month period, our team delivered 55 repositories and made more than 2,500 commits. Together we launched ProART, ProShield and the ProCare Experts website.",
+      "role": "Chief Technology & Operations Officer",
+      "period": "November 2026 – present",
+      "summary": "I oversee technology and operations at ProCare Experts. Our work spans radiation protection, quality assurance and professional education.",
+      "record": "I joined as a software consultant in March 2025 and became CTO that November. In my first six months as CTO, we launched the website, ProART and a preview of ProShield, an offline-capable shielding calculator. In November 2026, I handed technical team leadership to Fayez Kassem and took on the CTOO role.",
       "image": "/realms/frontier.webp",
-      "project": "proart"
+      "links": [
+        {
+          "label": "BSmarter",
+          "href": "https://www.procare.expert/bsmarter",
+          "description": "Equipment, faults, staff schedules and patient bookings for radiotherapy teams."
+        },
+        {
+          "label": "ProART",
+          "href": "https://www.procare.expert/proart",
+          "description": "Automated QA for linear accelerators, diagnostic radiology and nuclear medicine, with baseline comparisons and trend reports."
+        },
+        {
+          "label": "BeamHub",
+          "href": "https://www.procare.expert/beamhub",
+          "description": "Courses, events and a community for radiation medicine professionals."
+        }
+      ],
+      "recordLinks": [
+        {
+          "label": "CTOO announcement",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7523241420489637888/"
+        },
+        {
+          "label": "ProShield preview",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7441548328963678208/"
+        },
+        {
+          "label": "ProART guide",
+          "href": "https://artatlas.procare.expert/"
+        }
+      ],
+      "project": "beamhub-hello"
     }
   ],
   "projects": [
     {
-      "slug": "proart",
-      "title": "ProART",
+      "slug": "cinematic-video",
+      "title": "Cinematic Video Starter",
+      "repository": "Lyrics-music-video-maker",
       "order": 1,
-      "domain": "Medical physics",
-      "phase": "Launched · ProCare Experts",
-      "overview": "A web-based quality assurance suite for radiotherapy, diagnostic radiology and nuclear medicine.",
-      "problem": "A single test result tells only part of the story. Medical physicists need to compare it with a baseline and see how the same measurement has changed over time.",
-      "approach": "Automate the analysis with pylinac. Keep test results alongside historical records, compare them against baselines, and surface pass/fail criteria and trends in the reporting workflow.",
-      "outcome": "The team launched ProART with automated analysis and reporting for medical physics QA. The public suite includes linear accelerator, CT and nuclear medicine tests.",
-      "stack": ["Python", "pylinac", "Web application", "Trend analysis"],
-      "link": "https://art.procare.expert/",
-      "linkTitle": "Visit ProART",
-      "form": "beam"
-    },
-    {
-      "slug": "proshield",
-      "title": "ProShield",
-      "order": 2,
-      "domain": "Radiation protection",
-      "phase": "Launched · ProCare Experts",
-      "overview": "Radiation shielding calculations in an offline-capable browser application.",
-      "problem": "Shielding work can take place away from a reliable network. Access to the calculation workflow should not depend on an always-on connection.",
-      "approach": "Deliver the shielding tools through a progressive web application. Offline capabilities keep the browser-based calculation workflow available without continuous network access.",
-      "outcome": "The ProCare Experts team launched ProShield during its reported six-month engineering milestone.",
-      "stack": [
-        "Progressive Web App",
-        "Offline web",
-        "Browser-based calculations"
-      ],
-      "link": "https://procare.expert/",
-      "linkTitle": "Visit ProCare Experts",
-      "form": "shield"
-    },
-    {
-      "slug": "prorad",
-      "title": "ProRad",
-      "order": 3,
-      "domain": "Radiological technology",
-      "phase": "Announced · Release unconfirmed",
-      "overview": "A radiological technology initiative announced by ProCare Experts.",
-      "problem": "The initiative sits within radiation medicine. A narrower clinical use case has not been publicly confirmed.",
-      "approach": "Development was announced for the second half of 2026. Implementation details and the technical stack remain undisclosed.",
-      "outcome": "The announcement is the latest verified milestone. A public release and clinical results have not been confirmed.",
-      "stack": [],
-      "link": "https://procare.expert/",
-      "linkTitle": "Visit ProCare Experts",
+      "domain": "Creative coding",
+      "phase": "Public repository · TypeScript",
+      "overview": "A Remotion starter for kinetic typography and 3D scenes.",
+      "problem": "Timing a word to a beat gets tedious when the camera, lighting and text all have their own timelines.",
+      "approach": "The renderer shares a camera system and a set of shaders across scenes. React components control the timing of individual words and syllables.",
+      "outcome": "The repository includes an editable six-second scene, a frame preview workflow and a silent MP4 export.",
+      "stack": ["Remotion", "TypeScript", "React", "Three.js", "Bun"],
       "form": "wave"
     },
     {
-      "slug": "elitesxtech",
-      "title": "ElitesXTech",
+      "slug": "aroraql",
+      "title": "AroraQL",
+      "repository": "Arora.AroraQL",
+      "order": 2,
+      "domain": "Query design",
+      "phase": "Public repository · .NET",
+      "overview": "A JSON query format for filtering, sorting and paging data through one ASP.NET Core endpoint.",
+      "problem": "A new filter often means adding another parameter and another branch to every endpoint that supports it.",
+      "approach": "A JSON request selects a data source and describes the fields to return. C# expression trees turn the requested filters and sort order into LINQ operations.",
+      "outcome": "I published AroraQL on NuGet. A companion TypeScript client builds typed requests, including nested fields like Department.Name, and runs them against the API.",
+      "stack": ["C#", ".NET 10", "ASP.NET Core", "LINQ", "Expression trees"],
+      "link": "https://github.com/Sharaf-Mansour/aroraQL-client",
+      "linkTitle": "TypeScript client",
+      "form": "helix"
+    },
+    {
+      "slug": "fintrack",
+      "title": "FinTrack",
+      "repository": "FinTrack",
+      "order": 3,
+      "domain": "Personal finance",
+      "phase": "Open source · MIT",
+      "overview": "An offline spending tracker for Egyptian pounds, with account ledgers, recurring payments and budget forecasts.",
+      "problem": "Tracking everyday spending should work without an account or a server holding a copy of the ledger.",
+      "approach": "FinTrack stores integer piastres in IndexedDB. It calculates trends on the device, draws charts with ECharts and validates JSON backups before importing them.",
+      "outcome": "A user can edit a monthly plan, compare spending over time and move a ledger to another browser by exporting a backup.",
+      "stack": ["Svelte", "TypeScript", "IndexedDB", "ECharts", "PWA"],
+      "form": "orbit"
+    },
+    {
+      "slug": "library-api",
+      "title": "Library API",
+      "repository": "SimpleAPIArchitecture",
       "order": 4,
-      "domain": "Engineering leadership",
-      "phase": "Founder and CEO",
-      "overview": "A software engineering company built around mentorship and international delivery.",
-      "problem": "How can a small founding team take on international software projects while making room for early-career engineers to grow?",
-      "approach": "Start with five developers. Put engineering mentorship alongside client delivery, and explore how software architecture, AI and data engineering can inform the work.",
-      "outcome": "The reported team grew to 17 engineers and delivered software for European and American markets.",
-      "stack": ["Software architecture", "AI", "Data engineering"],
-      "link": "https://www.linkedin.com/company/elitesxtech/",
-      "linkTitle": "Visit ElitesXTech",
+      "domain": "API architecture",
+      "phase": "Open source · MIT",
+      "overview": "A compact .NET 11 example of a library catalog with authors, books and a SQLite database.",
+      "problem": "Books need a valid author. What should the API return if someone deletes an author whose books are still in the catalog?",
+      "approach": "I split the minimal API into controllers, services and a storage broker. SQLite enforces the relationship and the API reports conflicts with an HTTP 409 response.",
+      "outcome": "The repository includes an OpenAPI document, a Scalar interface and sample HTTP requests that reuse IDs returned by the database.",
+      "stack": ["C#", ".NET 11", "Dapper", "SQLite", "OpenAPI"],
       "form": "citadel"
     },
     {
-      "slug": "happycrud",
-      "title": "HappyCrud",
+      "slug": "qr-contacts",
+      "title": "QR Contacts",
+      "repository": "QR-Contacts",
       "order": 5,
+      "domain": "Contact sharing",
+      "phase": "Open source · MIT",
+      "overview": "A static contact editor that generates downloadable vCards and profile QR codes.",
+      "problem": "A contact should be easy to save at an event, even when a visitor has no reliable connection.",
+      "approach": "The editor builds a vCard or compresses contact data into a profile URL. A service worker caches the app after the first visit. Photos stay in the local preview.",
+      "outcome": "The live GitHub Pages app can generate an offline contact card or a shareable profile link. Anyone with that link can read its details.",
+      "stack": ["SvelteKit", "Svelte 5", "TypeScript", "Tailwind CSS", "GitHub Actions"],
+      "link": "https://sharaf-mansour.github.io/QR-Contacts/",
+      "linkTitle": "Try QR Contacts",
+      "form": "seal"
+    },
+    {
+      "slug": "tts-studio",
+      "title": "TTS Studio",
+      "repository": "TTS-Desktop",
+      "order": 6,
+      "domain": "Speech tools",
+      "phase": "Public repository · JavaScript",
+      "overview": "A text-to-speech workspace for the desktop and the web.",
+      "problem": "Comparing voices, translating a passage and listening back can mean switching between several apps.",
+      "approach": "An Electrobun desktop app and a Bun web server expose the same voice workflow. Hosted Edge voices provide synthesis, and the browser handles dictation.",
+      "outcome": "Users can dictate or type a passage, translate it, preview a voice and save the result. Voice generation needs a connection.",
+      "stack": ["Electrobun", "Bun", "JavaScript", "Edge TTS", "PWA"],
+      "form": "beam"
+    },
+    {
+      "slug": "happycrud",
+      "title": "HappyCRUD",
+      "repository": "HappyCrud",
+      "order": 7,
       "domain": "Developer tools",
       "phase": "Open source · MIT",
-      "overview": "A C# library that brings CRUD operations, edit-state tracking and validation to list-based models.",
-      "problem": "Editing a list means more than adding and removing items. A form has to track active edits, validate input and recover the previous values when a user cancels.",
-      "approach": "Wrap IList operations with explicit methods for starting, saving and canceling edits. Keep validation and edit state on the model and expose ordering operations alongside CRUD.",
-      "outcome": "The library is open source and published on NuGet as Arora.HappyCRUD, with a Blazor example in the repository.",
-      "stack": ["C#", ".NET Standard", "IList<T>", "Blazor"],
-      "link": "https://github.com/Sharaf-Mansour/HappyCrud",
-      "linkTitle": "View repository",
+      "overview": "A C# library that adds editing, validation and undo to list-based forms.",
+      "problem": "Editing a CV involves several lists. Canceling an edit should put the original values back without undoing the rest of the form.",
+      "approach": "HappyCRUD adds create, save, cancel and reorder operations to IList<T>. Each item carries its own edit state and validation rules.",
+      "outcome": "I published Arora.HappyCRUD on NuGet and used it in CVBuilder alongside my state container and component wrapper libraries.",
+      "stack": ["C#", ".NET Standard 2.1", "Blazor", "IList<T>"],
+      "link": "https://www.nuget.org/packages/Arora.HappyCRUD/",
+      "linkTitle": "NuGet package",
       "form": "cube"
     },
     {
       "slug": "cvbuilder",
       "title": "CVBuilder",
-      "order": 6,
+      "repository": "CVBuilder",
+      "order": 8,
       "domain": "Productivity",
-      "phase": "Open source",
-      "overview": "An open-source application for creating a professional CV in the browser.",
-      "problem": "A CV changes as a career develops. Education, projects and experience need to be easy to revisit and edit.",
-      "approach": "Use C# and Blazor WebAssembly for the browser interface. The public project brings CV creation into a .NET web application.",
-      "outcome": "CVBuilder is available as a public .NET 9 project, with its source and revision history on GitHub.",
-      "stack": [".NET 9", "Blazor WebAssembly", "C#", "JavaScript", "CSS"],
-      "link": "https://github.com/Sharaf-Mansour/CVBuilder",
-      "linkTitle": "View repository",
+      "phase": "Public repository · Blazor",
+      "overview": "A browser-based CV editor built with Blazor WebAssembly.",
+      "problem": "Education, experience and skills all change at different times. The editor needs to validate each section as the author works.",
+      "approach": "I used separate models and validators for dates, qualifications and employment. Three of my Arora libraries handle list edits, component wrappers and shared state.",
+      "outcome": "The .NET 9 project ships as a progressive web app on GitHub Pages. Its source shows how the libraries work together in a complete form.",
+      "stack": [".NET 9", "Blazor WebAssembly", "FluentValidation", "HappyCRUD"],
+      "link": "https://sharaf-mansour.github.io/CVBuilder/",
+      "linkTitle": "Open CVBuilder",
       "form": "folio"
     },
     {
-      "slug": "exam-training",
-      "title": "Microsoft Exam Training Center",
-      "order": 7,
-      "domain": "Education",
-      "phase": "Open source · Independent project",
-      "overview": "A progressive web application for practicing Microsoft certification exams.",
-      "problem": "Trainees need a place to rehearse exam questions and a way to review the material away from the screen.",
-      "approach": "Pair online practice exams with printable questions and answers. The original ServerMTA repository documents AI-900 and MTA 98-361 practice material.",
-      "outcome": "The original project is archived. A public successor, OnlineExams, reworks the application in Blazor WebAssembly and .NET 8+.",
-      "stack": ["C#", "Progressive Web App", "Blazor WebAssembly", ".NET"],
-      "link": "https://github.com/Sharaf-Mansour/OnlineExams",
-      "linkTitle": "View successor repository",
+      "slug": "exception-handler",
+      "title": "Global Exception Handler",
+      "repository": "Arora.GlobalExceptionHandler",
+      "order": 9,
+      "domain": "API middleware",
+      "phase": "Open source · MIT",
+      "overview": "One place to handle unhandled exceptions in ASP.NET Core minimal APIs.",
+      "problem": "Once a response starts streaming, an error handler can corrupt it by appending a second response.",
+      "approach": "The middleware checks whether the response has started. It can send a JSON error before headers go out. Otherwise it lets the original exception propagate.",
+      "outcome": "Arora.GlobalExceptionHandler is on NuGet. The source targets .NET 8 through 11, and the Library API demonstrates the integration.",
+      "stack": ["C#", "ASP.NET Core", "System.Text.Json", "NuGet"],
+      "link": "https://www.nuget.org/packages/Arora.GlobalExceptionHandler/",
+      "linkTitle": "NuGet package",
+      "form": "shield"
+    },
+    {
+      "slug": "request-logger",
+      "title": "API Request Logger",
+      "repository": "Arora.ApiRequestLogger",
+      "order": 10,
+      "domain": "Observability",
+      "phase": "Open source · MIT",
+      "overview": "ASP.NET Core middleware for counting calls to individual routes.",
+      "problem": "Which endpoints get the most traffic? Reading the request log line by line makes that hard to see.",
+      "approach": "The middleware counts requests by method and route. Developers choose whether to write detailed logs and where to store the summary.",
+      "outcome": "The NuGet package supports a manual report or a summary when the application stops.",
+      "stack": ["C#", ".NET 8", "ASP.NET Core", "NuGet"],
+      "link": "https://www.nuget.org/packages/Arora.ApiRequestLogger/",
+      "linkTitle": "NuGet package",
       "form": "orbit"
     },
     {
-      "slug": "eco-courts",
-      "title": "Eco Courts Secure Certificate Project",
-      "order": 8,
-      "domain": "Government technology",
-      "phase": "Egyptian Ministry of Justice",
-      "overview": "Software architecture for secure digital certification in a government setting.",
-      "problem": "The Eco Courts initiative called for secure digital certification in the context of Egyptian court services.",
-      "approach": "I worked on the project as a software architect at the Egyptian Ministry of Justice. The internal design and implementation stack are not public.",
-      "outcome": "This work was part of my January 2020 to October 2021 tenure at the Ministry. No public deployment metrics are available.",
-      "stack": [],
+      "slug": "blazor-chat",
+      "title": "Blazor AI Chat",
+      "repository": "Blazor.AI.Chat",
+      "order": 11,
+      "domain": "Local AI",
+      "phase": "Open source · MIT",
+      "overview": "A Blazor chat application that runs a language model through a local Ollama server.",
+      "problem": "I wanted to experiment with a local model while keeping the chat interface independent of the model connection.",
+      "approach": "The Blazor server registers an Ollama chat client through Microsoft.Extensions.AI and points it at a local DeepSeek-R1 instance. Speech synthesis is registered separately.",
+      "outcome": "The project pairs a server-side chat interface with a local model. My earlier Ollama experiment shows a simpler integration.",
+      "stack": ["C#", "Blazor", "Microsoft.Extensions.AI", "Ollama", "DeepSeek-R1"],
+      "link": "https://github.com/Sharaf-Mansour/Ollama-Blazor-Chat",
+      "linkTitle": "Earlier experiment",
+      "form": "helix"
+    },
+    {
+      "slug": "subtitle-generator",
+      "title": "Subtitle Generator",
+      "repository": "SubtitleGenerator",
+      "order": 12,
+      "domain": "Speech recognition",
+      "phase": "Open source · MIT",
+      "overview": "A local Python tool for generating SubRip subtitles from MP4 files.",
+      "problem": "Typing dialogue and timing each caption by hand takes a separate pass through every video.",
+      "approach": "Whisper transcribes the audio locally. The script converts segment boundaries to SubRip timestamps and writes numbered captions in UTF-8.",
+      "outcome": "The script skips videos that already have subtitles. A separate Blazor project explores a web interface with Ollama.",
+      "stack": ["Python", "Whisper", "FFmpeg", "SubRip"],
+      "link": "https://github.com/Sharaf-Mansour/SubtitleGeneratorWeb",
+      "linkTitle": "Web version",
+      "form": "wave"
+    },
+    {
+      "slug": "exam-training",
+      "title": "Online Exams",
+      "repository": "OnlineExams",
+      "order": 13,
+      "domain": "Education",
+      "phase": "Open source · MIT",
+      "overview": "A Blazor WebAssembly rewrite of my Microsoft exam practice project.",
+      "problem": "The original training center covered AI-900 and MTA 98-361. I wanted to revisit the application with a browser-based .NET client.",
+      "approach": "I set up the successor with .NET 8, Blazor WebAssembly and a service worker for the published build.",
+      "outcome": "OnlineExams is the public successor. The archived ServerMTA2.0 repository preserves the earlier training application.",
+      "stack": ["C#", ".NET 8", "Blazor WebAssembly", "Service workers"],
+      "link": "https://github.com/Sharaf-Mansour/ServerMTA2.0",
+      "linkTitle": "Original archive",
       "form": "seal"
     },
     {
-      "slug": "research",
-      "title": "Research and Development",
-      "order": 9,
-      "domain": "Applied AI",
-      "phase": "Experimental",
-      "overview": "Experiments in AI integration, medical imaging and software architecture.",
-      "problem": "How can a software system work with clinical image data or local language models while keeping the underlying architecture open to experimentation?",
-      "approach": "Study DICOM processing, CT phantom analysis and computer vision for medical physics applications. In a separate line of work, connect a Blazor chat interface to local language models through Ollama.",
-      "outcome": "The local model experiment is available in the Ollama-Blazor-Chat repository. The imaging work is experimental, with no clinical performance claims.",
-      "stack": ["DICOM", "Computer vision", "Blazor", "Ollama", "Local LLMs"],
-      "link": "https://github.com/Sharaf-Mansour/Ollama-Blazor-Chat",
-      "linkTitle": "View local model experiment",
-      "form": "helix"
+      "slug": "beamhub-hello",
+      "title": "BeamHub Hello",
+      "repository": "Beamhub-Hello",
+      "order": 14,
+      "domain": "Mobile integration",
+      "phase": "Public repository · Web utility",
+      "overview": "A small public page that directs mobile visitors to BeamHub, ProCare’s learning community for radiation medicine.",
+      "problem": "A shared link can open in a mobile browser or an embedded web view. Each needs a different route into the app.",
+      "approach": "The page uses an Android intent or an iOS URL scheme. Mobile browsers also get a timed fallback to the BeamHub website.",
+      "outcome": "The public repository contains the handoff page. The platform itself hosts courses and community events for medical physicists, radiotherapy teams and clinical engineers.",
+      "stack": ["HTML", "JavaScript", "Android intents", "iOS URL schemes"],
+      "link": "https://www.procare.expert/beamhub",
+      "linkTitle": "About BeamHub",
+      "form": "beam"
+    },
+    {
+      "slug": "arora",
+      "title": "ARORA",
+      "repository": "arora",
+      "order": 15,
+      "domain": "Portfolio engineering",
+      "phase": "Public repository · This site",
+      "overview": "An interactive portfolio with a real-time throne scene, an illustrated career timeline and an engineering laboratory.",
+      "problem": "A visitor on a phone or a device without WebGL still needs to be able to read the portfolio and explore the projects.",
+      "approach": "Next.js renders the content. React Three Fiber handles the 3D scenes, and the site loads heavier graphics on demand. Reduced motion and illustrated fallbacks keep the text accessible.",
+      "outcome": "The same portfolio can be navigated by scrolling, keyboard or the built-in terminal. Press Ctrl or Cmd + K to try it.",
+      "stack": ["Next.js", "React", "TypeScript", "Three.js", "GLSL", "Bun"],
+      "form": "citadel"
     }
   ],
   "domains": [
     {
       "title": "Architecture",
       "order": 1,
-      "tools": [
-        "Clean Architecture",
-        "Distributed systems",
-        "Enterprise software",
-        "API design",
-        "System integration",
-        "Software engineering leadership"
-      ],
-      "projects": ["elitesxtech", "eco-courts"]
+      "tools": ["Software architecture", "Minimal APIs", "Dependency injection", "Middleware", "C# expression trees"],
+      "projects": ["library-api", "aroraql", "exception-handler"]
     },
     {
       "title": "Frontend",
       "order": 2,
-      "tools": [
-        "SvelteKit",
-        "Svelte 5",
-        "React",
-        "Next.js",
-        "TypeScript",
-        "JavaScript",
-        "Blazor",
-        "Flutter"
-      ],
-      "projects": ["cvbuilder", "exam-training"]
+      "tools": ["SvelteKit", "Svelte 5", "React", "Next.js", "TypeScript", "Blazor WebAssembly", "Three.js"],
+      "projects": ["cinematic-video", "fintrack", "qr-contacts", "cvbuilder"]
     },
     {
       "title": "Backend",
       "order": 3,
-      "tools": [
-        "C#",
-        ".NET",
-        "ASP.NET Core",
-        "Bun",
-        "Node.js",
-        "Python",
-        "FastAPI"
-      ],
-      "projects": ["happycrud", "proart"]
+      "tools": ["C#", ".NET 11", "ASP.NET Core", "Bun", "Python", "OpenAPI"],
+      "projects": ["request-logger", "library-api", "happycrud", "tts-studio"]
     },
     {
       "title": "Data",
       "order": 4,
-      "tools": ["SQL Server", "PostgreSQL", "SQLite", "Supabase", "Dapper"],
-      "projects": ["proart", "research"]
+      "tools": ["SQLite", "Dapper", "SQL Server", "IndexedDB", "LINQ", "ECharts"],
+      "projects": ["aroraql", "fintrack", "library-api"]
     },
     {
       "title": "Artificial Intelligence",
       "order": 5,
-      "tools": [
-        "LLM integration",
-        "Local language models",
-        "AI agents",
-        "Machine learning",
-        "Computer vision",
-        "Data science",
-        "Intelligent automation"
-      ],
-      "projects": ["research", "elitesxtech"]
+      "tools": ["Ollama", "Microsoft.Extensions.AI", "Whisper", "PyTorch", "YOLO", "Local language models"],
+      "projects": ["blazor-chat", "subtitle-generator"]
     },
     {
       "title": "Infrastructure",
       "order": 6,
-      "tools": [
-        "Linux",
-        "Windows Server",
-        "IIS",
-        "Docker",
-        "Vercel",
-        "CI/CD",
-        "Cloud deployment"
-      ],
-      "projects": ["proshield", "elitesxtech"]
+      "tools": ["GitHub Actions", "GitHub Pages", "Vercel", "NuGet", "Service workers", "Offline storage"],
+      "projects": ["qr-contacts", "arora", "exam-training", "beamhub-hello"]
     }
   ]
 }
