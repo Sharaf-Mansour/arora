@@ -29,7 +29,7 @@ export const gaming = {
   library: steamLibrary.parse(librarySnapshot),
 };
 export type GamingRecord = typeof gaming;
-export const libraryDotaHours = Number((gaming.library.games.find(game => game.id === 570)!.minutes / 60).toFixed(1));
+export const libraryDotaHours = Math.round(gaming.library.games.find(game => game.id === 570)!.minutes / 6) / 10;
 
 const replay = z.object({
   year: z.int().min(2022), games: positive, newGames: count, achievements: count,
