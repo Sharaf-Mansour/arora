@@ -32,13 +32,15 @@ export async function fetchInventory(owner: string, request = fetch): Promise<In
   const repositories: Inventory["repositories"] = [];
   const signal = AbortSignal.timeout(10000);
   let asOf = "";
+  // The page already revalidates as a unit. A second, per-request cache can
+  // reuse old pages across builds and mix data from different refreshes.
   for (let page = 1; ; page++) {
     const response = await request(
       `https://api.github.com/users/${encodeURIComponent(owner)}/repos?type=owner&sort=full_name&direction=asc&per_page=100&page=${page}`,
       {
         signal,
+        cache: "no-store",
         headers: { Accept: "application/vnd.github+json", "User-Agent": "arora-portfolio" },
-        next: { revalidate: 21600 },
       },
     );
     if (!response.ok) throw new Error(`GitHub returned ${response.status} on page ${page}`);
