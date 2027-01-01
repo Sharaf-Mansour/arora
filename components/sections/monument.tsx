@@ -35,7 +35,9 @@ function Counter({ value, decimals = 0, suffix = '' }: { value: number; decimals
   )
 }
 
-export function Monument({ profile, github, snapshot }: { profile: Profile; github: Inventory; snapshot: boolean }) {
+export function Monument({ profile, github, snapshot, children }: {
+  profile: Profile; github: Inventory; snapshot: boolean; children: React.ReactNode
+}) {
   return (
     <section id="monument" className="realm monument" aria-labelledby="monument-title" tabIndex={-1}>
       <div className="realm-inner">
@@ -63,6 +65,7 @@ export function Monument({ profile, github, snapshot }: { profile: Profile; gith
             </ul>
           </div>
         ))}
+        {children}
       </div>
     </section>
   )
