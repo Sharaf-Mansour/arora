@@ -7,7 +7,7 @@ async function refresh() {
   const snapshot = await fetchInventory(owner);
   const originals = snapshot.repositories.filter(repo => !repo.fork);
   for (const project of content.projects) {
-    if (!originals.some(repo => repo.name === project.repository && !repo.archived)) {
+    if (!originals.some(repo => repo.name === project.repository)) {
       throw new Error(`Review ${project.repository} before updating the snapshot`);
     }
     if (project.link?.startsWith(content.profile.github + "/") &&
