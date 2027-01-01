@@ -76,21 +76,21 @@
 .door-gallery { margin-top: clamp(2rem,6svh,5rem); margin-inline: -1.7vw; overflow: hidden; }
 .doors { display: flex; transition: transform .72s cubic-bezier(.22,.61,.28,1); }
 .door { flex: 0 0 33.33333%; display: flex; padding: .65rem 1.7vw; min-width: 0; }
-.door button { display: flex; width: 100%; flex-direction: column; align-items: center; position: relative; touch-action: pan-y; }
+.door :is(button, a) { display: flex; width: 100%; text-align: center; min-width: 0; flex-direction: column; align-items: center; position: relative; touch-action: pan-y; }
 .archway { display: grid; width: 100%; position: relative; place-items: center; max-width: 27rem; aspect-ratio: 1; isolation: isolate; }
 .archway::before, .archway::after { position: absolute; content: ''; inset: 0; z-index: -1; border: 1px solid var(--input); border-bottom: none; border-radius: 50% 50% 0 0; mask: linear-gradient(to bottom, var(--background), transparent 97%); transition: border-color .42s; }
 .archway::before { background: linear-gradient(0deg,var(--background),var(--obsidian)); }
 .archway::after { inset: 9px; border-color: var(--border); }
-.door button:hover .archway::before, .door button:focus-visible .archway::before { border-color: var(--gold); }
-.door button:hover .archway::after, .door button:focus-visible .archway::after { border-color: var(--imperial); }
-.project-order { position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding: .35rem .85rem; font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--light-gold); background: var(--background); }
+.door :is(button, a):hover .archway::before, .door :is(button, a):focus-visible .archway::before { border-color: var(--gold); }
+.door :is(button, a):hover .archway::after, .door :is(button, a):focus-visible .archway::after { border-color: var(--imperial); }
+.project-order { display: flex; align-items: center; gap: .44rem; z-index: 1; position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding: .35rem .85rem; font-variant-numeric: tabular-nums; font-size: .95rem; color: var(--light-gold); background: var(--background); }
 .project-relic { width: 100%; height: auto; aspect-ratio: 1; display: block; filter: drop-shadow(0 0 9px color-mix(in srgb, var(--imperial) 40%,transparent)); transition: scale .8s; }
-.door button:hover .project-relic { scale: 1.06; }
-.door-label { display: flex; flex-direction: column; align-items: center; gap: .65rem; margin-top: -8%; }
+.door :is(button, a):hover .project-relic { scale: 1.06; }
+.door-label { display: flex; max-width: 100%; overflow-wrap: anywhere; flex-direction: column; align-items: center; gap: .65rem; margin-top: -8%; }
 .door-label .micro { letter-spacing: .13em; }
 .project-title { font-size: clamp(1.45rem, 2.3vw, 2.65rem); font-weight: 530; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
 .door-label .script-link { margin-top: .4rem; }
-.door button:hover .script-link { color: var(--foreground); }
+.door :is(button, a):hover .script-link { color: var(--foreground); }
 .browse-repos { text-align: center; margin-top: 1.75rem; }
 .browse-repos button { border-bottom: 1px solid var(--gold); }
 
