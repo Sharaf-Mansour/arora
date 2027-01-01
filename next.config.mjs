@@ -2,6 +2,9 @@
 const nextConfig = {
   devIndicators: false,
   turbopack: { root: import.meta.dirname },
+  images: {
+    remotePatterns: [new URL('https://i.ytimg.com/vi/*/hqdefault.jpg')],
+  },
   async headers() {
     return [
       {
