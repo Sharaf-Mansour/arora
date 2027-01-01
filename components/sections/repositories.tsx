@@ -60,7 +60,7 @@ export function Repositories({ input, github, profileUrl, projects }: Props) {
         </select>
       </div>
       <div className="repository-summary">
-        <span role="status">{matches.length} of {repositories.length} · Latest pushes first</span>
+        <span role="status">{matches.length} of {repositories.length} · Most stars first</span>
         <a href={profileUrl + '?tab=repositories'} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
       <ul key={JSON.stringify([query, kind, language])} className="repository-rows" data-lenis-prevent tabIndex={0} aria-label="Matching repositories">
@@ -73,7 +73,7 @@ export function Repositories({ input, github, profileUrl, projects }: Props) {
                   {repo.name} <ArrowUpRight size={15} aria-hidden="true" />
                 </a>
                 <small>
-                  {[repo.fork && 'Fork', repo.archived && 'Archived', repo.language].filter(Boolean).join(' · ')}
+                  {[repo.stars > 0 && `★ ${repo.stars}`, repo.fork && 'Fork', repo.archived && 'Archived', repo.language].filter(Boolean).join(' · ')}
                   {repo.pushedAt && <time dateTime={repo.pushedAt}>{repo.pushedAt.slice(0, 10)}</time>}
                 </small>
               </div>
