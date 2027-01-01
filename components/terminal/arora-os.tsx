@@ -10,10 +10,11 @@ import { DialogDescription, DialogTitle } from '@/components/ui/dialog'
 const commands = {
   help: 'List commands', whoami: 'Read the architect’s profile', skills: 'Explore the Arsenal',
   experience: 'Read the Chronicle', projects: 'Browse the Creations', achievements: 'Visit the Monument',
+  steam: 'View Steam status and Dota 2 stats',
   github: 'Open GitHub profile', repos: 'Search public repositories', contact: 'Go to the Portal', clear: 'Clear the terminal',
   theme: 'Switch visual mode', awaken: 'Invoke the alternative realm', lab: 'Enter the Laboratory',
 }
-const destinations = { skills: 'arsenal', experience: 'chronicle', projects: 'creations', achievements: 'monument', contact: 'portal' } as const
+const destinations = { skills: 'arsenal', experience: 'chronicle', projects: 'creations', achievements: 'monument', steam: 'gamer', contact: 'portal' } as const
 const names = Object.keys(commands) as (keyof typeof commands)[]
 
 export function AroraOS({ profile, input }: { profile: Profile; input: RefObject<HTMLInputElement | null> }) {
