@@ -2,10 +2,10 @@
 
 import { useEffect, useState, type ComponentProps } from 'react'
 import { Menu, Settings, Terminal } from 'lucide-react'
-import { mainNav, realms, type RealmId } from '@/data/realms'
+import { mainNav, realms, type Destination, type RealmId } from '@/data/realms'
 import { useRealm } from '@/components/realm-provider'
 
-export function RealmLink({ to, ...props }: { to: RealmId } & Omit<ComponentProps<'a'>, 'href'>) {
+export function RealmLink({ to, ...props }: { to: Destination } & Omit<ComponentProps<'a'>, 'href'>) {
   const { go } = useRealm()
   return (
     <a {...props} href={`#${to}`} onClick={(event) => {
