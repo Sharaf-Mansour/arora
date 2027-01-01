@@ -8,6 +8,7 @@
     "build": "bun run --bun next build",
     "start": "bun run --bun next start",
     "refresh:github": "bun scripts/refresh-github.ts",
+    "refresh:procare": "bun scripts/refresh-procare.ts",
     "refresh:steam": "bun scripts/refresh-steam.js"
   },
   "dependencies": {
