@@ -7,7 +7,8 @@
     "dev": "bun run --bun next dev",
     "build": "bun run --bun next build",
     "start": "bun run --bun next start",
-    "refresh:github": "bun scripts/refresh-github.ts"
+    "refresh:github": "bun scripts/refresh-github.ts",
+    "refresh:steam": "bun scripts/refresh-steam.js"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -16,6 +17,7 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.4",
+    "@xmldom/xmldom": "^0.9.12",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
