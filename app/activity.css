@@ -1,0 +1,62 @@
+.company-activity, .game-records, .channel {
+  --grid-gap: clamp(1px, .24vw, 4px);
+  margin-top: clamp(4rem, 10svh, 8rem);
+  padding-top: clamp(2.5rem, 6svh, 5rem);
+  border-top: 1px solid var(--border);
+  scroll-margin-top: var(--mast);
+  font-variant-numeric: tabular-nums;
+}
+.company-activity:focus, .channel:focus { outline: none; }
+.activity-heading { display: flex; gap: 1rem; justify-content: space-between; align-items: center; }
+.activity-heading h3, .records-heading { font: 530 clamp(1.85rem,3.55vw,4rem)/1.13 var(--display); letter-spacing: -.035em; margin-top: .75rem; }
+.activity-total { text-align: right; }
+.activity-total strong { display: block; font-size: clamp(3rem,5vw,6rem); line-height: 1; letter-spacing: -.04em; }
+.activity-total p { color: var(--copy); margin-top: .45rem; }
+.activity-heading small, .company-repos small, .activity-caption { color: var(--muted-foreground); font-size: .9rem; }
+.activity-metrics { display: flex; flex-wrap: wrap; gap: .5rem 2rem; margin-block: 2.25rem 1.5rem; align-items: center; color: var(--copy); }
+.activity-metrics b { color: var(--light-gold); font-weight: 600; }
+.activity-metrics button { margin-left: auto; padding-block: .5rem; border-bottom: 1px solid var(--gold); }
+.activity-months, .activity-grid { display: grid; gap: var(--grid-gap); }
+.activity-months { margin-bottom: .55rem; color: var(--muted-foreground); font-size: .825rem; }
+.activity-months span { width: 0; }
+.activity-grid { grid-template-rows: repeat(7,1fr); grid-auto-flow: column; grid-auto-columns: 1fr; cursor: crosshair; }
+.company-activity i { display: block; aspect-ratio: 1; border-radius: min(2px,.13vw); background-color: var(--muted); }
+.company-activity i[data-level='1'] { background-color: #501420; }
+.company-activity i[data-level='2'] { background-color: #952036; }
+.company-activity i[data-level='3'] { background-color: #df3b32; }
+.company-activity i[data-level='4'] { background-color: #e37f45; }
+.company-activity i[data-level='5'] { background-color: #f3cf8a; }
+.activity-grid i[data-selected='true'] { outline: 2px solid var(--foreground); outline-offset: 1px; box-shadow: 0 0 14px var(--ember); }
+.activity-inspect, .activity-controls, .activity-key, .company-repos summary { display: flex; align-items: center; justify-content: space-between; }
+.activity-inspect { gap: .75rem; margin-block: 1rem .75rem; flex-wrap: wrap; color: var(--copy); }
+.activity-controls { gap: .85rem; }
+.activity-controls output { text-align: center; min-width: 16rem; font-size: .96rem; }
+.activity-controls button { border: 1px solid var(--border); width: 40px; height: 40px; display: grid; place-items: center; color: var(--light-gold); }
+.activity-controls button:hover { border-color: var(--gold); }
+.activity-controls button:disabled { opacity: .4; }
+.activity-key { gap: .3rem; font-size: .85rem; }
+.activity-key i { width: .75rem; }
+.activity-caption a { text-decoration: underline; text-underline-offset: .2rem; }
+.company-repos { border-block: 1px solid var(--border); margin-top: 1.5rem; }
+.company-repos summary { padding-block: 1.1rem; gap: .75rem; color: var(--light-gold); list-style: none; }
+.company-repos summary::-webkit-details-marker { display: none; }
+.company-repos[open] summary svg { rotate: 180deg; }
+.company-repos ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: 0 2rem; padding-bottom: 1rem; }
+.company-repos a { display: flex; flex-direction: column; gap: .25rem; border-top: 1px solid var(--border); padding-block: 1rem; overflow-wrap: anywhere; }
+.company-repos a svg { display: inline; color: var(--gold); }
+.company-repos a:hover, .activity-caption a:hover, .activity-metrics button:hover { color: var(--light-gold); }
+
+@media (max-width: 760px) {
+  .activity-heading { flex-direction: column; align-items: flex-start; }
+  .activity-total { text-align: left; }
+  .activity-metrics { margin-block: 1rem; font-size: .93rem; gap: .35rem 1.15rem; }
+  .activity-metrics button { margin-left: 0; }
+  .activity-months span:nth-child(even) { display: none; }
+  .activity-grid i { aspect-ratio: .65; }
+}
+@media (max-width: 480px) {
+  .activity-controls { width: 100%; gap: .3rem; }
+  .activity-controls output { flex: 1; min-width: 0; font-size: .88rem; }
+  .activity-inspect { justify-content: flex-end; }
+  .activity-months { font-size: .75rem; }
+}
