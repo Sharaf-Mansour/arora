@@ -85,14 +85,24 @@
 .replay-titles small { display: block; }
 .replay-titles strong { margin-left: auto; font-size: 1.25rem; }
 .playtime .game-lead strong { font-size: clamp(3.2rem, 5.7vw, 6.5rem); }
-.playtime .game-lead .script-link { margin-top: 1.25rem; }
+.playtime .game-lead { align-self: start; padding-top: 1rem; }
+.library { min-width: 0; }
+.library-controls, .library-filter, .library-pages { display: flex; align-items: center; gap: .8rem; }
+.library-controls { flex-wrap: wrap; margin-top: 1.35rem; }
+.library-filter { min-width: 0; flex: 1 1 12rem; gap: .6rem; padding-inline: .75rem; border: 1px solid var(--input); color: var(--gold); }
+.library-filter:focus-within { border-color: var(--gold); }
+.library-filter input { width: 100%; min-width: 0; color: var(--foreground); min-height: 42px; outline: none; }
+.library-filter input::placeholder { color: var(--muted-foreground); }
+.library-pages { gap: .4rem; }
+.library-pages button, .library-pages select { border: 1px solid var(--input); color: var(--light-gold); min-height: 44px; background: var(--obsidian); }
+.library-pages button { display: grid; place-items: center; width: 44px; }
+.library-pages button:disabled { opacity: .4; }
+.library-pages button:hover:enabled, .library-pages select:hover { border-color: var(--gold); }
+.library-pages select { flex: 1; cursor: pointer; padding-inline: .65rem; font-size: .9rem; text-align: center; }
+.library-empty { color: var(--copy); padding-block: 1.5rem; }
 .game-hours { margin-top: .75rem; }
 .game-hours .micro { color: var(--gold); flex: none; }
-.other-games { margin-top: 2rem; border-block: 1px solid var(--border); }
-.other-games summary { display: flex; justify-content: space-between; align-items: center; gap: .8rem; padding-block: 1rem; color: var(--light-gold); list-style: none; }
-.other-games summary::-webkit-details-marker { display: none; }
-.other-games[open] summary svg { rotate: 180deg; }
-.other-games .game-hours { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 6%; }
+.game-hours a span:nth-child(2) { overflow-wrap: anywhere; }
 .game-hours a { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border); padding-block: 1rem; }
 .game-hours b { margin-left: auto; color: var(--light-gold); font-weight: 500; white-space: nowrap; }
 .game-hours svg { color: var(--gold); }
@@ -124,7 +134,6 @@
   .activity-months span:nth-child(even) { display: none; }
   .activity-grid i { aspect-ratio: .65; }
   .game-grid { grid-template-columns: 100%; }
-  .other-games .game-hours { grid-template-columns: 1fr; }
   .channel-profile { text-align: left; }
   .channel-films { grid-template-columns: 1fr; gap: 2.5rem; }
   .channel-films .micro { margin-top: 1rem; }
@@ -134,6 +143,7 @@
   .game-details { gap: .75rem 1.3rem; }
 }
 @media (max-width: 480px) {
+  .library-pages { width: 100%; }
   .activity-controls { width: 100%; gap: .3rem; }
   .activity-controls output { flex: 1; min-width: 0; font-size: .88rem; }
   .activity-inspect { justify-content: flex-end; }
