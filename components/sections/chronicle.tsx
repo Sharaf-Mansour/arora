@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, Minus, Plus } from 'lucide-react'
 import { RealmHeading } from './realm-heading'
 import { useRealm } from '@/components/realm-provider'
+import { RealmLink } from '@/components/navigation'
 import type { Chapter, Project } from '@/data/portfolio'
 
 const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
@@ -80,6 +81,9 @@ export function Chronicle({ chapters, projects }: { chapters: Chapter[]; project
               <button className="script-link" type="button" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>
                 {expanded ? 'Close record' : 'Read record'}{expanded ? <Minus aria-hidden="true" size={16} /> : <Plus aria-hidden="true" size={16} />}
               </button>
+              {chapter.companyActivity && <RealmLink to="procare" className="script-link">
+                Team contributions <ArrowUpRight size={16} aria-hidden="true" />
+              </RealmLink>}
               {project && <button type="button" className="script-link" onClick={() => open({ project: project.slug })}>
                 {project.title} <ArrowUpRight aria-hidden="true" size={16} />
               </button>}
