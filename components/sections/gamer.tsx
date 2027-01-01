@@ -1,10 +1,11 @@
 'use client'
 
 import { useState } from 'react'
-import { Brain, ChartNoAxesCombined, ChessKnight, Compass, Crosshair, Gem, Shield, Swords } from 'lucide-react'
+import { Brain, ChartNoAxesCombined, ChessKnight, Compass, Crosshair, Gem, Shield } from 'lucide-react'
 import Image from 'next/image'
 import type { Profile } from '@/data/portfolio'
 import { RealmHeading } from './realm-heading'
+import { SteamRecord } from './steam-record'
 import { useRealm } from '@/components/realm-provider'
 
 const levels = [[50,9],[20,29],[80,29],[50,49],[20,69],[80,69],[50,89]]
@@ -25,7 +26,7 @@ export function Gamer({ profile }: { profile: Profile }) {
       <div className="realm-inner gamer-layout">
         <div>
           <RealmHeading id="gamer" caption="Competitive instinct" />
-          <p className="hours"><Swords size={22} aria-hidden="true" /> Dota 2</p>
+          <SteamRecord steam={profile.steam} />
           <p className="prose-copy">{profile.gamer}</p>
           <a className="script-link mt-4" href={profile.gamerSource} target="_blank" rel="noopener noreferrer">Gaming and code on LinkedIn ↗</a>
         </div>
