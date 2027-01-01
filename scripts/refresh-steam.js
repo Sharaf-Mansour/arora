@@ -38,15 +38,14 @@ async function refresh() {
   const html = await response.text();
   if (!html.includes(`"steamid":"${steam.id}"`)) throw new Error("Steam account mismatch");
   const showcase = await readShowcase(html);
-  if (showcase.dotaHours !== null && presence.dotaHours !== null && showcase.dotaHours !== presence.dotaHours) {
+  if (showcase.dotaHours !== null && presence.dotaHours !== null && showcase.dotaHours !== Math.floor(presence.dotaHours)) {
     throw new Error("Steam playtime differs between the profile and feed. Check before updating.");
   }
   const record = steamProfile.parse({
     ...steam, ...showcase, asOf: presence.checkedAt.slice(0, 10),
-    dotaHours: showcase.dotaHours ?? presence.dotaHours,
   });
   await writeFile(new URL("../data/steam.json", import.meta.url), JSON.stringify(record, null, 2) + "\n");
-  console.log(`${record.asOf} · Steam level ${record.level} · ${record.games} games · ${record.badges} badges · ${record.dotaHours} Dota 2 hours`);
+  console.log(`${record.asOf} · Steam level ${record.level} · ${record.games} games · ${record.badges} badges`);
 }
 
 if (import.meta.main) await refresh();
