@@ -1,0 +1,42 @@
+[
+  {
+    "year": 2026, "games": 51, "newGames": 28, "achievements": 222, "rare": 52, "streak": 45, "sessions": 1194,
+    "top": [
+      { "title": "Dota 2", "share": 57, "sessions": 587 },
+      { "title": "Age of Empires II: Definitive Edition", "share": 24, "sessions": 103 },
+      { "title": "Counter-Strike 2", "share": 5, "sessions": 81 }
+    ]
+  },
+  {
+    "year": 2025, "games": 35, "newGames": 21, "achievements": 123, "rare": 45, "streak": 74,
+    "top": [
+      { "title": "Dota 2", "share": 51, "sessions": 493 },
+      { "title": "Age of Empires II: Definitive Edition", "share": 21, "sessions": 46 },
+      { "title": "Counter-Strike 2", "share": 11, "sessions": 170 }
+    ]
+  },
+  {
+    "year": 2024, "games": 33, "newGames": 21, "achievements": 181, "rare": 19, "streak": 106,
+    "top": [
+      { "title": "Dota 2", "share": 49, "sessions": 547 },
+      { "title": "Warframe", "share": 28, "sessions": 128 },
+      { "title": "Counter-Strike 2", "share": 11, "sessions": 132 }
+    ]
+  },
+  {
+    "year": 2023, "games": 68, "newGames": 54, "achievements": 50, "rare": 1, "streak": 13,
+    "top": [
+      { "title": "Dota 2", "share": 53, "sessions": 170 },
+      { "title": "Counter-Strike 2", "share": 20, "sessions": 136 },
+      { "title": "Bridge Constructor Portal", "share": 15, "sessions": 19 }
+    ]
+  },
+  {
+    "year": 2022, "games": 98, "newGames": 37, "achievements": 5041, "rare": 17, "streak": 35,
+    "top": [
+      { "title": "Dota 2", "share": 39, "sessions": 453 },
+      { "title": "Warframe", "share": 15, "sessions": 98 },
+      { "title": "Counter-Strike 2", "share": 2, "sessions": 31 }
+    ]
+  }
+]
