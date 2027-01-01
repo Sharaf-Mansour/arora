@@ -1,5 +1,19 @@
 # ARORA agent tasks
 
+## Portfolio review and public activity · January 1, 2027
+
+Starting revision `08829f0`. See [Sharaf’s decisions](HUMAN_TASKS.md).
+
+- [x] Keep personal location off the site, as requested in chat. The profile, terminal and structured data already omit a personal base.
+- [x] Add the ProRad announcement to the ProCare record in [content](data/content.json) with a source link. Keep it separate from launched products.
+- [x] Revise the Gamer introduction to focus on play and highlights without claiming a player title.
+- [ ] Rank the gallery and public search by GitHub stars, breaking ties by recent pushes. Include the original archived exam project alongside its successor.
+- [ ] Apply each remaining decision to the public content and record its scope.
+- [ ] Verify the ProCare account, distinguish the company contribution graph from personal activity and link the public repositories.
+- [ ] Expand the Gamer section with verifiable Steam playtime and performance figures.
+- [ ] Verify the supplied YouTube channel and curate public videos.
+- [ ] Check the revised data, production build, desktop layout, mobile layout and interactions.
+
 ## Public portfolio refresh · December 31, 2026 – January 1, 2027
 
 - [x] Compare the profile with LinkedIn Experience, Education, Projects, certificates and dated posts. Check the current ProCare site and its three linked product guides.
