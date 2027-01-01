@@ -6,6 +6,7 @@ const repository = z.object({
   language: z.string().nullable(),
   fork: z.boolean(),
   archived: z.boolean(),
+  stars: z.int().nonnegative(),
   pushedAt: z.iso.datetime().nullable(),
 });
 
@@ -23,11 +24,12 @@ export type Inventory = z.infer<typeof inventory>;
 // Use the public user endpoint without credentials. Never follow a repository
 // URL supplied by a response or expose unreviewed descriptions and homepages.
 export async function fetchInventory(owner: string, request = fetch): Promise<Inventory> {
-  const pageSchema = z.array(repository.omit({ pushedAt: true }).extend({
+  const pageSchema = z.array(repository.omit({ pushedAt: true, stars: true }).extend({
     owner: z.object({ login: z.literal(owner) }),
     private: z.literal(false),
     visibility: z.literal("public"),
     pushed_at: repository.shape.pushedAt,
+    stargazers_count: repository.shape.stars,
   }));
   const repositories: Inventory["repositories"] = [];
   const signal = AbortSignal.timeout(10000);
@@ -47,11 +49,12 @@ export async function fetchInventory(owner: string, request = fetch): Promise<In
     const rows = pageSchema.parse(await response.json());
     const date = new Date(response.headers.get("date") ?? Date.now()).toISOString().slice(0, 10);
     if (!asOf || date < asOf) asOf = date;
-    for (const { name, language, fork, archived, pushed_at } of rows) {
-      repositories.push({ name, language, fork, archived, pushedAt: pushed_at });
+    for (const { name, language, fork, archived, pushed_at, stargazers_count } of rows) {
+      repositories.push({ name, language, fork, archived, stars: stargazers_count, pushedAt: pushed_at });
     }
     if (rows.length < 100) break;
   }
-  repositories.sort((a, b) => (b.pushedAt ?? "").localeCompare(a.pushedAt ?? ""));
+  repositories.sort((a, b) => b.stars - a.stars ||
+    (b.pushedAt ?? "").localeCompare(a.pushedAt ?? "") || a.name.localeCompare(b.name));
   return inventory.parse({ owner, asOf, repositories });
 }
