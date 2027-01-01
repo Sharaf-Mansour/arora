@@ -100,48 +100,71 @@ function SteamReplay({ replays, steamId }: { replays: Replay[]; steamId: string 
 }
 
 function GameHours({ record, steamUrl }: { record: GamingRecord; steamUrl: string }) {
-  const total = record.games.reduce((sum, game) => sum + game.hours, 0)
+  const { games, asOf } = record.library
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(0)
+  const { cue } = useRealm()
+  const matches = matchingTitles(games, query)
+  const pages = Math.ceil(matches.length / pageSize)
+  const first = page * pageSize
+  const total = games.reduce((sum, game) => sum + game.minutes, 0)
+  const range = (i: number) => `${i * pageSize + 1}–${Math.min((i + 1) * pageSize, matches.length)}`
+  function changePage(index: number) {
+    setPage(index)
+    cue('key')
+  }
+
   return (
-    <div className="playtime">
-      <div className="game-grid">
-        <div className="game-lead">
-          <p className="eyebrow">Total played</p>
-          <strong className="engraved">{hours.format(total)}</strong>
-          <p>hours across my top {record.games.length} Steam titles</p>
-          <Source href={`${steamUrl}/games/?tab=all`} label="Steam library" />
-          <p className="activity-caption">As of <time dateTime={record.libraryAsOf}>{date.format(new Date(record.libraryAsOf))}</time></p>
-        </div>
-        <div>
-          <h4 className="font-serif">Most played on Steam</h4>
-          <ol className="game-hours" aria-label="Steam titles by total playtime">
-            {record.games.map((game, index) => (
-              <li key={game.id}>
-                <a href={`https://store.steampowered.com/app/${game.id}/`} target="_blank" rel="noopener noreferrer">
-                  <span className="micro" aria-hidden="true">{ordinal(index + 1)}</span>
-                  <span>{game.title}</span>
-                  <b>{hours.format(game.hours)} h</b>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ol>
-        </div>
+    <div className="playtime game-grid">
+      <div className="game-lead">
+        <p className="eyebrow">Total played</p>
+        <strong className="engraved">{totalHours(total)}</strong>
+        <p>hours across {number(games.length)} Steam titles</p>
+        <dl className="game-details">
+          <div><dt>Titles over 100 hours</dt><dd>{games.filter(game => game.minutes > 6000).length}</dd></div>
+          <div><dt>Titles over 1,000 hours</dt><dd>{games.filter(game => game.minutes > 60000).length}</dd></div>
+        </dl>
+        <Source href={`${steamUrl}/games/?tab=all`} label="Steam library" />
+        <p className="activity-caption">Includes offline play and software · <time dateTime={asOf}>{date.format(new Date(asOf))}</time></p>
       </div>
-      {record.reviewedGames.length > 0 && <details className="other-games">
-        <summary>Other games I’ve reviewed ({record.reviewedGames.length}) <ChevronDown size={18} aria-hidden="true" /></summary>
-        <p className="activity-caption">Lifetime hours from public Steam reviews as of {date.format(new Date(record.asOf))}.</p>
-        <ul className="game-hours">
-          {record.reviewedGames.map(game => (
-            <li key={game.id}>
-              <a href={`${steamUrl}/recommended/${game.id}/`} target="_blank" rel="noopener noreferrer">
+      <div className="library">
+        <h4 className="font-serif">Most played on Steam</h4>
+        <div className="library-controls">
+          <label className="library-filter">
+            <Search size={16} aria-hidden="true" />
+            <input type="search" aria-label="Search Steam titles" placeholder="Search titles" value={query}
+              onChange={event => { setQuery(event.target.value); setPage(0) }} />
+          </label>
+          {pages > 0 && <div className="library-pages">
+            <button type="button" aria-label="Previous Steam titles" disabled={!page} onClick={() => changePage(page - 1)}>
+              <ChevronLeft size={18} aria-hidden="true" />
+            </button>
+            <select aria-label="Steam results range" value={page} onChange={event => changePage(Number(event.target.value))}>
+              {Array.from({ length: pages }, (_, i) => (
+                <option value={i} key={i}>{range(i)} of {number(matches.length)}</option>
+              ))}
+            </select>
+            <button type="button" aria-label="Next Steam titles" disabled={page === pages - 1} onClick={() => changePage(page + 1)}>
+              <ChevronRight size={18} aria-hidden="true" />
+            </button>
+          </div>}
+        </div>
+        <p className={pages ? 'sr-only' : 'library-empty'} role="status">
+          {pages ? `Showing ${range(page)} of ${matches.length} Steam titles` : 'No played titles match your search.'}
+        </p>
+        <ol className="game-hours" aria-label="Steam titles by total playtime">
+          {matches.slice(first, first + pageSize).map(game => (
+            <li key={game.id} value={game.rank}>
+              <a href={`https://store.steampowered.com/app/${game.id}/`} target="_blank" rel="noopener noreferrer">
+                <span className="micro"><span className="sr-only">Rank </span>{ordinal(game.rank)}</span>
                 <span>{game.title}</span>
-                <b>{hours.format(game.hours)} h</b>
+                <b title={`${number(game.minutes)} minutes`}>{duration(game.minutes)}</b>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
             </li>
           ))}
-        </ul>
-      </details>}
+        </ol>
+      </div>
     </div>
   )
 }
