@@ -121,7 +121,17 @@
 
 .gamer-layout { display: grid; grid-template-columns: 43% 51%; gap: 0 6%; align-items: center; }
 .gamer-world { position: absolute; z-index: -1; width: 75%; inset: 0 0 0 auto; overflow: hidden; opacity: .45; mask-image: radial-gradient(ellipse at center, var(--background), transparent 72%); }
-.hours { display: flex; gap: .8rem; align-items: center; color: var(--light-gold); margin-block: 2rem 1.2rem; font: 500 clamp(1.1rem,1.65vw,1.75rem) var(--display); }
+.steam-record { margin-block: 1.5rem; padding-block: .35rem 1.1rem; border-block: 1px solid var(--border); font-variant-numeric: tabular-nums; }
+.steam-heading, .steam-stats, .steam-dates { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem 1.1rem; }
+.steam-heading { justify-content: space-between; }
+.steam-status { display: flex; gap: .5rem; align-items: center; font-size: .9rem; color: var(--copy); overflow-wrap: anywhere; }
+.steam-status::before { content: ''; flex: none; width: .48rem; height: .48rem; border-radius: 50%; border: 1px solid currentColor; }
+.steam-status[data-state]::before { background: currentColor; }
+.steam-status[data-state='online'] { color: #8dd9fc; }
+.steam-status[data-state='in-game'] { color: #b4dc85; }
+.hours { display: flex; gap: .7rem; align-items: center; color: var(--light-gold); margin-block: .5rem; font: 550 clamp(1.1rem,1.8vw,1.75rem) var(--display); }
+.steam-stats { color: var(--foreground); font-size: .975rem; }
+.steam-dates { font-size: .875rem; color: var(--muted-foreground); margin-top: .25rem; }
 .talent-tree { position: relative; height: clamp(34rem, 71svh, 52rem); grid-column: 2; grid-row: 1/3; }
 .talent-tree > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .talent-tree path { stroke: var(--gold); stroke-width: 1; opacity: .6; }
@@ -221,8 +231,13 @@
   .star-node span { width: 110%; font-size: .875rem; text-align: center; }
   .star-node { width: 34%; }
   .star-node span { top: calc(100% + .38rem); }
-  .hours { margin-top: 1.4rem; }
+  .steam-stats, .steam-heading, .steam-dates { column-gap: .8rem; }
+  .steam-heading .script-link { gap: .35rem; letter-spacing: .07em; }
   .portal-center .engraved { font-size: clamp(2rem, 8vw,3.2rem); }
   .portal-center { padding-block: 6rem; }
   .contact-links .script-link { letter-spacing: .04em; gap: .22rem; }
+}
+@media (max-width: 370px) {
+  .steam-stats, .steam-dates { justify-content: space-between; font-size: .875rem; column-gap: .45rem; }
+  .tally-band a { padding-inline: .25rem; }
 }
