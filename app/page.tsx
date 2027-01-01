@@ -12,6 +12,8 @@ import { Portal } from '@/components/sections/portal'
 import { Overlays } from '@/components/overlays'
 import { getPortfolio } from '@/data/portfolio'
 
+// Cache the complete page, while each generation reads a fresh GitHub inventory.
+export const dynamic = 'force-static'
 export const revalidate = 21600
 
 export default async function Page() {
@@ -25,7 +27,7 @@ export default async function Page() {
     '@graph': [{
       '@type': 'Person', name: profile.title, alternateName: profile.alias,
       jobTitle: profile.role, description: profile.bio, worksFor: employer,
-      sameAs: [profile.github, profile.linkedin], affiliation: [venture, partner],
+      sameAs: [profile.github, profile.linkedin, profile.steam.url], affiliation: [venture, partner],
       knowsAbout: domains.map(({ title }) => title),
     }, employer, { ...venture, founder: person }, { ...partner, founder: person },
     ...projects.map(project => ({
