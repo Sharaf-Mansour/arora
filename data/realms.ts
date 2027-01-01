@@ -10,7 +10,7 @@ export const realms = [
 ] as const
 
 export type RealmId = (typeof realms)[number]['id']
-export type Destination = RealmId | 'procare' | 'youtube'
+export type Destination = RealmId | 'procare' | 'game-records' | 'youtube'
 export const mainNav = realms.filter(({ id }) => !['monument', 'mind'].includes(id))
 export const qualityLevels = ['Auto', 'Low', 'Medium', 'High', 'Ultra'] as const
 export type Quality = (typeof qualityLevels)[number]
