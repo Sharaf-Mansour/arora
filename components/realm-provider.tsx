@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig } from 'motion/react'
-import type { Detail, Quality, RealmId } from '@/data/realms'
+import type { Destination, Detail, Quality } from '@/data/realms'
 import { useDirector } from '@/hooks/use-director'
 import { Soundscape, type Cue } from '@/lib/soundscape'
 
@@ -10,7 +10,7 @@ type Panel = 'menu' | 'settings' | 'terminal' | 'laboratory' | 'repositories' | 
 interface RealmState {
   panel: Panel
   open: (panel: Panel) => void
-  go: (id: RealmId, immediate?: boolean) => void
+  go: (id: Destination, immediate?: boolean) => void
   quality: Quality
   detail: Detail
   setQuality: (quality: Quality) => void
@@ -106,7 +106,7 @@ export function RealmProvider({ children }: { children: ReactNode }) {
     if (next) cue(typeof next === 'object' || next === 'laboratory' ? 'portal' : 'key')
     setPanel(next)
   }, [cue])
-  const go = useCallback((id: RealmId, immediate = false) => {
+  const go = useCallback((id: Destination, immediate = false) => {
     const target = document.getElementById(id)
     if (!target) return
     setPanel(null)
