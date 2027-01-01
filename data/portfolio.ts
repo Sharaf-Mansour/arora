@@ -2,6 +2,7 @@ import { z } from "zod";
 import content from "./content.json";
 import snapshot from "./github.json";
 import { fetchInventory, inventory, repositoryName } from "./github";
+import { steam } from "./steam";
 
 const text = z.string().trim().min(1);
 const link = z.url({ protocol: /^https$/ });
@@ -50,6 +51,7 @@ const profile = z
   })
   .transform(p => ({
     ...p,
+    steam,
     leadership: `${p.role} at ${p.organization}. Founder and owner of ${p.venture}. ${p.otherRole} at ${p.partner}.`,
   }))
   .parse(content.profile);
