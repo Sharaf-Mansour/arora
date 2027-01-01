@@ -13,7 +13,7 @@
 .brand { width: fit-content; display: inline-flex; align-items: center; gap: .85rem; font-size: clamp(1.3rem, 1.65vw, 1.8rem); font-weight: 620; text-transform: uppercase; letter-spacing: .23em; line-height: 1; }
 .brand-mark { width: clamp(2.3rem, 3.16vw, 3.3rem); }
 .brand:hover .brand-mark { filter: brightness(1.3); }
-.main-nav { display: flex; gap: clamp(1.6rem, 3.15vw, 4rem); height: 100%; }
+.main-nav { display: flex; gap: clamp(1rem, 2.2vw, 3.5rem); height: 100%; }
 .main-nav a { color: var(--copy); position: relative; display: flex; align-items: center; font-weight: 500; font-size: .875rem; text-transform: uppercase; letter-spacing: .125em; transition: color .25s; }
 .main-nav a:hover, .main-nav a[aria-current] { color: var(--foreground); }
 .main-nav a::before, .main-nav a::after { content: ''; position: absolute; left: 50%; opacity: 0; transition: opacity .3s ease, width .35s ease; }
