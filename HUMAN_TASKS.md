@@ -1,17 +1,18 @@
 # ARORA human tasks
 
-## Public portfolio refresh · January 1, 2027
+## Portfolio review and public activity · January 1, 2027
+
+Sharaf requested this review in chat against revision `08829f0`. Decisions below apply to the current edits in this workspace. Final review and deployment remain separate.
+
+- [x] **1. Personal location** — On January 1, Sharaf chose “Show no personal location” in chat. Keep the profile, metadata and terminal free of a personal base. Employers and educational institutions retain their own locations.
 
 - [x] **Steam** — Sharaf supplied [zxdelta](https://steamcommunity.com/id/zxdelta). The public profile and feed showed 26,109 Dota 2 hours. The Gamer section now checks status directly.
 
-### Optional decisions for Sharaf
+### Remaining decisions
 
-Leave a comment beside any item you want to change. The current version works with these decisions open.
-
-- [ ] **Location** — [LinkedIn](https://www.linkedin.com/in/sharaf-mansour/) lists Cairo, [GitHub](https://github.com/Sharaf-Mansour) lists Dublin, and the ProCare position is remote. Which location, if any, should appear as your personal base? The site leaves this open.
-- [ ] **ProRad** — Share a public release or product page if one is available. The [six-month post](https://www.linkedin.com/feed/update/urn:li:activity:7448474457897345024/) announced a target for H2 2026. The [current ProCare catalog](https://www.procare.expert/#products) does not list it.
-- [ ] **Competitive history** — If you want to include professional play, add a team, tournament or player record here. The [gaming post](https://www.linkedin.com/feed/update/urn:li:activity:7398399415302029312/) and Steam support competitive play and playtime. Neither establishes a professional career.
-- [ ] **Featured work** — Review the first three gallery picks, Cinematic Video Starter, AroraQL and FinTrack. All 130 public repositories remain searchable. Edit [the project order](data/content.json) or leave preferred titles here.
+- [x] **2. ProRad** — On January 1, Sharaf chose “Mention it as announced, without a release claim” in chat. The ProCare record links the [H2 2026 announcement](https://www.linkedin.com/feed/update/urn:li:activity:7448474457897345024/). The current catalog stays at three products.
+- [x] **3. Gaming profile** — On January 1, Sharaf chose “Focus on the stats without a player title” in chat. Use sourced playtime, results and clips. Omit competitive and professional titles.
+- [x] **4. Featured work** — On January 1, Sharaf requested his highest-starred projects in place of the editorial picks. Public originals lead, including the labeled archive. CVBuilder and ServerMTA2.0 have six stars each. SimpleAPIArchitecture has the latest push among three projects with three stars.
 
 See [agent tasks](AGENT_TASKS.md) for implementation and verification.
 
