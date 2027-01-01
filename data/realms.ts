@@ -10,7 +10,7 @@ export const realms = [
 ] as const
 
 export type RealmId = (typeof realms)[number]['id']
-export const mainNav = realms.filter(({ id }) => !['monument', 'mind', 'gamer'].includes(id))
+export const mainNav = realms.filter(({ id }) => !['monument', 'mind'].includes(id))
 export const qualityLevels = ['Auto', 'Low', 'Medium', 'High', 'Ultra'] as const
 export type Quality = (typeof qualityLevels)[number]
 export type Detail = Exclude<Quality, 'Auto'>
