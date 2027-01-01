@@ -4,6 +4,7 @@
 @import 'lenis/dist/lenis.css';
 @import './throne.css';
 @import './realms.css';
+@import './activity.css';
 @import './overlays.css';
 
 @custom-variant dark (&:is(.dark *));
