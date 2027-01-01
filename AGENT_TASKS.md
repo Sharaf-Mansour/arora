@@ -1,18 +1,39 @@
 # ARORA agent tasks
 
+## Steam playtime order · January 1, 2027
+
+Sharaf corrected the Game hours list from build `gBpa12gy8wQSBO3aPdS3s` with a [Steam library screenshot supplied in chat](HUMAN_TASKS.md). The [library page](https://steamcommunity.com/id/zxdelta/games/?tab=all) requires sign-in. The earlier review pages omitted titles without reviews and showed lower values for Dota 2 and Counter-Strike 2.
+
+- [x] Use the six Total Played values in [gaming.json](data/gaming.json) in descending order. Together they account for 31,384.6 hours. Confirm the app IDs for Warframe, OBS Studio, Age of Empires II: Definitive Edition and PAYDAY 2 against the Steam store.
+- [x] Separate nine additional reviewed games from the ranked list. Keep the library date separate from the date of the public review refresh and exclude duplicate app IDs.
+- [x] Source the Dota 2 figure from the library. Use the live Steam figure when it exceeds the library value. Keep online status independent of the playtime snapshot.
+- [x] Run `bun run refresh:steam` and `bun run refresh:gaming` and compare the [library data](data/gaming.json) before and after. All six entries and the date matched. Add tests for order, tie handling, out-of-date public values and duplicate games.
+- [x] Local production build `1Y0u54Ur5svPsNkq9E4Kq`, TypeScript and 19 tests with 153 assertions passed. The homepage and status endpoint returned HTTP 200. The Steam status loaded without reducing the displayed 26,111.2 Dota 2 hours. Confirmed the six rows are in descending order and fit at 320, 619, 1000 and 1280 pixels. Opened the separate list of nine public reviews. The local preview remains on port 3147.
+
 ## Portfolio review and public activity · January 1, 2027
 
-Starting revision `08829f0`. See [Sharaf’s decisions](HUMAN_TASKS.md).
+Starting revision `08829f0`. The first four decisions are in the history through `65d6b72`. The remaining work builds on that revision. See [Sharaf’s decisions](HUMAN_TASKS.md).
 
 - [x] Keep personal location off the site, as requested in chat. The profile, terminal and structured data already omit a personal base.
 - [x] Add the ProRad announcement to the ProCare record in [content](data/content.json) with a source link. Keep it separate from launched products.
 - [x] Revise the Gamer introduction to focus on play and highlights without claiming a player title.
-- [ ] Rank the gallery and public search by GitHub stars, breaking ties by recent pushes. Include the original archived exam project alongside its successor.
-- [ ] Apply each remaining decision to the public content and record its scope.
-- [ ] Verify the ProCare account, distinguish the company contribution graph from personal activity and link the public repositories.
-- [ ] Expand the Gamer section with verifiable Steam playtime and performance figures.
-- [ ] Verify the supplied YouTube channel and curate public videos.
-- [ ] Check the revised data, production build, desktop layout, mobile layout and interactions.
+- [x] Rank the gallery and public search by GitHub stars, breaking ties by recent pushes. Include the original archived exam project alongside its successor. The [inventory](data/github.json) includes forks, while the gallery shows originals. All 16 case studies remain available.
+- [x] Record Sharaf’s approval of the local portfolio in [human tasks](HUMAN_TASKS.md) for decision 5. Leave the reviewed design and public content as approved.
+- [x] Record decision 6 in [human tasks](HUMAN_TASKS.md). Sharaf requested a local build and will handle deployment. No Vercel preview or production deployment is in scope.
+- [x] Match [ProCare Experts](https://github.com/mmgalal2002) to the supplied screenshot and [company site](https://www.procare.expert/). Verify the [public graph](https://github.com/users/mmgalal2002/contributions) against its daily counts. Show the account separately with [eight public repositories](data/procare.json), including three forks.
+- [x] Add [reviewed game hours](data/gaming.json), [Steam Replay](data/replays.json) and OpenDota results. Run `bun run refresh:gaming` and check the account ID against the supplied Steam profile.
+- [x] Verify [Sharaf Mansour on YouTube](https://www.youtube.com/@SharafMansour) against the [channel feed](https://www.youtube.com/feeds/videos.xml?channel_id=UCXVgRrbibLfvDFzSb0jroLw). Feature [Lord Arora 2027](https://www.youtube.com/watch?v=gU6bg20lPcA), [Zeus vs. Void](https://www.youtube.com/watch?v=mTFgKxRsZE8) and [PlasticDash](https://www.youtube.com/watch?v=0t8gsTDkNvo). Add YouTube to the profile metadata, contact links and video starter case study.
+- [x] Check the revised data, production build, desktop layout, mobile layout and interactions. Local build `buC_gqED8TZUXr5F1nXYn` ran under Bun 1.5.0 on port 3147. Verify the 16 structured project records, four profile links, company profile, social image, Steam status, leading gallery cards, archive link, calendar day selector, eight company links, five Replay years, hero results, review hours and three video thumbnails at desktop and phone widths. Widths checked include 1280, 390 and 320 pixels.
+- [x] Add the [YouTube refresh](scripts/refresh-youtube.ts) to verify the channel ID and all three video credits before writing the [dated counts](data/youtube.json). The figures and video selection match the reviewed version. Document the five manual refresh commands in [README](README.md#content-updates).
+- [x] Select High and Ultra in the local production preview and verify the WebGL throne renders in each setting. No browser errors appeared. Three.js reported a deprecation warning for `THREE.Clock`.
+- [x] Verify local production build `gBpa12gy8wQSBO3aPdS3s` using Bun 1.5.0 and Next.js 16.5.3. Frozen installation, TypeScript, 17 tests with 139 assertions and `bun run build` passed. Compared with the approved build, the server-rendered text, 79 links, eight image sources, 24 metadata elements and JSON-LD matched. The homepage and Steam endpoint returned HTTP 200. The endpoint reported offline and 26,109 Dota 2 hours at 08:31 UTC. Tested `games`, `youtube` and `procare` from the terminal and verified all three thumbnails loaded.
+
+### Public activity sources checked January 1
+
+- GitHub’s year view for the company account covered December 28, 2025 through January 1, 2027. The 370 daily counts added up to 17,215 contributions across 328 active days. The longest run was 39 days. June 15 reached 548. [GitHub counts multiple kinds of contributions](https://docs.github.com/en/account-and-profile/reference/profile-contributions-reference), which can include anonymized private activity. Only public repositories appear by name.
+- The two [Steam review pages](https://steamcommunity.com/id/zxdelta/recommended/?l=english) provide lifetime hours for 11 titles. These cover a subset of the library. The five annual [Steam Replay reports](https://store.steampowered.com/yearinreview/76561198086692477/2026) give sessions and percentages of time. The 2026 profile showcase gives the total of 1,194 sessions.
+- The [OpenDota profile](https://api.opendota.com/api/players/126426749) matches Steam ID `76561198086692477`. Use [wins and losses](https://api.opendota.com/api/players/126426749/wl) for the 4,089 tracked matches. [Totals](https://api.opendota.com/api/players/126426749/totals) cover the same sample for kills and assists. [Hero records](https://api.opendota.com/api/players/126426749/heroes) cover 120 heroes. Calculate win rates per hero.
+- The [YouTube header](https://www.youtube.com/@SharafMansour/videos) showed 743 subscribers and 108 videos. The [dated counts](data/youtube.json) are separate from the video selections in [content](data/content.json).
 
 ## Public portfolio refresh · December 31, 2026 – January 1, 2027
 
