@@ -8,7 +8,6 @@ export const steamProfile = z.object({
   id: z.string().regex(/^\d{17}$/),
   memberSince: z.iso.date(),
   asOf: z.iso.date(),
-  dotaHours: count,
   level: count,
   games: count,
   badges: count,
@@ -40,7 +39,7 @@ export function parseSteamProfile(xml: string) {
   );
   const hours = dota && field(dota, "hoursOnRecord");
   const dotaHours = hours && /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(hours)
-    ? Math.floor(Number(hours.replaceAll(",", ""))) : null;
+    ? Number(hours.replaceAll(",", "")) : null;
   return { state, detail, game, dotaHours };
 }
 
