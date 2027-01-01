@@ -3,6 +3,9 @@ import content from "./content.json";
 import snapshot from "./github.json";
 import { fetchInventory, inventory, repositoryName } from "./github";
 import { steam } from "./steam";
+import { libraryDotaHours } from "./gaming";
+import { channelStats } from "./youtube";
+import channelSnapshot from "./youtube.json";
 
 const text = z.string().trim().min(1);
 const link = z.url({ protocol: /^https$/ });
@@ -29,6 +32,16 @@ const profile = z
     bio: text,
     github: z.literal(`https://github.com/${fallback.owner}`),
     linkedin: link,
+    youtube: z.object({
+      url: z.string().regex(/^https:\/\/www\.youtube\.com\/@[\w.-]+$/),
+      channelId: z.string().regex(/^UC[\w-]{22}$/),
+      featured: z.array(z.object({
+        id: z.string().regex(/^[\w-]{11}$/),
+        category: text,
+        title: text,
+        duration: z.string().regex(/^\d+:[0-5]\d$/),
+      })).length(3).refine(items => new Set(items.map(item => item.id)).size === items.length),
+    }),
     company: link,
     partner: text,
     partnerUrl: link,
@@ -51,7 +64,8 @@ const profile = z
   })
   .transform(p => ({
     ...p,
-    steam,
+    steam: { ...steam, dotaHours: libraryDotaHours },
+    youtube: { ...p.youtube, ...channelStats.parse(channelSnapshot) },
     leadership: `${p.role} at ${p.organization}. Founder and owner of ${p.venture}. ${p.otherRole} at ${p.partner}.`,
   }))
   .parse(content.profile);
