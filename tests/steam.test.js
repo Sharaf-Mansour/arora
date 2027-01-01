@@ -1,6 +1,7 @@
 import { expect, spyOn, test } from "bun:test";
 import { GET } from "../app/api/steam/route";
 import { fetchSteamPresence, parseSteamProfile, steam } from "../data/steam";
+import { libraryDotaHours } from "../data/gaming";
 import { readShowcase } from "../scripts/refresh-steam";
 
 const profile = (state, fields = "") => `<profile>
@@ -58,6 +59,12 @@ test("the public route never substitutes offline for missing, private or failed 
     const ok = await GET();
     expect(ok.headers.get("cache-control")).toContain("s-maxage=60");
     expect((await ok.json()).game).toBe("Game & Co.");
+    for (const hours of ["26,109", "26,111.2", "27,012.7"]) {
+      request.mockResolvedValueOnce(new Response(profile("offline", game(570, hours))));
+      const status = await (await GET()).json();
+      expect(status.dotaHours).toBe(Math.max(libraryDotaHours, Number(hours.replace(",", ""))));
+      expect(status.state).toBe("offline");
+    }
     request.mockResolvedValueOnce(new Response(null, { status: 429 }))
       .mockResolvedValueOnce(new Response(profile("offline").replace("public", "private")))
       .mockRejectedValueOnce(new Error("Connection unavailable"));
