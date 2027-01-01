@@ -7,7 +7,7 @@ import content from "../data/content.json";
 
 const publicRepo = (name, overrides = {}) => ({
   name, owner: { login: snapshot.owner }, private: false, visibility: "public",
-  language: null, fork: false, archived: false, pushed_at: null, ...overrides,
+  language: null, fork: false, archived: false, pushed_at: null, stargazers_count: 0, ...overrides,
 });
 const page = rows => Response.json(rows, { headers: { date: "Thu, 31 Dec 2026 19:00:00 GMT" } });
 const first = Array.from({ length: 100 }, (_, i) => publicRepo(`lib-${i}`));
@@ -31,7 +31,7 @@ test("reads every page without credentials and exposes only reviewed fields", as
   expect(result.asOf).toBe("2026-12-31");
   expect(result.repositories).toHaveLength(101);
   expect(result.repositories[0]).toEqual({
-    name: "last", pushedAt: "2026-12-01T08:00:00Z", fork: true, language: null, archived: false,
+    name: "last", pushedAt: "2026-12-01T08:00:00Z", fork: true, language: null, archived: false, stars: 0,
   });
 });
 
@@ -42,6 +42,7 @@ test("rejects private, foreign, duplicate and malformed entries", async () => {
     [publicRepo("a", { owner: { login: "other" } })],
     [publicRepo("a"), publicRepo("A")],
     [publicRepo("../other")],
+    [publicRepo("a", { stargazers_count: -1 })],
   ]) {
     await expect(fetchInventory(snapshot.owner, () => page(rows))).rejects.toThrow();
   }
@@ -66,7 +67,7 @@ test("uses the whole dated snapshot if a subsequent page fails", async () => {
   }
 });
 
-test("a fresh list removes unavailable, forked and archived showcases and stale companion links", async () => {
+test("a fresh list drops unavailable projects, forks and stale links while labeling public archives", async () => {
   const sample = content.projects.find(p => p.link?.startsWith("https://github.com/"));
   const others = content.projects.filter(p => p !== sample);
   const result = await getPortfolio(() => page([
@@ -76,6 +77,20 @@ test("a fresh list removes unavailable, forked and archived showcases and stale 
   ]));
   expect(result.snapshot).toBe(false);
   expect(result.github.repositories).toHaveLength(3);
-  expect(result.projects.map(p => p.repository)).toEqual([sample.repository]);
-  expect(result.projects[0].link).toBeUndefined();
+  expect(result.projects).toHaveLength(2);
+  expect(result.projects.find(p => p.repository === sample.repository).link).toBeUndefined();
+  expect(result.projects.find(p => p.repository === others[0].repository).archived).toBe(true);
+});
+
+test("star order includes archives, breaks ties by push date and keeps forks off the gallery", async () => {
+  const result = await getPortfolio(() => page([
+    publicRepo("SimpleAPIArchitecture", { stargazers_count: 3 }),
+    publicRepo("ServerMTA2.0", { archived: true, stargazers_count: 6, pushed_at: "2024-05-17T02:15:46Z" }),
+    publicRepo("CVBuilder", { stargazers_count: 6, pushed_at: "2025-10-31T09:30:28Z" }),
+    publicRepo("FinTrack", { stargazers_count: 15, fork: true }),
+  ]));
+  expect(result.projects.map(p => [p.repository, p.stars])).toEqual([
+    ["CVBuilder", 6], ["ServerMTA2.0", 6], ["SimpleAPIArchitecture", 3],
+  ]);
+  expect(result.github.repositories).toHaveLength(4);
 });
