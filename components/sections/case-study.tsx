@@ -23,7 +23,7 @@ export function CaseStudy({ projects, slug }: { projects: Project[]; slug: strin
         </div>
       </div>
       <article className="case-text" key={project.slug} aria-live="polite" tabIndex={0} data-lenis-prevent>
-        <p className="eyebrow">{project.phase}</p>
+        <p className="eyebrow">{project.archived && 'Archived · '}{project.phase}{project.stars > 0 && ` · ★ ${project.stars}`}</p>
         <DialogTitle>{project.title}</DialogTitle>
         <DialogDescription>{project.overview}</DialogDescription>
         {[["The problem",project.problem],["Technical approach",project.approach],["Technology stack",project.stack.join(' · ')],["Result",project.outcome]].map(([heading,copy]) => (
