@@ -72,9 +72,9 @@ export function Creations({ projects, github }: { projects: Project[]; github: I
               const content = (
                 <>
                   <span className="archway">
-                    <span className="project-order font-serif">
-                      {repo.stars > 0 ? <><Star size={15} fill="currentColor" aria-hidden="true" /> {repo.stars}</> : ordinal(i+1)}
-                    </span>
+                    {repo.stars > 0 && <span className="project-order font-serif">
+                      <Star size={15} fill="currentColor" aria-hidden="true" /> {repo.stars}<span className="sr-only"> GitHub stars</span>
+                    </span>}
                     <ProjectRelic form={project?.form ?? (['cube','helix','orbit','beam'] as const)[i % 4]} />
                   </span>
                   <span className="door-label">
