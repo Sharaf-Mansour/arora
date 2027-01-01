@@ -11,14 +11,20 @@ import { Gamer } from '@/components/sections/gamer'
 import { Portal } from '@/components/sections/portal'
 import { Overlays } from '@/components/overlays'
 import { getPortfolio } from '@/data/portfolio'
+import { companyProfile, fetchCompanyProfile } from '@/data/procare'
+import savedCompany from '@/data/procare.json'
+import { CompanyActivity } from '@/components/sections/company-activity'
 
 // Cache the complete page, while each generation reads a fresh GitHub inventory.
 export const dynamic = 'force-static'
 export const revalidate = 21600
 
 export default async function Page() {
-  const { profile, chapters, domains, projects, github, snapshot } = await getPortfolio()
-  const employer = { '@type': 'Organization', name: profile.organization, url: profile.employerUrl }
+  const [{ profile, chapters, domains, projects, github, snapshot }, company] = await Promise.all([
+    getPortfolio(), fetchCompanyProfile().catch(() => companyProfile.parse(savedCompany)),
+  ])
+  const employer = { '@type': 'Organization', name: profile.organization, url: profile.employerUrl,
+    sameAs: [`https://github.com/${company.github.owner}`] }
   const venture = { '@type': 'Organization', name: profile.venture, url: profile.company }
   const partner = { '@type': 'Organization', name: profile.partner, url: profile.partnerUrl }
   const person = { '@type': 'Person', name: profile.title }
@@ -46,8 +52,10 @@ export default async function Page() {
           <Throne profile={profile} />
           <Chronicle chapters={chapters} projects={projects} />
           <Arsenal domains={domains} projects={projects} />
-          <Creations projects={projects} repoCount={github.repositories.length} />
-          <Monument profile={profile} github={github} snapshot={snapshot} />
+          <Creations projects={projects} github={github} />
+          <Monument profile={profile} github={github} snapshot={snapshot}>
+            <CompanyActivity company={company} />
+          </Monument>
           <Mind profile={profile} />
           <Gamer profile={profile} />
           <Portal profile={profile} />
