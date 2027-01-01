@@ -20,7 +20,8 @@ test("reads every page without credentials and exposes only reviewed fields", as
     expect(request.pathname).toBe(`/users/${snapshot.owner}/repos`);
     expect(request.searchParams.get("type")).toBe("owner");
     expect(new Headers(options.headers).has("authorization")).toBe(false);
-    expect(options.next.revalidate).toBe(21600);
+    expect(options.next).toBeUndefined();
+    expect(options.cache).toBe("no-store");
     pages.push(request.searchParams.get("page"));
     return page(pages.length === 1 ? first : [publicRepo("last", {
       pushed_at: "2026-12-01T08:00:00Z", fork: true, description: "omitted",
