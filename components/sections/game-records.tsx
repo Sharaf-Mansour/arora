@@ -1,16 +1,16 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown, Swords } from 'lucide-react'
+import { ArrowUpRight, ChevronLeft, ChevronRight, Search, Swords } from 'lucide-react'
 import { useRealm } from '@/components/realm-provider'
 import type { Profile } from '@/data/portfolio'
 import type { GamingRecord, Replay } from '@/data/gaming'
 import { ordinal } from '@/data/realms'
+import { duration, matchingTitles, pageSize, totalHours } from '@/lib/playtime'
 
 const modes = ['Dota 2', 'Steam Replay', 'Game hours'] as const
 const number = (value: number) => value.toLocaleString('en-US')
 const date = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', dateStyle: 'medium' })
-const hours = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
 
 function Source({ href, label }: { href: string; label: string }) {
   return (
