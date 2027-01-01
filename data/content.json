@@ -15,6 +15,15 @@
     "bio": "I design software for radiation medicine and build tools for developers. Before joining ProCare, I was a Software Engineer II at Microsoft and a software architect at Egypt’s Ministry of Justice.",
     "github": "https://github.com/Sharaf-Mansour",
     "linkedin": "https://www.linkedin.com/in/sharaf-mansour/",
+    "youtube": {
+      "url": "https://www.youtube.com/@SharafMansour",
+      "channelId": "UCXVgRrbibLfvDFzSb0jroLw",
+      "featured": [
+        { "id": "gU6bg20lPcA", "category": "Creative coding", "title": "Lord Arora 2027", "duration": "4:55" },
+        { "id": "mTFgKxRsZE8", "category": "Dota 2", "title": "Zeus vs. Void on 40 HP", "duration": "0:40" },
+        { "id": "0t8gsTDkNvo", "category": "ALX Green Guardians", "title": "The PlasticDash pitch", "duration": "2:59" }
+      ]
+    },
     "achievements": [
       {
         "value": 13000,
@@ -319,6 +328,8 @@
       "problem": "Timing a word to a beat gets tedious when the camera, lighting and text all have their own timelines.",
       "approach": "The renderer shares a camera system and a set of shaders across scenes. React components control the timing of individual words and syllables.",
       "outcome": "The repository includes an editable six-second scene, a frame preview workflow and a silent MP4 export.",
+      "link": "https://www.youtube.com/watch?v=gU6bg20lPcA",
+      "linkTitle": "Watch Lord Arora 2027",
       "stack": ["Remotion", "TypeScript", "React", "Three.js", "Bun"],
       "form": "wave"
     },
