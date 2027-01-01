@@ -1,14 +1,18 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ArrowUpRight, Search, Star } from 'lucide-react'
 import type { Project } from '@/data/portfolio'
+import type { Inventory } from '@/data/github'
 import { ordinal } from '@/data/realms'
 import { useRealm } from '@/components/realm-provider'
 import { ProjectRelic } from '@/components/cinematic/project-relic'
 import { RealmHeading } from './realm-heading'
 
-export function Creations({ projects, repoCount }: { projects: Project[]; repoCount: number }) {
+export function Creations({ projects, github }: { projects: Project[]; github: Inventory }) {
+  const studies = new Map(projects.map(project => [project.repository, project]))
+  // New popular repositories can lead immediately, even before a case study is written.
+  const cards = github.repositories.filter(repo => !repo.fork && (repo.stars > 0 || studies.has(repo.name)))
   const [anchor, setAnchor] = useState(0)
   const [columns, setColumns] = useState(3)
   const touch = useRef<{ x: number; y: number } | null>(null)
@@ -24,19 +28,19 @@ export function Creations({ projects, repoCount }: { projects: Project[]; repoCo
   }, [])
   const browse = (
     <button className="script-link" type="button" aria-haspopup="dialog" onClick={() => open('repositories')}>
-      <Search size={16} aria-hidden="true" /> Browse {repoCount} public repositories
+      <Search size={16} aria-hidden="true" /> Browse {github.repositories.length} public repositories
     </button>
   )
-  if (!projects.length) return (
+  if (!cards.length) return (
     <section id="creations" className="realm creations" tabIndex={-1}>
       <div className="realm-inner"><RealmHeading id="creations" caption="Public GitHub" />{browse}</div>
     </section>
   )
-  const pages = Math.ceil(projects.length / columns)
+  const pages = Math.ceil(cards.length / columns)
   const pageFor = (index: number) => Math.min(Math.floor(index / columns), pages - 1)
   const page = pageFor(anchor)
   const first = page * columns
-  const last = Math.min(first + columns, projects.length)
+  const last = Math.min(first + columns, cards.length)
   const shift = (delta: number) => {
     cue('key')
     setAnchor((old) => ((pageFor(old) + delta + pages) % pages) * columns)
@@ -45,9 +49,9 @@ export function Creations({ projects, repoCount }: { projects: Project[]; repoCo
     <section id="creations" className="realm creations" aria-labelledby="creations-title" aria-roledescription="carousel" tabIndex={-1}>
       <div className="realm-inner">
         <div className="creation-top">
-          <RealmHeading id="creations" caption="Selected public repositories" />
+          <RealmHeading id="creations" caption="Public work by GitHub stars" />
           <div className="gallery-controls">
-            <p aria-live="polite" className="micro"><span>{ordinal(first+1)}{last>first+1 && `–${ordinal(last)}`}</span> / {ordinal(projects.length)}</p>
+            <p aria-live="polite" className="micro"><span>{ordinal(first+1)}{last>first+1 && `–${ordinal(last)}`}</span> / {ordinal(cards.length)}</p>
             <button type="button" aria-label="Previous projects" onClick={() => shift(-1)}><ArrowLeft size={22} strokeWidth={1.5} aria-hidden="true" /></button>
             <button type="button" aria-label="Next projects" onClick={() => shift(1)}><ArrowRight size={22} strokeWidth={1.5} aria-hidden="true" /></button>
           </div>
@@ -63,21 +67,35 @@ export function Creations({ projects, repoCount }: { projects: Project[]; repoCo
             touch.current = null
           }}>
           <div className="doors" style={{ transform: `translateX(-${page * 100}%)` }}>
-            {projects.map((project, i) => (
-              <div className="door" key={project.slug} inert={i < first || i >= last}>
-                <button type="button" aria-haspopup="dialog" aria-label={`Open ${project.title} case study`} onClick={() => open({ project: project.slug })}>
+            {cards.map((repo, i) => {
+              const project = studies.get(repo.name)
+              const content = (
+                <>
                   <span className="archway">
-                    <span className="project-order font-serif">{ordinal(i+1)}</span>
-                    <ProjectRelic form={project.form} />
+                    <span className="project-order font-serif">
+                      {repo.stars > 0 ? <><Star size={15} fill="currentColor" aria-hidden="true" /> {repo.stars}</> : ordinal(i+1)}
+                    </span>
+                    <ProjectRelic form={project?.form ?? (['cube','helix','orbit','beam'] as const)[i % 4]} />
                   </span>
                   <span className="door-label">
-                    <span className="micro">{project.domain}</span>
-                    <span className="project-title font-serif">{project.title}</span>
-                    <span className="script-link">Open case study <ArrowUpRight size={16} aria-hidden="true" /></span>
+                    <span className="micro">{repo.archived && 'Archived · '}{project?.domain ?? repo.language ?? 'GitHub'}</span>
+                    <span className="project-title font-serif">{project?.title ?? repo.name}</span>
+                    <span className="script-link">{project ? 'Open case study' : 'View repository'} <ArrowUpRight size={16} aria-hidden="true" /></span>
                   </span>
-                </button>
-              </div>
-            ))}
+                </>
+              )
+              return (
+                <div className="door" key={repo.name} inert={i < first || i >= last}>
+                  {project ? (
+                    <button type="button" aria-haspopup="dialog" aria-label={`Open ${project.title} case study`} onClick={() => open({ project: project.slug })}>
+                      {content}
+                    </button>
+                  ) : (
+                    <a href={`https://github.com/${github.owner}/${repo.name}`} target="_blank" rel="noopener noreferrer">{content}</a>
+                  )}
+                </div>
+              )
+            })}
           </div>
         </div>
         <div className="browse-repos">{browse}</div>
