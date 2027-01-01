@@ -78,7 +78,7 @@
       "That’s how learning Svelte turned into a tournament platform and a dedicated SvelteKit team.",
       "The best part of building a team is seeing someone else ready to lead it."
     ],
-    "gamer": "I’ve played games since I was about four. Dota 2 taught me to read a changing map and trust my team. I bring the same curiosity to code. Even when I’m working mostly in C# and Blazor, I’ll build something in SvelteKit just to see how it changes my approach.",
+    "gamer": "I’ve played games since I was about four. Dota 2 taught me to read a changing map, call the next move and trust the people beside me. You can see those decisions play out in my match highlights.",
     "gamerSource": "https://www.linkedin.com/feed/update/urn:li:activity:7398399415302029312/",
     "talents": [
       {
@@ -245,12 +245,13 @@
     },
     {
       "title": "The Frontier",
+      "companyActivity": true,
       "order": 8,
       "organization": "ProCare Experts",
       "role": "Chief Technology & Operations Officer",
       "period": "November 2026 – present",
       "summary": "I oversee technology and operations at ProCare Experts. Our work spans radiation protection, quality assurance and professional education.",
-      "record": "I joined as a software consultant in March 2025 and became CTO that November. In my first six months as CTO, we launched the website, ProART and a preview of ProShield, an offline-capable shielding calculator. In November 2026, I handed technical team leadership to Fayez Kassem and took on the CTOO role.",
+      "record": "I joined as a software consultant in March 2025 and became CTO that November. In my first six months as CTO, we launched the website, ProART and a preview of ProShield, an offline-capable shielding calculator. We also announced ProRad for the second half of 2026. In November 2026, I handed technical team leadership to Fayez Kassem and took on the CTOO role.",
       "image": "/realms/frontier.webp",
       "links": [
         {
@@ -279,6 +280,10 @@
           "href": "https://www.linkedin.com/feed/update/urn:li:activity:7441548328963678208/"
         },
         {
+          "label": "ProRad announcement",
+          "href": "https://www.linkedin.com/feed/update/urn:li:activity:7448474457897345024/"
+        },
+        {
           "label": "ProART guide",
           "href": "https://artatlas.procare.expert/"
         }
@@ -287,6 +292,22 @@
     }
   ],
   "projects": [
+    {
+      "slug": "server-mta",
+      "title": "ServerMTA2.0",
+      "repository": "ServerMTA2.0",
+      "order": 16,
+      "domain": "Exam practice",
+      "phase": "Public repository · Blazor",
+      "overview": "A Microsoft exam practice app with browser-based tests, answer reviews and printable question sets.",
+      "problem": "While preparing for AI-900 and MTA 98-361, I wanted to practice a shuffled set of questions and revisit my answers after each attempt.",
+      "approach": "I built the exam flow in Blazor WebAssembly, with separate question models for the two exams and screens for scoring, review and reports.",
+      "outcome": "Trainees could take an exam online or print questions and answers for later study. I archived the original when I moved the project to OnlineExams.",
+      "stack": ["C#", ".NET 7", "Blazor WebAssembly", "Service workers"],
+      "link": "https://github.com/Sharaf-Mansour/OnlineExams",
+      "linkTitle": "Successor project",
+      "form": "seal"
+    },
     {
       "slug": "cinematic-video",
       "title": "Cinematic Video Starter",
@@ -333,7 +354,7 @@
     },
     {
       "slug": "library-api",
-      "title": "Library API",
+      "title": "Simple API Architecture",
       "repository": "SimpleAPIArchitecture",
       "order": 4,
       "domain": "API architecture",
@@ -417,7 +438,7 @@
       "overview": "One place to handle unhandled exceptions in ASP.NET Core minimal APIs.",
       "problem": "Once a response starts streaming, an error handler can corrupt it by appending a second response.",
       "approach": "The middleware checks whether the response has started. It can send a JSON error before headers go out. Otherwise it lets the original exception propagate.",
-      "outcome": "Arora.GlobalExceptionHandler is on NuGet. The source targets .NET 8 through 11, and the Library API demonstrates the integration.",
+      "outcome": "Arora.GlobalExceptionHandler is on NuGet. The source targets .NET 8 through 11, and SimpleAPIArchitecture demonstrates the integration.",
       "stack": ["C#", "ASP.NET Core", "System.Text.Json", "NuGet"],
       "link": "https://www.nuget.org/packages/Arora.GlobalExceptionHandler/",
       "linkTitle": "NuGet package",
@@ -529,7 +550,7 @@
       "title": "Frontend",
       "order": 2,
       "tools": ["SvelteKit", "Svelte 5", "React", "Next.js", "TypeScript", "Blazor WebAssembly", "Three.js"],
-      "projects": ["cinematic-video", "fintrack", "qr-contacts", "cvbuilder"]
+      "projects": ["cinematic-video", "fintrack", "qr-contacts", "cvbuilder", "server-mta"]
     },
     {
       "title": "Backend",
