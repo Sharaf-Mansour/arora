@@ -14,6 +14,9 @@ import { getPortfolio } from '@/data/portfolio'
 import { companyProfile, fetchCompanyProfile } from '@/data/procare'
 import savedCompany from '@/data/procare.json'
 import { CompanyActivity } from '@/components/sections/company-activity'
+import { gaming, replays } from '@/data/gaming'
+import { GameRecords } from '@/components/sections/game-records'
+import { Channel } from '@/components/sections/channel'
 
 // Cache the complete page, while each generation reads a fresh GitHub inventory.
 export const dynamic = 'force-static'
@@ -33,7 +36,7 @@ export default async function Page() {
     '@graph': [{
       '@type': 'Person', name: profile.title, alternateName: profile.alias,
       jobTitle: profile.role, description: profile.bio, worksFor: employer,
-      sameAs: [profile.github, profile.linkedin, profile.steam.url], affiliation: [venture, partner],
+      sameAs: [profile.github, profile.linkedin, profile.steam.url, profile.youtube.url], affiliation: [venture, partner],
       knowsAbout: domains.map(({ title }) => title),
     }, employer, { ...venture, founder: person }, { ...partner, founder: person },
     ...projects.map(project => ({
@@ -57,7 +60,10 @@ export default async function Page() {
             <CompanyActivity company={company} />
           </Monument>
           <Mind profile={profile} />
-          <Gamer profile={profile} />
+          <Gamer profile={profile}>
+            <GameRecords record={gaming} replays={replays} steam={profile.steam} />
+            <Channel channel={profile.youtube} />
+          </Gamer>
           <Portal profile={profile} />
         </main>
         <Overlays profile={profile} projects={projects} github={github} />
