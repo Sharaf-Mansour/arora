@@ -62,8 +62,8 @@ const projects = z
       ...ordered,
       slug: text.regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
       repository: repositoryName.refine(name =>
-        fallback.repositories.some(repo => repo.name === name && !repo.fork && !repo.archived),
-        "Featured projects need an active public non-fork in the GitHub snapshot",
+        fallback.repositories.some(repo => repo.name === name && !repo.fork),
+        "Featured projects need a public non-fork in the GitHub snapshot",
       ),
       domain: text,
       phase: text,
@@ -107,6 +107,7 @@ const chapters = z
       organization: text,
       role: text,
       period: z.string().optional(),
+      companyActivity: z.boolean().optional(),
       summary: text,
       record: text,
       project: projectRef.optional(),
@@ -144,13 +145,16 @@ export async function getProfile() {
 export async function getPortfolio(request = fetch) {
   const current = await fetchInventory(fallback.owner, request).catch(() => null);
   const github = current ?? fallback;
-  const active = new Set(github.repositories.filter(repo => !repo.fork && !repo.archived).map(repo => repo.name));
-  const visible = projects.filter(project => active.has(project.repository)).map(project => {
+  const studies = new Map(projects.map(project => [project.repository, project]));
+  const originals = github.repositories.filter(repo => !repo.fork);
+  const visible = originals.flatMap(repo => {
+    const project = studies.get(repo.name);
+    if (!project) return [];
     const repositoryUrl = `${profile.github}/${project.repository}`;
     const related = project.link?.startsWith(profile.github + "/");
     const link = related && !github.repositories.some(repo => project.link === `${profile.github}/${repo.name}`)
       ? undefined : project.link;
-    return { ...project, repositoryUrl, link };
+    return [{ ...project, repositoryUrl, link, stars: repo.stars, archived: repo.archived }];
   });
   return {
     profile,
