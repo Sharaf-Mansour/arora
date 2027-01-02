@@ -1,21 +1,10 @@
 import type { Metadata } from 'next'
 import type { Profile, Study } from '@/data/portfolio'
 
-export function siteOrigin(env: NodeJS.ProcessEnv) {
-  const host = env.SITE_URL?.trim() || env.VERCEL_PROJECT_PRODUCTION_URL?.trim()
-  if (!host) {
-    if (env.VERCEL_ENV === 'production') throw new Error('Set SITE_URL or enable VERCEL_PROJECT_PRODUCTION_URL for production.')
-    return 'http://localhost:3000'
-  }
-  const url = new URL(host.includes('://') ? host : 'https://' + host)
-  if (url.protocol !== 'https:' || url.pathname !== '/' || url.username || url.password || url.search || url.hash) {
-    throw new Error('Use a public HTTPS origin without a path, credentials, query or fragment for SITE_URL.')
-  }
-  return url.origin
-}
-
-export const origin = siteOrigin(process.env)
+// Local builds, deploy previews and the public site share one canonical domain.
+export const origin = 'https://lord.inovext.co.uk'
 export const absolute = (path: string) => new URL(path, origin).href
+export const displayName = (p: Profile) => `${p.title} (${p.alias})`
 
 export function pageMetadata(profile: Profile, path: string, title: string, description: string, project?: Study): Metadata {
   const url = absolute(path)
@@ -33,15 +22,15 @@ export function pageMetadata(profile: Profile, path: string, title: string, desc
     openGraph: {
       ...(path === '/' ? { type: 'profile', username: profile.alias } as const
         : project ? { type: 'article', authors: [absolute('/')] } as const : { type: 'website' } as const),
-      url, title, description, siteName: 'ARORA', images: [image],
+      url, title, description, siteName: profile.alias, images: [image],
     },
     twitter: { card: 'summary_large_image', title, description, images: [image] },
   }
 }
 
 export function homeMetadata(p: Profile) {
-  return pageMetadata(p, '/', `${p.title} (${p.alias}) | Software Architect & CTOO`,
-    `${p.title} leads technology and operations at ${p.organization}. Explore his radiation medicine software, .NET libraries and TypeScript projects.`)
+  return pageMetadata(p, '/', `${displayName(p)} | Software Architect & CTOO`,
+    `${p.title}, also known as ${p.alias}, leads technology and operations at ${p.organization}. Explore his career, .NET libraries and TypeScript projects.`)
 }
 
 export function studyMetadata(profile: Profile, project: Study) {
