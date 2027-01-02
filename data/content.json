@@ -306,7 +306,13 @@
   "projects": [
     {
       "slug": "server-mta",
+      "description": "See how ServerMTA2.0 used Blazor WebAssembly for AI-900 and MTA 98-361 practice exams, shuffled questions, scoring and printable reviews.",
       "title": "ServerMTA2.0",
+      "topic": "Blazor exam practice",
+      "example": {
+        "heading": "Reviewing a shuffled test",
+        "body": "If question 12 appears first on the next attempt, its position alone can’t identify the answer to review. The useful record is the question, the answer given and the correct answer for that attempt."
+      },
       "repository": "ServerMTA2.0",
       "order": 16,
       "domain": "Exam practice",
@@ -322,7 +328,13 @@
     },
     {
       "slug": "cinematic-video",
+      "description": "Build a timed typography scene with React, Remotion and Three.js. See how the starter coordinates syllables, camera movement and shaders.",
       "title": "Cinematic Video Starter",
+      "topic": "Remotion and Three.js",
+      "example": {
+        "heading": "Timing a word to a frame",
+        "body": "At 30 frames per second, half a second is 15 frames. If a syllable lands at frame 45 and the next at frame 60, the text has exactly those 15 frames to move while the camera continues its own shot."
+      },
       "repository": "Lyrics-music-video-maker",
       "order": 1,
       "domain": "Creative coding",
@@ -338,7 +350,13 @@
     },
     {
       "slug": "aroraql",
+      "description": "See how AroraQL turns JSON filters and sorting rules into LINQ expressions in ASP.NET Core, with a typed TypeScript client for nested fields.",
       "title": "AroraQL",
+      "topic": "JSON queries for ASP.NET Core",
+      "example": {
+        "heading": "Filtering across a relationship",
+        "body": "Consider an employee directory. A client might request each employee’s name, filter on Department.Name and sort the matches before requesting the first page. Applying that filter after paging would miss matching employees outside the page."
+      },
       "repository": "Arora.AroraQL",
       "order": 2,
       "domain": "Query design",
@@ -354,7 +372,13 @@
     },
     {
       "slug": "fintrack",
+      "description": "Explore an offline Svelte budget tracker for Egyptian pounds. FinTrack keeps ledgers in IndexedDB, charts spending and checks JSON backups.",
       "title": "FinTrack",
+      "topic": "Offline budget tracker in Svelte",
+      "example": {
+        "heading": "Why store piastres?",
+        "body": "Three purchases of EGP 19.95 add up to 5,985 piastres. The ledger can add 1,995 three times as integers and convert the total to EGP 59.85 for display. That keeps fractional rounding out of the sum."
+      },
       "repository": "FinTrack",
       "order": 3,
       "domain": "Personal finance",
@@ -368,7 +392,13 @@
     },
     {
       "slug": "library-api",
+      "description": "Explore a .NET 11 library API with Dapper, SQLite and OpenAPI. Follow an author deletion through the service layer to an HTTP 409 conflict.",
       "title": "Simple API Architecture",
+      "topic": ".NET 11 and SQLite",
+      "example": {
+        "heading": "Testing a deletion conflict",
+        "body": "Create an author, use the returned ID to add a book, then try deleting the author. The expected response is HTTP 409. Delete the book and repeat the request to check that the relationship was the reason for the conflict."
+      },
       "repository": "SimpleAPIArchitecture",
       "order": 4,
       "domain": "API architecture",
@@ -382,7 +412,13 @@
     },
     {
       "slug": "qr-contacts",
+      "description": "See how QR Contacts uses SvelteKit to generate downloadable vCards and QR codes, cache the editor offline and keep photos in the local preview.",
       "title": "QR Contacts",
+      "topic": "vCards and QR codes in SvelteKit",
+      "example": {
+        "heading": "Choosing what to share",
+        "body": "For a conference badge, a profile URL encoded in a QR code can travel much further than the badge itself. Include only the fields intended for anyone who scans or forwards it. A downloaded vCard works for a direct handoff."
+      },
       "repository": "QR-Contacts",
       "order": 5,
       "domain": "Contact sharing",
@@ -398,7 +434,13 @@
     },
     {
       "slug": "tts-studio",
+      "description": "Compare voices, translate text and save speech recordings. TTS Studio shares a voice workflow between an Electrobun desktop app and a Bun web server.",
       "title": "TTS Studio",
+      "topic": "Desktop and web text to speech",
+      "example": {
+        "heading": "Where the network matters",
+        "body": "Typing a passage on a desktop and generating the audio are separate steps. The desktop interface still relies on a hosted voice. If you’ll be presenting offline, generate and save the recording while connected."
+      },
       "repository": "TTS-Desktop",
       "order": 6,
       "domain": "Speech tools",
@@ -412,7 +454,13 @@
     },
     {
       "slug": "happycrud",
+      "description": "Learn how HappyCRUD tracks edits and validates items in C# lists. See how CVBuilder uses the NuGet package to cancel changes to one item at a time.",
       "title": "HappyCRUD",
+      "topic": "List editing and undo in C#",
+      "example": {
+        "heading": "What should Cancel undo?",
+        "body": "Imagine correcting a job title, saving it, then editing the dates of a different position. Canceling the date edit should preserve the saved title. Keeping edit state on each item makes that boundary explicit."
+      },
       "repository": "HappyCrud",
       "order": 7,
       "domain": "Developer tools",
@@ -428,7 +476,13 @@
     },
     {
       "slug": "cvbuilder",
+      "description": "Explore the Blazor WebAssembly CV editor, its live demo and source code. See how CVBuilder validates work history and manages individual list edits.",
       "title": "CVBuilder",
+      "topic": "Blazor WebAssembly CV editor",
+      "example": {
+        "heading": "Validating a work history",
+        "body": "Consider two positions at the same company. Each needs its own start and end dates. A date correction for one position should leave the second position and the education section untouched."
+      },
       "repository": "CVBuilder",
       "order": 8,
       "domain": "Productivity",
@@ -444,7 +498,13 @@
     },
     {
       "slug": "exception-handler",
+      "description": "See how ASP.NET Core middleware returns JSON errors and handles exceptions after streaming starts. Includes the NuGet package and C# source.",
       "title": "Global Exception Handler",
+      "topic": "ASP.NET Core middleware",
+      "example": {
+        "heading": "When the response has started",
+        "body": "An endpoint might send the first part of a file and then fail. Appending a JSON error to the partial download would mix two formats in one response. The middleware leaves that stream alone and propagates the exception."
+      },
       "repository": "Arora.GlobalExceptionHandler",
       "order": 9,
       "domain": "API middleware",
@@ -460,7 +520,13 @@
     },
     {
       "slug": "request-logger",
+      "description": "Track ASP.NET Core traffic by HTTP method and route. Explore the C# middleware, configurable logs and request summaries in Arora.ApiRequestLogger.",
       "title": "API Request Logger",
+      "topic": "ASP.NET Core route metrics",
+      "example": {
+        "heading": "Counting calls by HTTP method",
+        "body": "Suppose a client makes 20 GET requests and two POST requests to /books. A single count of 22 hides the difference between reads and writes. Grouping by method and route shows both figures."
+      },
       "repository": "Arora.ApiRequestLogger",
       "order": 10,
       "domain": "Observability",
@@ -476,7 +542,13 @@
     },
     {
       "slug": "blazor-chat",
+      "description": "See how a Blazor server connects to a local DeepSeek-R1 model through Ollama with Microsoft.Extensions.AI and keeps speech synthesis separate.",
       "title": "Blazor AI Chat",
+      "topic": "Local DeepSeek with Ollama",
+      "example": {
+        "heading": "Separating the model from the UI",
+        "body": "The chat interface needs a way to send a message and receive a reply. The server handles the address and model selection for Ollama. That puts a change to the local model connection in one place."
+      },
       "repository": "Blazor.AI.Chat",
       "order": 11,
       "domain": "Local AI",
@@ -492,7 +564,13 @@
     },
     {
       "slug": "subtitle-generator",
+      "description": "Generate SRT subtitles from MP4 files using Python, Whisper and FFmpeg. Follow a transcribed segment from seconds to SubRip timestamps.",
       "title": "Subtitle Generator",
+      "topic": "Python and Whisper to SRT",
+      "example": {
+        "heading": "From seconds to SubRip time",
+        "body": "A segment beginning at 62.5 seconds needs the start time 00:01:02,500 in an SRT file. Each caption pairs that timestamp with an end time, an index and the transcribed text."
+      },
       "repository": "SubtitleGenerator",
       "order": 12,
       "domain": "Speech recognition",
@@ -508,7 +586,13 @@
     },
     {
       "slug": "exam-training",
+      "description": "Explore the .NET 8 Blazor WebAssembly rewrite of ServerMTA2.0, including its service worker and links to the original Microsoft exam practice app.",
       "title": "Online Exams",
+      "topic": "Blazor WebAssembly exam prep",
+      "example": {
+        "heading": "Comparing the two versions",
+        "body": "The earlier repository is the place to examine question models, scoring and printable reports. The successor is the place to look at the .NET 8 WebAssembly setup and the service worker used in a published build."
+      },
       "repository": "OnlineExams",
       "order": 13,
       "domain": "Education",
@@ -524,7 +608,13 @@
     },
     {
       "slug": "beamhub-hello",
+      "description": "See how a mobile link opens the BeamHub learning community with Android intents and iOS URL schemes, then falls back to the website if needed.",
       "title": "BeamHub Hello",
+      "topic": "Mobile deep links for BeamHub",
+      "example": {
+        "heading": "Testing the fallback",
+        "body": "Open the same link on a phone with the app installed and on one without it. The important second check is whether the website opens when the browser can’t hand the link to the app."
+      },
       "repository": "Beamhub-Hello",
       "order": 14,
       "domain": "Mobile integration",
@@ -540,7 +630,13 @@
     },
     {
       "slug": "arora",
+      "description": "Inside Sharaf Mansour’s Next.js portfolio, see how React Three Fiber, shaders and illustrated fallbacks keep the site usable with or without WebGL.",
       "title": "ARORA",
+      "topic": "Next.js and Three.js portfolio",
+      "example": {
+        "heading": "A portfolio without WebGL",
+        "body": "Open the homepage with reduced motion enabled. The throne painting carries the scene, and the same career and project links remain available. The text and navigation live in the document independently of the 3D renderer."
+      },
       "repository": "arora",
       "order": 15,
       "domain": "Portfolio engineering",
