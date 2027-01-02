@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 import { useRef } from 'react'
 import { ArrowUpRight, RotateCcw, Settings, X } from 'lucide-react'
 import type { Profile, Project } from '@/data/portfolio'
+import type { ActivityData } from '@/lib/activity-search'
 import type { Inventory } from '@/data/github'
 import { Repositories } from './sections/repositories'
 import { ordinal, qualityLevels, realms, type Quality } from '@/data/realms'
@@ -49,7 +50,13 @@ function RealmMenu() {
       <DialogTitle>Realms</DialogTitle>
       <DialogDescription className="sr-only">Choose a destination</DialogDescription>
       <nav aria-label="Realm menu">
-        {realms.map(({ name, id },i) => (
+        {realms.map(({ name, id },i) => id === 'game-records' ? (
+          <div className="steam-nav" key={id}>
+            <RealmLink to={id}><span>{ordinal(i+1)}</span>{name}</RealmLink>
+            <span aria-hidden="true">/</span>
+            <RealmLink to="steam-replay" aria-label="Steam Replay">Replay<ArrowUpRight size={18} aria-hidden="true" /></RealmLink>
+          </div>
+        ) : (
           <RealmLink to={id} key={id}><span>{ordinal(i+1)}</span>{name}<ArrowUpRight size={18} aria-hidden="true" /></RealmLink>
         ))}
       </nav>
@@ -57,16 +64,19 @@ function RealmMenu() {
   )
 }
 
-export function Overlays({ profile, projects, github }: { profile: Profile; projects: Project[]; github: Inventory }) {
-  const { panel, open } = useRealm()
+export function Overlays({ profile, projects, github, games, replays }: {
+  profile: Profile; projects: Project[]; github: Inventory
+} & ActivityData) {
+  const { panel, open, panelClosed } = useRealm()
   const input = useRef<HTMLInputElement>(null)
   const kind = typeof panel === 'object' ? 'project' : panel
   return (
-    <Dialog open={!!panel} onOpenChange={(value) => { if (!value) open(null) }}>
+    <Dialog open={!!panel} onOpenChange={(value) => { if (!value) open(null) }}
+      onOpenChangeComplete={value => { if (!value) panelClosed() }}>
       <DialogContent data-panel={kind} data-lenis-prevent className="realm-dialog" showCloseButton={false}
         initialFocus={panel === 'terminal' || panel === 'repositories' ? input : undefined}>
         <DialogClose className="dismiss" aria-label="Close"><X aria-hidden="true" size={21} strokeWidth={1.6} /></DialogClose>
-        {panel === 'terminal' && <AroraOS input={input} profile={profile} />}
+        {panel === 'terminal' && <AroraOS input={input} profile={profile} games={games} replays={replays} />}
         {panel === 'repositories' && <Repositories input={input} github={github} profileUrl={profile.github} projects={projects} />}
         {panel === 'settings' && <Preferences />}
         {panel === 'menu' && <RealmMenu />}
