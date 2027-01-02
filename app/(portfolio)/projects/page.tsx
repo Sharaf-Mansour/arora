@@ -1,6 +1,6 @@
 import { getProfile } from '@/data/portfolio'
 import { loadPortfolio } from '@/lib/portfolio-pages'
-import { pageMetadata } from '@/lib/seo'
+import { displayName, pageMetadata } from '@/lib/seo'
 import { ProjectList, ReadingHeader } from '@/components/reading'
 import { ReadingData } from '@/components/structured-data'
 
@@ -9,7 +9,7 @@ export const revalidate = 21600
 
 export async function generateMetadata() {
   const p = await getProfile()
-  return pageMetadata(p, '/projects', `Software Projects & Case Studies | ${p.title}`,
+  return pageMetadata(p, '/projects', `Software Projects | ${displayName(p)}`,
     `Explore ${p.title}’s .NET libraries, Blazor apps, Svelte tools and AI experiments. Read the design decisions and follow each project to its source on GitHub.`)
 }
 
