@@ -4,19 +4,16 @@ import { fetchSteamPresence, steam, steamProfile } from "../data/steam";
 // Steam exposes the level and collection counts only on the HTML profile.
 // Read those during an explicit refresh, never for each presence check.
 export async function readShowcase(html) {
-  const counts = { level: "", games: "", badges: "", hours: "" };
+  const counts = { level: "", games: "", badges: "" };
   const rewriter = new HTMLRewriter();
   const fields = {
     level: ".profile_header .persona_level .friendPlayerLevelNum",
     games: '.profile_count_link a[href$="/games/?tab=all"] .profile_count_link_total',
     badges: '.profile_count_link a[href$="/badges/"] .profile_count_link_total',
-    hours: ".favoritegame_showcase .showcase_stat .value",
   };
   for (const [key, selector] of Object.entries(fields)) {
     rewriter.on(selector, { text(chunk) { counts[key] += chunk.text; } });
   }
-  let favorite;
-  rewriter.on(".favorite_game_cap a", { element(link) { favorite = link.getAttribute("href"); } });
   await rewriter.transform(new Response(html)).text();
   function number(text) {
     const value = text.trim();
@@ -25,7 +22,6 @@ export async function readShowcase(html) {
   }
   return {
     level: number(counts.level), games: number(counts.games), badges: number(counts.badges),
-    dotaHours: favorite === "https://steamcommunity.com/app/570" ? number(counts.hours) : null,
   };
 }
 
@@ -38,9 +34,6 @@ async function refresh() {
   const html = await response.text();
   if (!html.includes(`"steamid":"${steam.id}"`)) throw new Error("Steam account mismatch");
   const showcase = await readShowcase(html);
-  if (showcase.dotaHours !== null && presence.dotaHours !== null && showcase.dotaHours !== Math.floor(presence.dotaHours)) {
-    throw new Error("Steam playtime differs between the profile and feed. Check before updating.");
-  }
   const record = steamProfile.parse({
     ...steam, ...showcase, asOf: presence.checkedAt.slice(0, 10),
   });
