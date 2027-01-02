@@ -1,9 +1,9 @@
 // Crawl the HTML as delivered, without executing page JavaScript.
 import assert from 'node:assert/strict'
 import { DOMParser } from '@xmldom/xmldom'
+import { origin as expected } from '../lib/seo'
 
 const base = new URL(process.argv[2] || 'http://localhost:3000').origin
-const expected = new URL(process.argv[3] || base).origin
 const read = async (path, status = 200) => {
   const response = await fetch(new URL(path, base), { redirect: 'manual', signal: AbortSignal.timeout(15000) })
   assert.equal(response.status, status, path + ' returned ' + response.status)
@@ -33,13 +33,13 @@ assert.equal(png.getUint32(16), png.getUint32(20), 'Favicon must be square')
 for (const path of paths) {
   const html = await (await read(path)).text()
   const meta = {}, outgoing = new Set()
-  let title = '', json = '', headingCount = 0
+  let title = '', json = '', heading = '', headingCount = 0
   new HTMLRewriter()
     .on('head title', { text(t) { title += t.text } })
     .on('head meta', { element(e) { meta[e.getAttribute('name') || e.getAttribute('property')] = e.getAttribute('content') } })
     .on('head link[rel="canonical"]', { element(e) { assert(!meta.canonical); meta.canonical = e.getAttribute('href') } })
     .on('head link[rel="icon"]', { element(e) { meta.icon = e.getAttribute('href') } })
-    .on('main h1', { element() { headingCount++ } })
+    .on('main h1', { element() { headingCount++ }, text(t) { heading += t.text } })
     .on('script[type="application/ld+json"]', { text(t) { json += t.text } })
     .on('a[href]', { element(e) {
       const target = new URL(e.getAttribute('href'), expected + path)
@@ -61,7 +61,18 @@ for (const path of paths) {
   const image = new URL(meta['og:image'])
   assert.equal(image.origin, expected)
   const graph = JSON.parse(json)['@graph']
-  assert(graph.some(item => item.url === expected + path), 'Missing structured page identity on ' + path)
+  const page = graph.find(item => item.url === expected + path && item['@type'].endsWith('Page'))
+  assert(page, 'Missing structured page identity on ' + path)
+  const author = path === '/' ? page.mainEntity : page.author
+  assert.equal(author['@id'], expected + '/#person', path)
+  assert.equal(author.name, 'Sharaf Mansour', path)
+  assert.equal(author.alternateName, 'Lord Arora', path)
+  if (path === '/') {
+    for (const name of [author.name, author.alternateName]) {
+      assert(title.includes(name), 'Missing ' + name + ' in homepage title')
+      assert(heading.includes(name), 'Missing ' + name + ' in homepage heading')
+    }
+  }
   if (path.startsWith('/projects/')) {
     assert(graph.some(item => item.mainEntity?.about?.codeRepository), 'Missing source code reference on ' + path)
     assert(!images.has(image.pathname), 'Repeated case study card on ' + path)
