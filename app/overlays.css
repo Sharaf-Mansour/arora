@@ -14,10 +14,13 @@
 .realm-dialog [data-slot='dialog-description'] { margin-top: .68rem; line-height: 1.5; color: var(--muted-foreground); font-size: 1rem; letter-spacing: 0; }
 .preferences, .realm-menu, .shell, .laboratory { padding: clamp(1.4rem, 3.2vw, 2.7rem); }
 .realm-menu nav { display: flex; flex-direction: column; margin-top: 1.55rem; }
-.realm-menu nav a { font-family: var(--display); font-size: 1.25rem; display: flex; gap: 1.25rem; align-items: center; padding-block: .95rem; border-top: 1px solid var(--border); }
+.realm-menu nav a { font-family: var(--display); font-size: 1.18rem; display: flex; gap: 1.25rem; align-items: center; padding-block: clamp(.5rem, 1.1dvh, .95rem); border-top: 1px solid var(--border); }
 .realm-menu nav a:hover { color: var(--light-gold); }
 .realm-menu nav span { color: var(--gold); font: 500 .875rem var(--space),sans-serif; }
 .realm-menu nav svg { margin-left: auto; }
+.realm-menu .steam-nav { border-top: 1px solid var(--border); gap: 1rem; }
+.realm-menu .steam-nav a { border-top: 0; }
+.realm-menu .steam-nav a:last-child { flex: 1; }
 .preferences fieldset { margin-block: 2.1rem 1.65rem; }
 .preferences legend { margin-bottom: .8rem; }
 .realm-dialog [data-slot='toggle-group'] { display: flex; flex-wrap: wrap; width: 100%; gap: .38rem; }
@@ -50,6 +53,12 @@
 .shell [cmdk-item] svg { visibility: hidden; }
 .shell [cmdk-item][data-selected='true'] svg:first-of-type { visibility: visible; color: var(--flare); }
 .shell [cmdk-item] svg:last-child { display: none; }
+.shell [cmdk-item].command-result { grid-template-columns: clamp(4.3rem, 13vw, 6rem) minmax(0, 1fr) 1.25rem; gap: .9rem; }
+.shell .command-result .steam-capsule { width: 100%; }
+.shell [cmdk-item].command-result .command-year { color: var(--light-gold); font-size: 1.15rem; text-align: center; border-block: 1px solid var(--border); padding-block: .3rem; }
+.shell .command-result strong { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+.shell .command-result small { display: block; margin-top: .13rem; font-size: .8rem; }
+.shell [cmdk-item].command-missing { display: block; color: var(--copy); }
 .terminal-footer { margin-top: 1.2rem; border-top: 1px solid var(--border); padding-top: 1rem; display: flex; justify-content: space-between; font-size: .875rem; color: var(--muted-foreground); letter-spacing: .03em; }
 .terminal-history { max-height: 20dvh; overflow: auto; }
 .terminal-history > div { margin-top: 1rem; }
@@ -157,9 +166,11 @@
   .parameter, .simulation-buttons { margin-top: .65rem; }
   .parameter [data-slot='slider'] { padding-block: .9rem; }
   .parameters > p { margin-top: .35rem; }
-  .shell [cmdk-item] { padding: .72rem .53rem; grid-template-columns: 1fr auto; }
-  .shell [cmdk-item] span { display: none; }
-  .shell [data-slot='command-list'] { max-height: 31dvh; }
+  .shell [cmdk-item] { padding: .43rem .53rem; grid-template-columns: 6rem 1fr; column-gap: .5rem; }
+  .shell [cmdk-item].command-result { grid-template-columns: 4.1rem minmax(0, 1fr); gap: .65rem; }
+  .shell [cmdk-item] span { font-size: .81rem; line-height: 1.28; }
+  .shell [cmdk-item] svg { display: none; }
+  .shell [data-slot='command-list'] { max-height: max(12.5rem, 31dvh); }
   .terminal-footer { font-size: .875rem; letter-spacing: 0; }
   .case-text { padding: 1.5rem 1.2rem; }
   .case-art .gallery-controls { top: 58%; }
