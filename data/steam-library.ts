@@ -10,7 +10,6 @@ export const steamLibrary = z.object({
   source: z.enum(["capture", "api"]),
   games: z.array(entry).nonempty()
     .refine(rows => new Set(rows.map(game => game.id)).size === rows.length, "Duplicate Steam app")
-    .refine(rows => rows.some(game => game.id === 570), "Missing Dota 2 library entry")
     // Sort the exact durations before formatting hours. Stable sorting preserves Steam's order for ties.
     .transform(rows => rows.sort((a, b) => b.minutes - a.minutes)),
 });
