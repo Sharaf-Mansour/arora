@@ -45,7 +45,6 @@ export function Opening({ alias }: { alias: string }) {
       pass?.dispose()
       pass = null
       source.width = output.width = 1
-      try { document.cookie = 'arora_seen=1; Max-Age=2592000; Path=/; SameSite=Lax' } catch { /* No cookies in some embedded browsers. */ }
     }
     function start() {
       if (playing) stop()
