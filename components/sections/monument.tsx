@@ -7,7 +7,7 @@ import { RealmHeading } from './realm-heading'
 import type { Profile } from '@/data/portfolio'
 import type { Inventory } from '@/data/github'
 
-function Counter({ value, decimals = 0, suffix = '' }: { value: number; decimals?: number; suffix?: string }) {
+export function Counter({ value, decimals = 0, suffix = '' }: { value: number; decimals?: number; suffix?: string }) {
   const anchor = useRef<HTMLSpanElement>(null)
   const visible = useVisible(anchor)
   const { animate } = useRealm()
@@ -35,8 +35,8 @@ function Counter({ value, decimals = 0, suffix = '' }: { value: number; decimals
   )
 }
 
-export function Monument({ profile, github, snapshot, children }: {
-  profile: Profile; github: Inventory; snapshot: boolean; children: React.ReactNode
+export function Monument({ profile, github, snapshot }: {
+  profile: Profile; github: Inventory; snapshot: boolean
 }) {
   return (
     <section id="monument" className="realm monument" aria-labelledby="monument-title" tabIndex={-1}>
@@ -65,7 +65,6 @@ export function Monument({ profile, github, snapshot, children }: {
             </ul>
           </div>
         ))}
-        {children}
       </div>
     </section>
   )
