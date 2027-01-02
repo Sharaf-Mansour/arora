@@ -1,5 +1,5 @@
 import type { Portfolio, Profile, Project } from '@/data/portfolio'
-import { absolute } from '@/lib/seo'
+import { absolute, displayName } from '@/lib/seo'
 
 const personId = absolute('/#person')
 const siteId = absolute('/#website')
@@ -25,9 +25,9 @@ export function ProfileData({ portfolio, companyAccount }: { portfolio: Portfoli
   const { profile: p, projects, domains } = portfolio
   const founder = { '@id': personId }
   return <JsonLd graph={[
-    { '@type': 'WebSite', '@id': siteId, name: 'ARORA', alternateName: p.alias, url: absolute('/'), creator: founder },
+    { '@type': 'WebSite', '@id': siteId, name: p.alias, alternateName: [p.title, 'Arora'], url: absolute('/'), creator: founder },
     {
-      '@type': 'ProfilePage', url: absolute('/'), name: p.title, isPartOf: { '@id': siteId },
+      '@type': 'ProfilePage', url: absolute('/'), name: displayName(p), isPartOf: { '@id': siteId },
       hasPart: projects.map(project => ({ '@id': absolute(project.path + '#source') })),
       mainEntity: {
         ...person(p), jobTitle: p.role, description: p.bio,
