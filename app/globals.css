@@ -1,11 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import 'lenis/dist/lenis.css';
-@import './throne.css';
-@import './realms.css';
-@import './activity.css';
-@import './overlays.css';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -120,6 +115,23 @@
 .micro { color: var(--muted-foreground); letter-spacing: .1em; }
 .brand-mark { flex: none; display: block; aspect-ratio: 64 / 72; mask: url('/icon.svg') center / contain no-repeat; background: linear-gradient(165deg, var(--ember), var(--imperial) 52%, var(--flare)); }
 
+.brand { width: fit-content; display: inline-flex; align-items: center; gap: .85rem; font-size: clamp(1.3rem, 1.65vw, 1.8rem); font-weight: 620; text-transform: uppercase; letter-spacing: .23em; line-height: 1; }
+.brand-mark { width: clamp(2.3rem, 3.16vw, 3.3rem); }
+.brand:hover .brand-mark { filter: brightness(1.3); }
+.script-link { display: inline-flex; align-items: center; min-height: 40px; gap: .7rem; color: var(--light-gold); font-size: .875rem; line-height: 1.4; font-weight: 500; letter-spacing: .11em; text-transform: uppercase; transition: color .25s; }
+.script-link:hover { color: var(--foreground); }
+.script-link svg { transition: translate .25s; }
+.script-link:hover svg { translate: 2px -2px; }
+.chapter-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; }
+.chapter-links li:has(span) { flex-basis: 100%; display: grid; grid-template-columns: 9rem 1fr; align-items: center; }
+.chapter-links span { font-size: .96rem; line-height: 1.45; color: var(--copy); }
+.tools { display: flex; flex-wrap: wrap; gap: .66rem 1.3rem; margin-block: 1.75rem 2rem; color: var(--copy); }
+.tools li { display: flex; align-items: center; gap: .7rem; font-size: clamp(1rem,1.22vw,1.2rem); }
+.tools li::before { display: inline-block; content: ''; width: 5px; height: 5px; background: var(--flare); rotate: 45deg; }
+@media (max-width: 679px) {
+  .chapter-links li:has(span) { display: block; }
+  .chapter-links span { display: block; }
+}
 @media (max-width: 800px) {
   :root { --gutter: 6vw; --mast: 4.25rem; }
 }
