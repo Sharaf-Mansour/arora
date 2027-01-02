@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { getProfile } from '@/data/portfolio'
 import { loadPortfolio } from '@/lib/portfolio-pages'
-import { pageMetadata } from '@/lib/seo'
+import { displayName, pageMetadata } from '@/lib/seo'
 import { ReadingHeader } from '@/components/reading'
 import { ReadingData } from '@/components/structured-data'
 
@@ -10,7 +10,7 @@ export const revalidate = 21600
 
 export async function generateMetadata() {
   const p = await getProfile()
-  return pageMetadata(p, '/career', `${p.title} | Engineering Career & Education`,
+  return pageMetadata(p, '/career', `${displayName(p)} | Career & Education`,
     `Follow ${p.title}’s career from software architecture and Microsoft to technology leadership at ${p.organization}, ${p.venture} and ${p.partner}.`)
 }
 
@@ -21,7 +21,7 @@ export default async function Career() {
     <>
       <ReadingData profile={profile} crumbs={crumbs} />
       <ReadingHeader crumbs={crumbs} title={profile.title} artwork="/realms/frontier.webp">
-        <p>{profile.bio}</p>
+        <p>I also go by {profile.alias}. {profile.bio}</p>
         <a className="script-link" href="/projects">Software projects <ArrowUpRight size={17} aria-hidden="true" /></a>
       </ReadingHeader>
       <h2 className="reading-heading font-serif">Career and education</h2>
