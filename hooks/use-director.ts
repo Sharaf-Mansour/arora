@@ -15,7 +15,9 @@ export function useDirector(animate: boolean) {
       if (canceled) return
       gsap.registerPlugin(ScrollTrigger)
       const lenis = new Lenis({
-        lerp: .12, smoothWheel: true, anchors: true,
+        // RealmLink already routes and animates these anchors, including
+        // the two destinations that share the Steam section.
+        lerp: .12, smoothWheel: true, anchors: false,
         prevent: (node) => node.hasAttribute('data-lenis-prevent'),
       })
       scroller.current = lenis
