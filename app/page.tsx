@@ -9,8 +9,12 @@ import { Monument } from '@/components/sections/monument'
 import { Mind } from '@/components/sections/mind'
 import { Gamer } from '@/components/sections/gamer'
 import { Portal } from '@/components/sections/portal'
-import { Overlays } from '@/components/overlays'
-import { getPortfolio } from '@/data/portfolio'
+import { OverlayLoader } from '@/components/overlay-loader'
+import './home.css'
+import { getProfile } from '@/data/portfolio'
+import { loadPortfolio } from '@/lib/portfolio-pages'
+import { homeMetadata } from '@/lib/seo'
+import { ProfileData } from '@/components/structured-data'
 import { companyProfile, fetchCompanyProfile } from '@/data/procare'
 import savedCompany from '@/data/procare.json'
 import { CompanyActivity } from '@/components/sections/company-activity'
@@ -22,31 +26,20 @@ import { Channel } from '@/components/sections/channel'
 export const dynamic = 'force-static'
 export const revalidate = 21600
 
+export async function generateMetadata() {
+  return homeMetadata(await getProfile())
+}
+
 export default async function Page() {
-  const [{ profile, chapters, domains, projects, github, snapshot }, company] = await Promise.all([
-    getPortfolio(), fetchCompanyProfile().catch(() => companyProfile.parse(savedCompany)),
+  const [portfolio, company] = await Promise.all([
+    loadPortfolio(), fetchCompanyProfile().catch(() => companyProfile.parse(savedCompany)),
   ])
-  const employer = { '@type': 'Organization', name: profile.organization, url: profile.employerUrl,
-    sameAs: [`https://github.com/${company.github.owner}`] }
-  const venture = { '@type': 'Organization', name: profile.venture, url: profile.company }
-  const partner = { '@type': 'Organization', name: profile.partner, url: profile.partnerUrl }
-  const person = { '@type': 'Person', name: profile.title }
-  const structured = {
-    '@context': 'https://schema.org',
-    '@graph': [{
-      '@type': 'Person', name: profile.title, alternateName: profile.alias,
-      jobTitle: profile.role, description: profile.bio, worksFor: employer,
-      sameAs: [profile.github, profile.linkedin, profile.steam.url, profile.youtube.url], affiliation: [venture, partner],
-      knowsAbout: domains.map(({ title }) => title),
-    }, employer, { ...venture, founder: person }, { ...partner, founder: person },
-    ...projects.map(project => ({
-      '@type': 'SoftwareSourceCode', name: project.title, codeRepository: project.repositoryUrl,
-      description: project.overview, author: person,
-    }))],
-  }
+  const { profile, chapters, domains, github, snapshot } = portfolio
+  // Keep long-form content on the server and out of the interactive gallery payload.
+  const projects = portfolio.projects.map(({ example, topic, description, ...card }) => card)
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, '\\u003c') }} />
+      <ProfileData portfolio={portfolio} companyAccount={company.github.owner} />
       <RealmProvider>
         <Opening alias={profile.alias} />
         <a href="#throne" className="skip-link">Skip to main content</a>
@@ -64,7 +57,7 @@ export default async function Page() {
           <Channel channel={profile.youtube} projects={projects} />
           <Portal profile={profile} />
         </main>
-        <Overlays profile={profile} projects={projects} github={github} games={library.games} replays={replays} />
+        <OverlayLoader profile={profile} projects={projects} github={github} games={library.games} replays={replays} />
       </RealmProvider>
     </>
   )
