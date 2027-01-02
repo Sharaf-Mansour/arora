@@ -5,6 +5,6 @@ import { fetchSteamPresence } from '@/data/steam'
 export async function GET() {
   const presence = await fetchSteamPresence().catch(() => null)
   return Response.json(presence, {
-    headers: { 'Cache-Control': `public, max-age=0, s-maxage=${presence ? 60 : 15}, must-revalidate` },
+    headers: { 'X-Robots-Tag': 'noindex', 'Cache-Control': `public, max-age=0, s-maxage=${presence ? 60 : 15}, must-revalidate` },
   })
 }
