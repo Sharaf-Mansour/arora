@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
+import { openingScript } from '@/components/cinematic/opening-script'
 import { getProfile } from '@/data/portfolio'
 import './globals.css'
 
@@ -30,17 +31,10 @@ export const viewport: Viewport = {
   colorScheme: 'dark', themeColor: '#030303', width: 'device-width', initialScale: 1, userScalable: true,
 }
 
-const firstVisit = `try {
-  if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.cookie.split('; ').includes('arora_seen=1')) {
-    document.documentElement.dataset.intro = String(performance.now());
-    setTimeout(() => { if (Number(document.documentElement.dataset.intro) < performance.now()-4700) delete document.documentElement.dataset.intro; }, 4900);
-  }
-} catch {}`
-
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${cinzel.variable} ${space.variable} dark bg-background`} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: firstVisit }} /></head>
+      <head><script dangerouslySetInnerHTML={{ __html: openingScript }} /></head>
       <body className="bg-background font-sans text-foreground antialiased">{children}</body>
     </html>
   )
