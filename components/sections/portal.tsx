@@ -5,6 +5,7 @@ import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { useRealm } from '@/components/realm-provider'
 import { RealmLink } from '@/components/navigation'
 import type { Profile } from '@/data/portfolio'
+import { ordinal, realms } from '@/data/realms'
 
 export function Portal({ profile }: { profile: Profile }) {
   const { open, cue } = useRealm()
@@ -12,7 +13,7 @@ export function Portal({ profile }: { profile: Profile }) {
     <section className="portal" id="portal" tabIndex={-1} aria-labelledby="portal-title">
       <div className="portal-art" aria-hidden="true"><Image src="/realms/portal.webp" alt="" unoptimized fill data-camera className="object-cover" /></div>
       <div className="portal-center">
-        <p className="eyebrow" data-reveal>08 &nbsp; / &nbsp; The Portal</p>
+        <p className="eyebrow" data-reveal>{ordinal(realms.length)} &nbsp; / &nbsp; The Portal</p>
         <h2 className="engraved font-serif" id="portal-title" data-reveal>The next reality has yet to be built.</h2>
         <p className="prose-copy" data-reveal>Let us create something that does not exist yet.</p>
         <nav className="contact-links" aria-label="Contact" data-reveal>
