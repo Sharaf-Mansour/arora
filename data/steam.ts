@@ -34,13 +34,7 @@ export function parseSteamProfile(xml: string) {
     ? message : null;
   const playing = profile.getElementsByTagName("inGameInfo").item(0);
   const game = state === "in-game" && playing ? field(playing, "gameName")?.slice(0, 120) || null : null;
-  const dota = Array.from(profile.getElementsByTagName("mostPlayedGame")).find(
-    item => field(item, "gameLink") === "https://steamcommunity.com/app/570",
-  );
-  const hours = dota && field(dota, "hoursOnRecord");
-  const dotaHours = hours && /^(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?$/.test(hours)
-    ? Number(hours.replaceAll(",", "")) : null;
-  return { state, detail, game, dotaHours };
+  return { state, detail, game };
 }
 
 export async function fetchSteamPresence(request = fetch) {
