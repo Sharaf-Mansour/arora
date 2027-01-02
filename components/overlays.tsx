@@ -2,14 +2,14 @@
 
 import dynamic from 'next/dynamic'
 import { useRef } from 'react'
-import { ArrowUpRight, RotateCcw, Settings, X } from 'lucide-react'
+import { FlaskConical, FolderGit2, RotateCcw, Settings, X } from 'lucide-react'
 import type { Profile, Project } from '@/data/portfolio'
 import type { ActivityData } from '@/lib/activity-search'
 import type { Inventory } from '@/data/github'
 import { Repositories } from './sections/repositories'
-import { ordinal, qualityLevels, realms, type Quality } from '@/data/realms'
+import { qualityLevels, type Quality } from '@/data/realms'
 import { useRealm } from './realm-provider'
-import { RealmLink } from './navigation'
+import { RealmLinks, useNavigationPosition } from './navigation'
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from './ui/dialog'
 import { ToggleGroup, ToggleGroupItem } from './ui/toggle-group'
 import { AroraOS } from './terminal/arora-os'
@@ -45,21 +45,23 @@ function Preferences() {
 }
 
 function RealmMenu() {
+  const { open } = useRealm()
+  const { current } = useNavigationPosition()
   return (
     <div className="realm-menu">
       <DialogTitle>Realms</DialogTitle>
       <DialogDescription className="sr-only">Choose a destination</DialogDescription>
       <nav aria-label="Realm menu">
-        {realms.map(({ name, id },i) => id === 'game-records' ? (
-          <div className="steam-nav" key={id}>
-            <RealmLink to={id}><span>{ordinal(i+1)}</span>{name}</RealmLink>
-            <span aria-hidden="true">/</span>
-            <RealmLink to="steam-replay" aria-label="Steam Replay">Replay<ArrowUpRight size={18} aria-hidden="true" /></RealmLink>
-          </div>
-        ) : (
-          <RealmLink to={id} key={id}><span>{ordinal(i+1)}</span>{name}<ArrowUpRight size={18} aria-hidden="true" /></RealmLink>
-        ))}
+        <RealmLinks current={current} numbered />
       </nav>
+      <div className="realm-tools">
+        <button type="button" onClick={() => open('repositories')}>
+          <FolderGit2 size={17} aria-hidden="true" />Public repositories
+        </button>
+        <button type="button" onClick={() => open('laboratory')}>
+          <FlaskConical size={17} aria-hidden="true" />Laboratory
+        </button>
+      </div>
     </div>
   )
 }
