@@ -9,7 +9,6 @@
     "start": "bun run --bun next start",
     "refresh:github": "bun scripts/refresh-github.ts",
     "refresh:procare": "bun scripts/refresh-procare.ts",
-    "refresh:gaming": "bun scripts/refresh-gaming.ts",
     "refresh:library": "bun scripts/refresh-library.ts",
     "refresh:youtube": "bun scripts/refresh-youtube.ts",
     "refresh:steam": "bun scripts/refresh-steam.js"
