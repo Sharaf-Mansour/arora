@@ -14,12 +14,11 @@ const icons = [ChessKnight, Compass, Brain, Crosshair, Shield, Gem, ChartNoAxesC
 const connections = [[0,1],[0,2],[1,3],[2,3],[3,4],[3,5],[4,6],[5,6]]
 const paths = [[],[0],[1],[0,1,2,3],[0,1,2,3,4],[0,1,2,3,5],[0,1,2,3,4,5,6,7]]
 
-export function Gamer({ profile, children }: { profile: Profile; children: React.ReactNode }) {
+export function Gamer({ profile }: { profile: Profile }) {
   return (
     <section id="gamer" tabIndex={-1} className="realm gamer" aria-labelledby="gamer-title">
       <div className="realm-inner">
         <Talents profile={profile} />
-        {children}
       </div>
     </section>
   )
@@ -41,7 +40,8 @@ function Talents({ profile }: { profile: Profile }) {
           <SteamRecord steam={profile.steam} />
           <p className="prose-copy">{profile.gamer}</p>
           <nav className="gamer-jumps" aria-label="Gaming and videos">
-            <RealmLink to="game-records" className="script-link">Game stats <ArrowDown size={15} aria-hidden="true" /></RealmLink>
+            <RealmLink to="game-records" className="script-link">Steam library <ArrowDown size={15} aria-hidden="true" /></RealmLink>
+            <RealmLink to="steam-replay" className="script-link">Steam Replay <ArrowDown size={15} aria-hidden="true" /></RealmLink>
             <RealmLink to="youtube" className="script-link">YouTube <ArrowDown size={15} aria-hidden="true" /></RealmLink>
             <a className="script-link" href={profile.gamerSource} target="_blank" rel="noopener noreferrer">My story ↗</a>
           </nav>
