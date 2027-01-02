@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig } from 'motion/react'
 import type { Destination, Detail, Quality } from '@/data/realms'
+import type { ActivityTarget } from '@/lib/activity-search'
 import { useDirector } from '@/hooks/use-director'
 import { Soundscape, type Cue } from '@/lib/soundscape'
 
@@ -10,7 +11,10 @@ type Panel = 'menu' | 'settings' | 'terminal' | 'laboratory' | 'repositories' | 
 interface RealmState {
   panel: Panel
   open: (panel: Panel) => void
-  go: (id: Destination, immediate?: boolean) => void
+  panelClosed: () => void
+  go: (destination: Destination | ActivityTarget, immediate?: boolean) => void
+  selection: ActivityTarget | null
+  steamReplay: boolean
   quality: Quality
   detail: Detail
   setQuality: (quality: Quality) => void
@@ -37,6 +41,9 @@ const sequence = ['arrowup', 'arrowup', 'arrowdown', 'arrowdown', 'arrowleft', '
 
 export function RealmProvider({ children }: { children: ReactNode }) {
   const [panel, setPanel] = useState<Panel>(null)
+  const afterClose = useRef<(() => void) | null>(null)
+  const [selection, setSelection] = useState<ActivityTarget | null>(null)
+  const [steamReplay, setSteamReplay] = useState(false)
   const [quality, setQuality] = useState<Quality>('Auto')
   const [device, setDevice] = useState<Detail>('Medium')
   const [webgl, setWebgl] = useState(false)
@@ -48,6 +55,19 @@ export function RealmProvider({ children }: { children: ReactNode }) {
   const audio = useRef<Soundscape | null>(null)
   const timeout = useRef<number>(0)
   const scroller = useDirector(animate)
+
+  // Both Steam views share a section and a waypoint. Preserve the chosen
+  // view while scrolling elsewhere, including when using browser history.
+  const syncSteam = useCallback((hash: string) => {
+    if (hash === '#game-records') setSteamReplay(false)
+    if (hash === '#steam-replay') setSteamReplay(true)
+  }, [])
+  useEffect(() => {
+    const sync = () => syncSteam(location.hash)
+    sync()
+    window.addEventListener('hashchange', sync)
+    return () => window.removeEventListener('hashchange', sync)
+  }, [syncSteam])
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -103,21 +123,54 @@ export function RealmProvider({ children }: { children: ReactNode }) {
   }, [showNotice])
 
   const open = useCallback((next: Panel) => {
-    if (next) cue(typeof next === 'object' || next === 'laboratory' ? 'portal' : 'key')
+    if (next) {
+      afterClose.current = null
+      cue(typeof next === 'object' || next === 'laboratory' ? 'portal' : 'key')
+    }
     setPanel(next)
   }, [cue])
-  const go = useCallback((id: Destination, immediate = false) => {
+  const panelClosed = useCallback(() => {
+    if (!afterClose.current) return
+    // When motion is reduced, Base UI can finish the exit before the
+    // document's scroll lock has been released. Measure in the next layout.
+    requestAnimationFrame(() => {
+      const jump = afterClose.current
+      afterClose.current = null
+      if (!jump) return
+      if (document.body.style.overflowY === 'hidden' || document.documentElement.style.overflowY === 'hidden') {
+        requestAnimationFrame(jump)
+      } else jump()
+    })
+  }, [])
+  const go = useCallback((destination: Destination | ActivityTarget, immediate = false) => {
+    const id = typeof destination === 'string' ? destination : destination.id
     const target = document.getElementById(id)
     if (!target) return
-    setPanel(null)
+    setSelection(typeof destination === 'string' ? null : destination)
+    syncSteam(`#${id}`)
     cue('portal')
-    requestAnimationFrame(() => {
+    const jump = () => {
       if (location.hash !== `#${id}`) window.history.pushState(null, '', `#${id}`)
-      target.focus({ preventScroll: true })
-      if (scroller.current) scroller.current.scrollTo(target, { immediate, duration: 1.25, force: true })
-      else target.scrollIntoView({ behavior: 'instant' })
-    })
-  }, [cue, scroller])
+      const section = target.closest('section') ?? target
+      // A result can be well below the section heading, especially on phones.
+      const detail = typeof destination === 'string' ? null : document.getElementById(
+        destination.id === 'youtube' ? 'selected-video' : destination.id === 'steam-replay'
+          ? 'replay-' + destination.year : 'steam-app-' + destination.appId)
+      const focus = detail ?? section
+      const point = detail && section.offsetHeight > innerHeight + 24 ? detail : target
+      focus.focus({ preventScroll: true })
+      if (scroller.current) {
+        scroller.current.resize()
+        scroller.current.scrollTo(point, { immediate, duration: 1.25, force: true })
+      } else point.scrollIntoView({ behavior: 'instant' })
+    }
+    // A modal can change the available width while it locks scrolling.
+    // Resolve the selected row only after the layout and focus trap settle.
+    if (panel) {
+      afterClose.current = jump
+      setPanel(null)
+    } else requestAnimationFrame(jump)
+  }, [cue, panel, scroller, syncSteam])
   const transform = useCallback((next: boolean) => {
     setPanel(null)
     setAbyss(next)
@@ -154,7 +207,7 @@ export function RealmProvider({ children }: { children: ReactNode }) {
 
   return (
     <RealmContext.Provider value={{
-      panel, open, go, quality, setQuality, detail: quality === 'Auto' ? device : quality,
+      panel, open, panelClosed, go, selection, steamReplay, quality, setQuality, detail: quality === 'Auto' ? device : quality,
       animate, setMotion, webgl, loseGraphics, sound, toggleSound, cue, abyss, transform, replay,
     }}>
       <MotionConfig reducedMotion={motion == null ? 'user' : animate ? 'never' : 'always'}>
