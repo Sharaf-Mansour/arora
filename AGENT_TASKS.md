@@ -2,12 +2,13 @@
 
 ## Search visibility · January 2, 2027
 
-- [x] Add [career](http://127.0.0.1:3175/career), [projects](http://127.0.0.1:3175/projects) and 16 linked case studies with public source checks, readable HTML, technical examples and individual social previews. Preserve the homepage intro, gallery dialogs, archived labels and profile privacy decisions.
+- [x] Add [career](https://lord.inovext.co.uk/career), [projects](https://lord.inovext.co.uk/projects) and 16 linked case studies with public source checks, readable HTML, technical examples and individual social previews. Preserve the homepage intro, gallery dialogs, archived labels and profile privacy decisions.
 - [x] Verify the production domain override and preview indexing settings. All 19 pages in a simulated Vercel preview had `noindex, nofollow` and used the production hostname. Check tracking parameters on the homepage, career, projects and CVBuilder with Googlebot, Bingbot, Twitterbot and Facebook crawler user agents.
 - [x] Run TypeScript, 33 tests with 386 assertions, production build `gihlsE0sgB2SVzv5jj28R` and [the HTTP audit](scripts/check-seo.js). The local build used the saved inventory. An independent live GitHub check found all 16 studies among 130 public repositories. Verify 19 reachable pages, 17 distinct social images, a square icon, sitemap, crawler rules, missing project responses and the Steam `noindex` header.
 - [x] Check the reading pages for horizontal overflow on phones and tablets. Verify the gallery dialog, switching projects, full-page links, keyboard focus restoration, terminal and navigation menu. Confirm that the new section headings fit at 320 pixels.
+- [x] Pin [the public domain](https://lord.inovext.co.uk/) and associate Sharaf Mansour with Lord Arora. Check the site live, then build locally with conflicting host settings. Both crawls found the same author on 19 pages and verified 17 social images. The updated suite passed 34 tests with 402 assertions.
 
-The [release notes](README.md#search-and-social-previews) cover the domain and post-deployment checks. The homepage URL listed on GitHub returned `DEPLOYMENT_NOT_FOUND` when checked. Sharaf handles deployment.
+The [release notes](README.md#search-and-social-previews) cover the domain and post-deployment checks. Sharaf handles deployment.
 
 ## Navigation and intro · January 2, 2027
 
