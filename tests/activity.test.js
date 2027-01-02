@@ -1,12 +1,10 @@
 import { expect, test } from "bun:test";
 import { companyAccount, companyProfile, fetchCompanyProfile, parseContributions } from "../data/procare";
 import savedCompany from "../data/procare.json";
-import gaming from "../data/gaming.json";
-import { gamingRecord, playerId, replays } from "../data/gaming";
-import { readDota } from "../scripts/refresh-gaming";
+import { library, replays } from "../data/gaming";
 import { steam } from "../data/steam";
 import { getPortfolio } from "../data/portfolio";
-import { readChannel } from "../data/youtube";
+import { readChannel, uploadsPlaylist, withPublicUploads } from "../data/youtube";
 import channelStats from "../data/youtube.json";
 
 const entries = Array.from({ length: 365 }, (_, index) => {
@@ -46,27 +44,8 @@ test("rejects incomplete, mismatched or corrupt public contribution data", () =>
 });
 
 
-test("OpenDota checks the Steam account and match sample before accepting results", async () => {
-  const player = `https://api.opendota.com/api/players/${playerId}`;
-  await expect(readDota(url => {
-    expect(url).toBe(player);
-    return Response.json({ profile: { steamid: "0", account_id: playerId } });
-  })).rejects.toThrow();
-  await expect(readDota(url => {
-    if (url === player) return Response.json({ profile: { steamid: steam.id, account_id: playerId } });
-    if (url === player + "/wl") return Response.json({ win: 10, lose: 20 });
-    if (url === player + "/totals") return Response.json([{ field: "kills", n: 29, sum: 70 }]);
-    return Response.json([]);
-  })).rejects.toThrow("Check match count");
-});
-
-test("the saved gaming profile keeps the right identity and replay years", () => {
-  const record = gamingRecord.parse(gaming);
-  expect(record.steamId).toBe(steam.id);
-  expect(record.dota.playerId).toBe(126426749);
-  const bad = structuredClone(gaming);
-  bad.dota.heroes[0].wins = bad.dota.heroes[0].games + 1;
-  expect(() => gamingRecord.parse(bad)).toThrow();
+test("the saved library and annual replays belong to this Steam profile", () => {
+  expect(library.steamId).toBe(steam.id);
   expect(replays.map(row => row.year)).toContainValues([2026, 2025, 2024, 2023, 2022]);
 });
 
@@ -86,7 +65,22 @@ test("profile decisions, company link and video project survive the offline fall
 
 test("YouTube refresh checks the channel ID, handle and precise counts", () => {
   const parts = [{ text: { content: "@SharafMansour" } }, { accessibilityLabel: "743 subscribers, 108 videos" }];
+  const video = {
+    contentId: 'gU6bg20lPcA',
+    metadata: { lockupMetadataViewModel: {
+      title: { content: 'Lord Arora 2027' },
+      metadata: { contentMetadataViewModel: { metadataRows: [{ metadataParts: [{ accessibilityLabel: "1,042 views" }] }] } },
+    } },
+    contentImage: { thumbnailViewModel: { overlays: [
+      { thumbnailBottomOverlayViewModel: { badges: [{ thumbnailBadgeViewModel: { text: '4:55' } }] } },
+    ] } },
+  };
   const data = {
+    contents: { twoColumnBrowseResultsRenderer: { tabs: [{ tabRenderer: {
+      selected: true, content: { richGridRenderer: { contents: [
+        { richItemRenderer: { content: { lockupViewModel: video } } }, { continuationItemRenderer: {} },
+      ] } },
+    } }] } },
     metadata: { channelMetadataRenderer: { externalId: channelStats.channelId } },
     header: { pageHeaderRenderer: { content: { pageHeaderViewModel: {
       metadata: { contentMetadataViewModel: { metadataRows: [{ metadataParts: parts }] } },
@@ -94,9 +88,56 @@ test("YouTube refresh checks the channel ID, handle and precise counts", () => {
   };
   const header = `<script>var ytInitialData = ${JSON.stringify(data)};</script>`;
   const date = "2027-01-01";
-  expect(readChannel(header, date)).toEqual({ channelId: channelStats.channelId, asOf: date, subscribers: 743, videos: 108 });
+  expect(readChannel(header, date)).toEqual({
+    channelId: channelStats.channelId, asOf: date, subscribers: 743, videos: 108,
+    uploads: [{ id: video.contentId, title: 'Lord Arora 2027', duration: '4:55', views: 1042 }],
+  });
+  expect(readChannel(header.replace('1,042 views', '1K views'), date).uploads[0].views).toBeUndefined();
   for (const bad of [
+    header.replace('4:55', 'live'), header.replace(video.contentId, 'invalid-id'),
     "", header.replace(channelStats.channelId, "another-channel"), header.replace("@SharafMansour", "@another"),
     header.replace("743", "1.2K"), header.replace("743", "7,4"), header.replace("108 videos", "1 video"),
   ]) expect(() => readChannel(bad, date)).toThrow();
+});
+
+test("the public uploads refresh checks playlist ownership, each credit and the recent tab", () => {
+  const browseId = channelStats.channelId;
+  const row = { id: "gU6bg20lPcA", title: "Lord Arora", duration: "4:55", views: 77 };
+  const stats = { ...channelStats, uploads: [row] };
+  function makeVideo(id, duration, author = browseId) {
+    return { lockupViewModel: {
+      contentId: id, contentType: "LOCKUP_CONTENT_TYPE_VIDEO",
+      metadata: { lockupMetadataViewModel: {
+        title: { content: row.title },
+        metadata: { contentMetadataViewModel: { metadataRows: [
+          { metadataParts: [{ text: { commandRuns: [{ onTap: { innertubeCommand: { browseEndpoint: { browseId: author } } } }] } }] },
+          { metadataParts: [{ accessibilityLabel: "77 views" }] },
+        ] } },
+      } },
+      contentImage: { thumbnailViewModel: { overlays: [
+        { thumbnailBottomOverlayViewModel: { badges: [{ thumbnailBadgeViewModel: { text: duration } }] } },
+      ] } },
+    } };
+  }
+  const first = makeVideo(row.id, row.duration);
+  const second = makeVideo("0t8gsTDkNvo", "1:15:07");
+  const live = makeVideo("hFOU-b_sH_g", undefined);
+  const page = (...contents) => `<script>var ytInitialData = ${JSON.stringify({
+    header: { playlistHeaderRenderer: {
+      playlistId: uploadsPlaylist, ownerEndpoint: { browseEndpoint: { browseId } }, numVideosText: { runs: [{ text: "3" }] },
+    } },
+    contents: { twoColumnBrowseResultsRenderer: { tabs: [{ tabRenderer: { content: { sectionListRenderer: {
+      contents: [{ itemSectionRenderer: { contents } }],
+    } } } }] } },
+  })};</script>`;
+  const html = page(first, second, live, { continuationItemViewModel: {} });
+  const videos = withPublicUploads(stats, html).uploads;
+  expect(videos).toEqual([row, { ...row, id: "0t8gsTDkNvo", duration: "1:15:07" }]);
+  expect(withPublicUploads(stats, html.replace("77 views", "2.2 thousand views")).uploads[0].views).toBeUndefined();
+  for (const invalid of [
+    html.replace(uploadsPlaylist, "another playlist"), html.replace(browseId, "another channel"),
+    page(first, second), page(first, second, makeVideo("2czs5jEQC7s", "0:31", "someone else")),
+    page(first, first, live), page(first, makeVideo("broken", "0:55"), live),
+    html.replace(row.duration, "2:05"), html.replace(row.id, "2czs5jEQC7s"),
+  ]) expect(() => withPublicUploads(stats, invalid)).toThrow();
 });
