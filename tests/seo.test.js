@@ -2,7 +2,9 @@ import { expect, test } from 'bun:test'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { getPortfolio, projectParams } from '../data/portfolio'
-import { absolute, homeMetadata, siteOrigin, studyMetadata } from '../lib/seo'
+import { absolute, homeMetadata, origin, studyMetadata } from '../lib/seo'
+import { generateMetadata as careerMetadata } from '../app/(portfolio)/career/page'
+import { generateMetadata as projectsMetadata } from '../app/(portfolio)/projects/page'
 import { ProfileData, ReadingData } from '../components/structured-data'
 import { RealmProvider } from '../components/realm-provider'
 import { Creations } from '../components/sections/creations'
@@ -11,23 +13,38 @@ import robots from '../app/robots'
 const portfolio = await getPortfolio(() => Promise.reject(new Error('offline')))
 const { projects, profile, github } = portfolio
 
-test('canonicals use a single HTTPS origin and never adopt a preview hostname', () => {
-  const env = { VERCEL_URL: 'branch.example.org', VERCEL_PROJECT_PRODUCTION_URL: 'prod.example.org' }
-  expect(siteOrigin(env)).toBe('https://prod.example.org')
-  expect(siteOrigin({ ...env, SITE_URL: 'https://portfolio.example.org/' })).toBe('https://portfolio.example.org')
-  expect(siteOrigin({ VERCEL_URL: env.VERCEL_URL })).toBe('http://localhost:3000')
-  expect(() => siteOrigin({ VERCEL_ENV: 'production' })).toThrow()
-  for (const SITE_URL of ['http://invalid.test', 'https://user:pw@example.org', 'example.org/x', 'example.org?q=1', 'example.org#top']) {
-    expect(() => siteOrigin({ SITE_URL })).toThrow()
+test('public pages associate Sharaf Mansour and Lord Arora with the canonical domain', async () => {
+  expect(origin).toBe('https://lord.inovext.co.uk')
+  expect(robots().sitemap).toBe('https://lord.inovext.co.uk/sitemap.xml')
+  const home = homeMetadata(profile)
+  const pages = [home, await careerMetadata(), await projectsMetadata()]
+  for (const [index, path] of ['/', '/career', '/projects'].entries()) {
+    const page = pages[index]
+    expect(page.alternates.canonical).toBe(origin + path)
+    expect(page.openGraph.url).toBe(page.alternates.canonical)
+    expect(page.openGraph.siteName).toBe('Lord Arora')
+    expect(page.title).toContain('Sharaf Mansour (Lord Arora)')
+    expect(page.twitter.title).toBe(page.title)
   }
-  expect(robots().sitemap).toBe(absolute('/sitemap.xml'))
+  expect(home.description).toContain('Sharaf Mansour, also known as Lord Arora')
+  expect(home.openGraph.images[0].url).toBe('https://lord.inovext.co.uk/opengraph-image.jpg')
+})
+
+test('previews stay out of search results and reference the public portfolio', () => {
+  const previous = process.env.VERCEL_ENV
+  try {
+    process.env.VERCEL_ENV = 'preview'
+    for (const page of [homeMetadata(profile), studyMetadata(profile, projects[0])]) {
+      expect(page.robots).toEqual({ index: false, follow: false })
+      expect(new URL(page.alternates.canonical).origin).toBe('https://lord.inovext.co.uk')
+    }
+  } finally {
+    if (previous === undefined) delete process.env.VERCEL_ENV
+    else process.env.VERCEL_ENV = previous
+  }
 })
 
 test('every published study has a distinct title, description, canonical and illustrated preview', () => {
-  const home = homeMetadata(profile)
-  expect(home.title).toContain(profile.title)
-  expect(home.title).toContain(profile.alias)
-  expect(home.openGraph.url).toBe(absolute('/'))
   const pages = projects.map(project => studyMetadata(profile, project))
   for (const field of ['title', 'description']) {
     expect(new Set(pages.map(page => page[field])).size).toBe(projects.length)
@@ -64,7 +81,13 @@ test('profile, software, breadcrumbs and case studies agree on authorship and pu
   const [site, page, ...sources] = graph(ProfileData, { portfolio, companyAccount: 'example' })
   expect(site['@type']).toBe('WebSite')
   expect(page['@type']).toBe('ProfilePage')
-  expect(page.mainEntity.name).toBe(profile.title)
+  expect(site.name).toBe('Lord Arora')
+  expect(site.alternateName).toContain('Sharaf Mansour')
+  expect(site.creator['@id']).toBe(page.mainEntity['@id'])
+  expect(page.name).toBe('Sharaf Mansour (Lord Arora)')
+  expect(page.mainEntity['@id']).toBe('https://lord.inovext.co.uk/#person')
+  expect(page.mainEntity.name).toBe('Sharaf Mansour')
+  expect(page.mainEntity.alternateName).toBe('Lord Arora')
   expect(page.mainEntity.sameAs).toContain(profile.github)
   expect(sources.map(s => s.codeRepository)).toEqual(projects.map(p => p.repositoryUrl))
   const project = { ...projects[0], overview: '</script><script>Test</script>' }
