@@ -7,6 +7,7 @@ import type { Inventory } from '@/data/github'
 import { ordinal } from '@/data/realms'
 import { useRealm } from '@/components/realm-provider'
 import { ProjectRelic } from '@/components/cinematic/project-relic'
+import { ProjectLink } from '@/components/project-link'
 import { RealmHeading } from './realm-heading'
 
 export function Creations({ projects, github }: { projects: Project[]; github: Inventory }) {
@@ -49,7 +50,7 @@ export function Creations({ projects, github }: { projects: Project[]; github: I
     <section id="creations" className="realm creations" aria-labelledby="creations-title" aria-roledescription="carousel" tabIndex={-1}>
       <div className="realm-inner">
         <div className="creation-top">
-          <RealmHeading id="creations" caption="Public work by GitHub stars" />
+          <RealmHeading id="creations" caption="GitHub projects by stars" />
           <div className="gallery-controls">
             <p aria-live="polite" className="micro"><span>{ordinal(first+1)}{last>first+1 && `–${ordinal(last)}`}</span> / {ordinal(cards.length)}</p>
             <button type="button" aria-label="Previous projects" onClick={() => shift(-1)}><ArrowLeft size={22} strokeWidth={1.5} aria-hidden="true" /></button>
@@ -87,9 +88,9 @@ export function Creations({ projects, github }: { projects: Project[]; github: I
               return (
                 <div className="door" key={repo.name} inert={i < first || i >= last}>
                   {project ? (
-                    <button type="button" aria-haspopup="dialog" aria-label={`Open ${project.title} case study`} onClick={() => open({ project: project.slug })}>
+                    <ProjectLink project={project} aria-label={`Open ${project.title} case study`}>
                       {content}
-                    </button>
+                    </ProjectLink>
                   ) : (
                     <a href={`https://github.com/${github.owner}/${repo.name}`} target="_blank" rel="noopener noreferrer">{content}</a>
                   )}
@@ -98,7 +99,10 @@ export function Creations({ projects, github }: { projects: Project[]; github: I
             })}
           </div>
         </div>
-        <div className="browse-repos">{browse}</div>
+        <div className="browse-repos">
+          <a className="script-link" href="/projects">All case studies <ArrowUpRight size={16} aria-hidden="true" /></a>
+          {browse}
+        </div>
       </div>
     </section>
   )
