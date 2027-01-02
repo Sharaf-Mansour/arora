@@ -20,8 +20,11 @@
       "channelId": "UCXVgRrbibLfvDFzSb0jroLw",
       "featured": [
         { "id": "gU6bg20lPcA", "category": "Creative coding", "title": "Lord Arora 2027", "duration": "4:55" },
-        { "id": "mTFgKxRsZE8", "category": "Dota 2", "title": "Zeus vs. Void on 40 HP", "duration": "0:40" },
-        { "id": "0t8gsTDkNvo", "category": "ALX Green Guardians", "title": "The PlasticDash pitch", "duration": "2:59" }
+        { "id": "0t8gsTDkNvo", "category": "ALX Green Guardians", "title": "The PlasticDash pitch", "duration": "2:59" },
+        { "id": "bgKeQJpUlZw", "category": "Vibe Coding", "title": "Die For You", "duration": "3:32" },
+        { "id": "oCaV6Vj34o8", "category": "Counter-Strike 2", "title": "Office in Master Guardian", "duration": "1:04" },
+        { "id": "hFOU-b_sH_g", "category": "Coding AI at work", "title": "Waste Away Edition", "duration": "2:26" },
+        { "id": "2czs5jEQC7s", "category": "Programming humor", "title": "Project Euler", "duration": "0:31" }
       ]
     },
     "achievements": [
@@ -87,7 +90,7 @@
       "That’s how learning Svelte turned into a tournament platform and a dedicated SvelteKit team.",
       "The best part of building a team is seeing someone else ready to lead it."
     ],
-    "gamer": "I’ve played games since I was about four. Dota 2 taught me to read a changing map, call the next move and trust the people beside me. You can see those decisions play out in my match highlights.",
+    "gamer": "I’ve played games since I was about four. Playing on a team taught me to read a changing map, call the next move and trust the people beside me.",
     "gamerSource": "https://www.linkedin.com/feed/update/urn:li:activity:7398399415302029312/",
     "talents": [
       {
