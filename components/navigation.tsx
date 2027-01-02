@@ -17,7 +17,7 @@ export function RealmLink({ to, ...props }: { to: Destination } & Omit<Component
 }
 
 export function Navigation() {
-  const { open, sound, toggleSound } = useRealm()
+  const { open, sound, toggleSound, steamReplay } = useRealm()
   const [active, setActive] = useState<RealmId>('throne')
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -48,7 +48,13 @@ export function Navigation() {
           <span className="brand-mark" aria-hidden="true" />Arora
         </RealmLink>
         <nav className="main-nav" aria-label="Primary">
-          {mainNav.map(({ id, name }) => (
+          {mainNav.map(({ id, name }) => id === 'game-records' ? (
+            <div className="steam-nav" key={id}>
+              <RealmLink to={id} aria-current={active === id && !steamReplay ? 'location' : undefined}>{name}</RealmLink>
+              <span aria-hidden="true">/</span>
+              <RealmLink to="steam-replay" aria-label="Steam Replay" aria-current={active === id && steamReplay ? 'location' : undefined}>Replay</RealmLink>
+            </div>
+          ) : (
             <RealmLink key={id} to={id} aria-current={active === id ? 'location' : undefined}>{name}</RealmLink>
           ))}
         </nav>
