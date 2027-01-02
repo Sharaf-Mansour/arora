@@ -17,7 +17,7 @@ Open `http://localhost:3000`. The Next.js scripts run under Bun. Commit [bun.loc
 
 Use the Next.js preset in Vercel. [vercel.json](vercel.json) runs `bun i` and `bun run build`. The project requests the [Bun 1.4.x Functions runtime](https://vercel.com/docs/functions/runtimes/bun#configuring-the-runtime). Check the actual runtime in the preview deployment along with the build log.
 
-Keep server rendering enabled. Next.js revalidates the page every six hours on demand. Each build or regeneration reads every page of the [public GitHub inventory](data/github.ts) without credentials or a separate fetch cache. The loader checks ownership and visibility. The gallery, repository search, public total and structured data share one inventory. If any request fails, the site uses the complete [dated snapshot](data/github.json).
+Keep server rendering enabled. Next.js revalidates the portfolio pages and sitemap every six hours on demand. The loader reads every page of the [public GitHub inventory](data/github.ts) without credentials and checks ownership and visibility. Pages generated in the same process within 30 seconds share the complete result. If any request fails, the site uses the complete [dated snapshot](data/github.json).
 
 The gallery ranks original repositories by stars, then by latest push and name. It includes every starred original and every case study. Projects without a case study link directly to GitHub. The [ProCare graph](data/procare.ts) has its own public inventory and [dated fallback](data/procare.json). Its daily values must match the total shown on the company account. GitHub may include anonymized private activity in that total. Only public repositories are linked.
 
@@ -33,6 +33,16 @@ bun run start
 ```
 
 Before publishing, check the throne scene on High and Ultra. Three.js 0.188.0 is outside the peer range declared by `postprocessing` 6.39.6 (`<0.188.0`).
+
+## Search and social previews
+
+The [site URL](lib/seo.ts) defaults to Vercel’s `VERCEL_PROJECT_PRODUCTION_URL`. To use a custom domain or another host, set `SITE_URL` to the public HTTPS origin at build time and runtime, then rebuild. Use the same origin that serves the site after redirects. A local build without either variable uses `http://localhost:3000`. Vercel previews emit `noindex, nofollow` and keep the production canonical URLs.
+
+The homepage links to [the full career history](app/%28portfolio%29/career/page.tsx), [the project index](app/%28portfolio%29/projects/page.tsx) and each public case study. Normal clicks in the carousel open the quick view. **Full case study** and opening a card in a new tab both lead to `/projects/<slug>`. The standalone pages work without JavaScript. Each project has a share image at `/projects/<slug>/share-image`. Its `topic` appears in the title and image, `description` supplies the search and social summary, and `example` explains a design decision in the full article.
+
+With a production build running locally, run `bun run check:seo` in a second terminal. The [audit](scripts/check-seo.js) follows the sitemap and checks the rendered HTML, internal links, canonical URLs, metadata, structured data, social images, favicon and a missing project. To test a custom origin locally, pass the server address and the expected public origin as arguments. For example, use `bun run check:seo http://localhost:3000 https://example.com` for a build configured with `SITE_URL=https://example.com`.
+
+After deployment, run `bun run check:seo https://example.com` with the real production domain. Submit the public `/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) and inspect the homepage and a case study. Review the profile and breadcrumb markup with the [Rich Results Test](https://search.google.com/test/rich-results).
 
 ## Content updates
 
@@ -69,7 +79,7 @@ The [YouTube refresh](scripts/refresh-youtube.ts) checks the channel ID and hand
 
 ## Controls and rendering
 
-- The intro plays on every full page load and refresh, including links to specific sections. In-page navigation leaves playback alone. Press Escape, scroll or choose **Skip intro** to dismiss it. The system’s reduced-motion preference skips automatic playback. Use **Replay intro** in settings to play it manually.
+- The intro plays on every full homepage load and refresh, including links to specific sections. Career and project pages open directly. In-page navigation leaves playback alone. Press Escape, scroll or choose **Skip intro** to dismiss it. The system’s reduced-motion preference skips automatic playback. Use **Replay intro** in settings to play it manually.
 - The desktop header, side rail and **Open navigation** menu share all eleven sections. **Steam** and **Steam Replay** have separate links in chapter 09. The menu also opens **Public repositories** and the **Laboratory** on phones and desktops.
 - The gear chooses **Auto**, **Low**, **Medium**, **High**, or **Ultra**. The active renderer adapts resolution below that tier’s ceiling. Higher tiers add postprocessing. Reduced motion uses still scenes, and WebGL failure retains the portfolio, DOM domain controls and a CPU field in the lab. Heavy scenes load on demand and stop when not visible. The sound switch starts original synthesized ambience only on request.
 - **Ctrl/Cmd + K** or the terminal icon opens ARORA OS. The first commands are `procare`, `steam`, `replay` and `youtube`. Use `gamer` for the Steam profile, `games` for the searchable library, `repos` for public repositories and `github` for the account. Try `steam Warframe`, `steam 730`, `replay 2024` or `youtube PlasticDash` to focus an individual item. Bare names and years also work. Use the arrow keys and Enter to choose a result or `help` for all commands. The hidden sequence is Up, Up, Down, Down, Left, Right, Left, Right, B, A.
