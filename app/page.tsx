@@ -14,7 +14,7 @@ import { getPortfolio } from '@/data/portfolio'
 import { companyProfile, fetchCompanyProfile } from '@/data/procare'
 import savedCompany from '@/data/procare.json'
 import { CompanyActivity } from '@/components/sections/company-activity'
-import { gaming, replays } from '@/data/gaming'
+import { library, replays } from '@/data/gaming'
 import { GameRecords } from '@/components/sections/game-records'
 import { Channel } from '@/components/sections/channel'
 
@@ -56,17 +56,15 @@ export default async function Page() {
           <Chronicle chapters={chapters} projects={projects} />
           <Arsenal domains={domains} projects={projects} />
           <Creations projects={projects} github={github} />
-          <Monument profile={profile} github={github} snapshot={snapshot}>
-            <CompanyActivity company={company} />
-          </Monument>
+          <Monument profile={profile} github={github} snapshot={snapshot} />
+          <CompanyActivity company={company} role={profile.role} url={profile.employerUrl} />
           <Mind profile={profile} />
-          <Gamer profile={profile}>
-            <GameRecords record={gaming} replays={replays} steam={profile.steam} />
-            <Channel channel={profile.youtube} />
-          </Gamer>
+          <Gamer profile={profile} />
+          <GameRecords library={library} replays={replays} steam={profile.steam} />
+          <Channel channel={profile.youtube} projects={projects} />
           <Portal profile={profile} />
         </main>
-        <Overlays profile={profile} projects={projects} github={github} />
+        <Overlays profile={profile} projects={projects} github={github} games={library.games} replays={replays} />
       </RealmProvider>
     </>
   )
