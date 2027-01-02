@@ -15,12 +15,16 @@
 .preferences, .realm-menu, .shell, .laboratory { padding: clamp(1.4rem, 3.2vw, 2.7rem); }
 .realm-menu nav { display: flex; flex-direction: column; margin-top: 1.55rem; }
 .realm-menu nav a { font-family: var(--display); font-size: 1.18rem; display: flex; gap: 1.25rem; align-items: center; padding-block: clamp(.5rem, 1.1dvh, .95rem); border-top: 1px solid var(--border); }
-.realm-menu nav a:hover { color: var(--light-gold); }
+.realm-menu nav a:is(:hover, [aria-current]) { color: var(--light-gold); }
+.realm-menu nav a[aria-current] :is(span, svg) { color: var(--ember); }
 .realm-menu nav span { color: var(--gold); font: 500 .875rem var(--space),sans-serif; }
 .realm-menu nav svg { margin-left: auto; }
 .realm-menu .steam-nav { border-top: 1px solid var(--border); gap: 1rem; }
 .realm-menu .steam-nav a { border-top: 0; }
 .realm-menu .steam-nav a:last-child { flex: 1; }
+.realm-tools { display: flex; justify-content: space-between; gap: .5rem; padding-top: .55rem; border-top: 1px solid var(--border); }
+.realm-tools button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-size: .95rem; color: var(--copy); }
+.realm-tools button:hover, .realm-tools svg { color: var(--light-gold); }
 .preferences fieldset { margin-block: 2.1rem 1.65rem; }
 .preferences legend { margin-bottom: .8rem; }
 .realm-dialog [data-slot='toggle-group'] { display: flex; flex-wrap: wrap; width: 100%; gap: .38rem; }
@@ -156,6 +160,9 @@
   .case-art .micro { display: none; }
 }
 @media(max-width: 600px) {
+  .realm-menu nav a { font-size: 1.06rem; gap: .85rem; }
+  .realm-menu .steam-nav { gap: .7rem; }
+  .realm-tools button { font-size: .85rem; gap: .35rem; }
   .realm-dialog .dismiss { right: .38rem; top: .63rem; }
   .realm-dialog .dialog-heading { gap: .6rem; }
   .realm-dialog [data-slot='toggle-group-item'] { padding-inline: .4rem; font-size: .875rem; }
