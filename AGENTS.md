@@ -15,3 +15,9 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Portfolio identity
+
+The canonical site is [https://lord.inovext.co.uk/](https://lord.inovext.co.uk/). Keep that origin for canonical links, the sitemap, social previews and structured data in every build.
+
+Sharaf Mansour and Lord Arora are the same person. Preserve both exact names in the homepage title, description and main heading. Use Sharaf Mansour as the person's name and Lord Arora as the alternate name throughout the site.
