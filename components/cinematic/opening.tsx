@@ -130,7 +130,7 @@ export function Opening({ alias }: { alias: string }) {
   }, [alias])
 
   return (
-    <div className="awakening">
+    <div className="awakening" data-nosnippet="">
       <canvas ref={dust} aria-hidden="true" />
       <canvas ref={lens} aria-hidden="true" />
       <p className="eyebrow">From the void, I build.</p>
