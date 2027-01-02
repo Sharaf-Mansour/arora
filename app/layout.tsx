@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { openingScript } from '@/components/cinematic/opening-script'
-import { getProfile } from '@/data/portfolio'
+import { origin } from '@/lib/seo'
 import './globals.css'
 
 const cinzel = localFont({
@@ -13,18 +13,10 @@ const space = localFont({
   variable: '--space', weight: '300 700', display: 'swap',
 })
 
-export async function generateMetadata(): Promise<Metadata> {
-  const p = await getProfile()
-  const title = `${p.alias.toUpperCase()} — ${p.epithet} | ${p.title}`
-  const description = `${p.title}, ${p.role} at ${p.organization}. Explore his work in radiation medicine, software architecture and public GitHub projects.`
-  const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL
-  return {
-    metadataBase: new URL(domain ? `https://${domain}` : 'http://localhost:3000'),
-    title, description, authors: [{ name: p.title }],
-    icons: { icon: '/icon.svg' },
-    openGraph: { type: 'profile', title, description, siteName: 'ARORA', username: p.alias },
-    twitter: { card: 'summary_large_image', title, description },
-  }
+const icon = { url: '/icon', type: 'image/png', sizes: '192x192' }
+export const metadata: Metadata = {
+  metadataBase: new URL(origin),
+  icons: { icon, apple: icon },
 }
 
 export const viewport: Viewport = {
