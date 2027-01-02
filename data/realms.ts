@@ -13,8 +13,18 @@ export const realms = [
 ] as const
 
 export type RealmId = (typeof realms)[number]['id']
-export type Destination = RealmId | 'steam-replay'
-export const mainNav = realms.filter(({ id }) => !['monument', 'mind'].includes(id))
+const steamReplay = { id: 'steam-replay', name: 'Replay', title: 'Steam Replay' } as const
+type DestinationLink = (typeof realms)[number] | typeof steamReplay
+export type Destination = DestinationLink['id']
+
+// Both Steam views belong to the same numbered chapter. Every navigation
+// surface uses these groups, including the individual stops on the side rail.
+export const navigation = realms.map((realm, index) => ({
+  chapter: index + 1,
+  links: realm.id === 'game-records' ? [realm, steamReplay] : [realm],
+}))
+export const destinations = navigation.flatMap<DestinationLink>(({ links }) => links)
+
 export const qualityLevels = ['Auto', 'Low', 'Medium', 'High', 'Ultra'] as const
 export type Quality = (typeof qualityLevels)[number]
 export type Detail = Exclude<Quality, 'Auto'>
