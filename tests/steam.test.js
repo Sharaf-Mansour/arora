@@ -51,6 +51,7 @@ test("the public route never substitutes offline for missing, private or failed 
     request.mockResolvedValueOnce(new Response(profile("in-game", playing)));
     const ok = await GET();
     expect(ok.headers.get("cache-control")).toContain("s-maxage=60");
+    expect(ok.headers.get("x-robots-tag")).toBe("noindex");
     expect((await ok.json()).game).toBe("Game & Co.");
     request.mockResolvedValueOnce(new Response(profile("offline")));
     const status = await (await GET()).json();
