@@ -33,6 +33,7 @@ export function CaseStudy({ projects, slug }: { projects: Project[]; slug: strin
           </div>
         ))}
         <div className="case-links">
+          <a className="script-link" href={project.path}>Full case study <ArrowUpRight size={18} aria-hidden="true" /></a>
           <a className="script-link" href={project.repositoryUrl} target="_blank" rel="noopener noreferrer">
             View repository <ArrowUpRight size={18} aria-hidden="true" />
           </a>
