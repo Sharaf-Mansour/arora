@@ -7,6 +7,7 @@ import { ArrowUpRight, Minus, Plus } from 'lucide-react'
 import { RealmHeading } from './realm-heading'
 import { useRealm } from '@/components/realm-provider'
 import { RealmLink } from '@/components/navigation'
+import { ProjectLink } from '@/components/project-link'
 import type { Chapter, Project } from '@/data/portfolio'
 
 const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
@@ -29,7 +30,7 @@ function ChapterLinks({ links }: { links: Chapter['links'] }) {
 export function Chronicle({ chapters, projects }: { chapters: Chapter[]; projects: Project[] }) {
   const [selected, setSelected] = useState(chapters.length - 1)
   const [expanded, setExpanded] = useState(false)
-  const { open, cue, animate } = useRealm()
+  const { cue, animate } = useRealm()
   const chapter = chapters[selected]
   if (!chapter) return null
   const project = projects.find((p) => p.slug === chapter.project)
@@ -84,9 +85,10 @@ export function Chronicle({ chapters, projects }: { chapters: Chapter[]; project
               {chapter.companyActivity && <RealmLink to="procare" className="script-link">
                 Team contributions <ArrowUpRight size={16} aria-hidden="true" />
               </RealmLink>}
-              {project && <button type="button" className="script-link" onClick={() => open({ project: project.slug })}>
+              {project && <ProjectLink project={project} className="script-link">
                 {project.title} <ArrowUpRight aria-hidden="true" size={16} />
-              </button>}
+              </ProjectLink>}
+              <a href="/career" className="script-link">Full career history <ArrowUpRight size={16} aria-hidden="true" /></a>
             </div>
           </article>
         </div>
