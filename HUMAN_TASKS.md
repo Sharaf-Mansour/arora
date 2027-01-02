@@ -1,5 +1,11 @@
 # ARORA human tasks
 
+## Navigation and intro · January 2, 2027
+
+- [x] Sharaf requested complete navigation and automatic intro playback on refresh. The [agent checklist](AGENT_TASKS.md) tracks implementation and local checks.
+
+No open decisions. Sharaf handles deployment.
+
 ## Search and interactive charts · January 1, 2027
 
 - [x] Sharaf requested further improvements to the portfolio. The [agent checklist](AGENT_TASKS.md) covers the console, YouTube, Steam Replay and the ProCare graph.
