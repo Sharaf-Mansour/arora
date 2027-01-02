@@ -3,7 +3,11 @@ const nextConfig = {
   devIndicators: false,
   turbopack: { root: import.meta.dirname },
   images: {
-    remotePatterns: [new URL('https://i.ytimg.com/vi/*/hqdefault.jpg')],
+    remotePatterns: [
+      new URL('https://i.ytimg.com/vi/*/hqdefault.jpg'),
+      new URL('https://i.ytimg.com/vi/*/maxresdefault.jpg'),
+      new URL('https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/*/capsule_184x69.jpg'),
+    ],
   },
   async headers() {
     return [
