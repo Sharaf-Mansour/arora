@@ -1,8 +1,8 @@
 'use client'
 
 import { useEffect, useState, type ComponentProps } from 'react'
-import { Menu, Settings, Terminal } from 'lucide-react'
-import { mainNav, realms, type Destination, type RealmId } from '@/data/realms'
+import { ArrowUpRight, Menu, Settings, Terminal } from 'lucide-react'
+import { destinations, navigation, ordinal, realms, type Destination, type RealmId } from '@/data/realms'
 import { useRealm } from '@/components/realm-provider'
 
 export function RealmLink({ to, ...props }: { to: Destination } & Omit<ComponentProps<'a'>, 'href'>) {
@@ -16,8 +16,8 @@ export function RealmLink({ to, ...props }: { to: Destination } & Omit<Component
   )
 }
 
-export function Navigation() {
-  const { open, sound, toggleSound, steamReplay } = useRealm()
+export function useNavigationPosition() {
+  const { steamReplay } = useRealm()
   const [active, setActive] = useState<RealmId>('throne')
   const [scrolled, setScrolled] = useState(false)
   useEffect(() => {
@@ -41,22 +41,43 @@ export function Navigation() {
     }
   }, [])
 
+  const current: Destination = active === 'game-records' && steamReplay ? 'steam-replay' : active
+  return { current, scrolled }
+}
+
+export function RealmLinks({ current, numbered = false }: { current: Destination; numbered?: boolean }) {
+  return navigation.map(({ chapter, links }) => {
+    const [realm, alternate] = links
+    const link = (
+      <RealmLink key={realm.id} to={realm.id} aria-current={current === realm.id ? 'location' : undefined}>
+        {numbered && <span>{ordinal(chapter)}</span>}{realm.name}
+        {numbered && !alternate && <ArrowUpRight size={18} aria-hidden="true" />}
+      </RealmLink>
+    )
+    if (!alternate) return link
+    return (
+      <div className="steam-nav" key={realm.id}>
+        {link}
+        <span aria-hidden="true">/</span>
+        <RealmLink to={alternate.id} aria-label={alternate.title} aria-current={current === alternate.id ? 'location' : undefined}>
+          {alternate.name}{numbered && <ArrowUpRight size={18} aria-hidden="true" />}
+        </RealmLink>
+      </div>
+    )
+  })
+}
+
+export function Navigation() {
+  const { open, sound, toggleSound, panel } = useRealm()
+  const { current, scrolled } = useNavigationPosition()
   return (
     <>
       <header className="masthead" data-scrolled={scrolled}>
         <RealmLink to="throne" className="brand font-serif" aria-label="Arora — return to the throne">
-          <span className="brand-mark" aria-hidden="true" />Arora
+          <span className="brand-mark" aria-hidden="true" /><span className="brand-name">Arora</span>
         </RealmLink>
         <nav className="main-nav" aria-label="Primary">
-          {mainNav.map(({ id, name }) => id === 'game-records' ? (
-            <div className="steam-nav" key={id}>
-              <RealmLink to={id} aria-current={active === id && !steamReplay ? 'location' : undefined}>{name}</RealmLink>
-              <span aria-hidden="true">/</span>
-              <RealmLink to="steam-replay" aria-label="Steam Replay" aria-current={active === id && steamReplay ? 'location' : undefined}>Replay</RealmLink>
-            </div>
-          ) : (
-            <RealmLink key={id} to={id} aria-current={active === id ? 'location' : undefined}>{name}</RealmLink>
-          ))}
+          <RealmLinks current={current} />
         </nav>
         <div className="utilities">
           <button type="button" className="sound-switch" onClick={toggleSound} aria-pressed={sound} aria-label={`Sound ${sound ? 'on' : 'off'}`} title="Toggle ambient sound">
@@ -70,14 +91,15 @@ export function Navigation() {
           <button type="button" aria-label="Graphics and sound settings" title="Settings" onClick={() => open('settings')}>
             <Settings aria-hidden="true" size={21} strokeWidth={1.55} />
           </button>
-          <button type="button" aria-label="Open navigation" className="menu-toggle" onClick={() => open('menu')}>
+          <button type="button" aria-label="Open navigation" title="All realms and tools" aria-haspopup="dialog"
+            aria-expanded={panel === 'menu'} className="menu-toggle" onClick={() => open('menu')}>
             <Menu aria-hidden="true" size={24} strokeWidth={1.5} />
           </button>
         </div>
       </header>
       <nav className="waypoints" aria-label="All realms">
-        {realms.map(({ id, title }) => (
-          <RealmLink key={id} to={id} aria-label={title} aria-current={active === id ? 'location' : undefined}>
+        {destinations.map(({ id, title }) => (
+          <RealmLink key={id} to={id} aria-label={title} aria-current={current === id ? 'location' : undefined}>
             <span>{title}</span><i aria-hidden="true" />
           </RealmLink>
         ))}
