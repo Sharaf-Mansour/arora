@@ -80,6 +80,9 @@ const projects = z
         "Featured projects need a public non-fork in the GitHub snapshot",
       ),
       domain: text,
+      topic: text,
+      description: text,
+      example: z.object({ heading: text, body: text }),
       phase: text,
       overview: text,
       problem: text,
@@ -147,10 +150,15 @@ const domains = z
   .sort(byOrder);
 
 export type Profile = typeof profile;
-export type Project = Portfolio["projects"][number];
+export type Study = Portfolio["projects"][number];
+export type Project = Omit<Study, "example" | "topic" | "description">;
 export type Chapter = (typeof chapters)[number];
 export type Domain = (typeof domains)[number];
 export type Portfolio = Awaited<ReturnType<typeof getPortfolio>>;
+
+export function projectParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
 
 export async function getProfile() {
   return profile;
@@ -168,7 +176,7 @@ export async function getPortfolio(request = fetch) {
     const related = project.link?.startsWith(profile.github + "/");
     const link = related && !github.repositories.some(repo => project.link === `${profile.github}/${repo.name}`)
       ? undefined : project.link;
-    return [{ ...project, repositoryUrl, link, stars: repo.stars, archived: repo.archived }];
+    return [{ ...project, path: `/projects/${project.slug}`, repositoryUrl, link, stars: repo.stars, archived: repo.archived }];
   });
   return {
     profile,
