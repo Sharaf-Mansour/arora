@@ -39,12 +39,12 @@ test('the numbered menu highlights exactly the selected link, including Steam Re
   }
 })
 
-function loadDocument(hash, reduced = false) {
+function loadDocument(hash, reduced = false, pathname = '/') {
   const dataset = {}
   let release
   runInNewContext(openingScript, {
     document: { documentElement: { dataset }, cookie: 'arora_seen=1' },
-    location: { hash },
+    location: { hash, pathname },
     matchMedia: query => ({ matches: reduced && query === '(prefers-reduced-motion: reduce)' }),
     performance: { now: () => 42 },
     setTimeout: callback => { release = callback },
@@ -52,10 +52,16 @@ function loadDocument(hash, reduced = false) {
   return { dataset, release }
 }
 
-test('every full load plays the intro, even on a bookmarked section with a previous visit cookie', () => {
+test('every homepage load plays the intro, even on a bookmarked section with a previous visit cookie', () => {
   for (const hash of ['', ...expected]) {
     expect(loadDocument(hash).dataset.intro).toBe('42')
     expect(loadDocument(hash, true).dataset.intro).toBeUndefined()
+  }
+})
+
+test('direct links to career, projects and case studies start with the content visible', () => {
+  for (const path of ['/career', '/projects', '/projects/arora']) {
+    expect(loadDocument('', false, path).dataset.intro).toBeUndefined()
   }
 })
 
