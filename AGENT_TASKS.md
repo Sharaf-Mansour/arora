@@ -1,5 +1,15 @@
 # ARORA agent tasks
 
+## Navigation and intro · January 2, 2027
+
+- [x] Use one [destination list](data/realms.ts) for the header, side rail and numbered menu. Restore Monument and Mind to the header. Give Steam Replay a separate link and active state within chapter 09.
+- [x] Make the full menu available on desktop and mobile. Add shortcuts to Public repositories and Laboratory. Follow all 12 links on each of the three navigation surfaces, check header spacing through 2,048 pixels and open both shortcuts at 320 × 568.
+- [x] Play the [opening](components/cinematic/opening-script.ts) on each full load and refresh. Remove the 30-day cookie check and writer. Align bookmarked sections behind the intro, including YouTube after switching Steam views. Preserve reduced motion, Skip intro, Escape and manual replay.
+- [x] Add [navigation and intro tests](tests/navigation.test.js). All 28 tests passed with 271 assertions. TypeScript and local production build `qMa2Em-MFzyajOyq7wl8i` passed. Check the compiled script on the homepage and all 12 bookmarks with both motion preferences.
+- [x] Verify repeated homepage playback, the YouTube console command and direct refreshes. The homepage, throne artwork and Steam status returned HTTP 200 after clearing the generated compiler cache. The final browser check loaded the throne texture and showed the existing Three.js clock deprecation warning.
+
+The [local preview](http://127.0.0.1:3147/#youtube) is ready. About 152 MiB remained free on the project drive. [Sharaf handles deployment](HUMAN_TASKS.md).
+
 ## Search and interactive charts · January 1, 2027
 
 - [x] Make [ARORA OS](components/terminal/arora-os.tsx) find Steam titles by name or app ID, annual Replays by year and YouTube videos by either title or category. Keep the original playtime rank and avoid duplicate videos.
