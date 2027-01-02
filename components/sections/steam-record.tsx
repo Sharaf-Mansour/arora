@@ -42,7 +42,7 @@ export function SteamStatus() {
   const status = presence ? presence.detail ?? labels[presence.state]
     : presence === null ? 'Status unavailable' : 'Checking…'
   return (
-    <span ref={container} role="status" className="steam-status" data-state={presence?.state}
+    <span ref={container} role="status" className="steam-status" data-nosnippet="" data-state={presence?.state}
       title={presence ? `Checked ${new Date(presence.checkedAt).toLocaleString()}` : undefined}>
       {status}{presence?.game && ` · ${presence.game}`}
     </span>
