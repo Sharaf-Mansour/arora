@@ -9,12 +9,13 @@ import { RealmHeading } from './realm-heading'
 import { useRealm } from '@/components/realm-provider'
 import { GraphicsBoundary } from '@/components/cinematic/graphics-boundary'
 import { useVisible } from '@/hooks/use-visible'
+import { ProjectLink } from '@/components/project-link'
 
 const StarChart = dynamic(() => import('@/components/three/star-chart'), { ssr: false })
 const icons = [Blocks, CodeXml, Server, Database, BrainCircuit, Cloud]
 
 export function Arsenal({ domains, projects }: { domains: Domain[]; projects: Project[] }) {
-  const { open, animate, webgl, loseGraphics, detail, abyss, panel, cue } = useRealm()
+  const { animate, webgl, loseGraphics, detail, abyss, panel, cue } = useRealm()
   const [selected, select] = useState(0)
   const [started, setStarted] = useState(false)
   const holder = useRef<HTMLDivElement>(null)
@@ -29,7 +30,7 @@ export function Arsenal({ domains, projects }: { domains: Domain[]; projects: Pr
   return (
     <section id="arsenal" tabIndex={-1} className="realm arsenal" aria-labelledby="arsenal-title">
       <div className="realm-inner">
-        <RealmHeading id="arsenal" caption="Technical constellations" />
+        <RealmHeading id="arsenal" caption="Engineering skills and tools" />
         <div className="arsenal-layout">
           <div ref={holder} className="star-chart" role="group" aria-label="Select a technical domain">
             <div className="star-rails" aria-hidden="true" />
@@ -60,9 +61,9 @@ export function Arsenal({ domains, projects }: { domains: Domain[]; projects: Pr
                 {domain.projects.map((slug) => {
                   const project = projects.find((p) => p.slug === slug)
                   return project && (
-                    <button type="button" key={slug} onClick={() => open({ project: slug })}>
+                    <ProjectLink key={slug} project={project}>
                       {project.title} <ArrowUpRight size={16} aria-hidden="true" />
-                    </button>
+                    </ProjectLink>
                   )
                 })}
               </div>
