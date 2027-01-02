@@ -1,6 +1,6 @@
 # ARORA — The Architect of Realms
 
-Sharaf Mansour’s cinematic portfolio. Built with Next.js App Router, React, strict TypeScript and Tailwind. The public site needs no accounts, paid API, database, or API keys.
+[Sharaf Mansour (Lord Arora)](https://lord.inovext.co.uk/) shares his career, software projects and open-source work in this cinematic portfolio. Built with Next.js App Router, React, strict TypeScript and Tailwind. The public site needs no accounts, paid API, database, or API keys.
 
 ## Installation and development
 
@@ -36,13 +36,13 @@ Before publishing, check the throne scene on High and Ultra. Three.js 0.188.0 is
 
 ## Search and social previews
 
-The [site URL](lib/seo.ts) defaults to Vercel’s `VERCEL_PROJECT_PRODUCTION_URL`. To use a custom domain or another host, set `SITE_URL` to the public HTTPS origin at build time and runtime, then rebuild. Use the same origin that serves the site after redirects. A local build without either variable uses `http://localhost:3000`. Vercel previews emit `noindex, nofollow` and keep the production canonical URLs.
+[Sharaf Mansour (Lord Arora)](https://lord.inovext.co.uk/) has one [canonical domain](lib/seo.ts) across all builds. The homepage names him both ways in its title, description and main heading. The [structured data](components/structured-data.tsx) uses `https://lord.inovext.co.uk/#person` for the author of every page, with `Sharaf Mansour` as the name and `Lord Arora` as the alternate name. Vercel previews emit `noindex, nofollow` and keep the production canonical URLs.
 
 The homepage links to [the full career history](app/%28portfolio%29/career/page.tsx), [the project index](app/%28portfolio%29/projects/page.tsx) and each public case study. Normal clicks in the carousel open the quick view. **Full case study** and opening a card in a new tab both lead to `/projects/<slug>`. The standalone pages work without JavaScript. Each project has a share image at `/projects/<slug>/share-image`. Its `topic` appears in the title and image, `description` supplies the search and social summary, and `example` explains a design decision in the full article.
 
-With a production build running locally, run `bun run check:seo` in a second terminal. The [audit](scripts/check-seo.js) follows the sitemap and checks the rendered HTML, internal links, canonical URLs, metadata, structured data, social images, favicon and a missing project. To test a custom origin locally, pass the server address and the expected public origin as arguments. For example, use `bun run check:seo http://localhost:3000 https://example.com` for a build configured with `SITE_URL=https://example.com`.
+With a production build running locally, run `bun run check:seo` in a second terminal. Pass the server address if it differs from `http://localhost:3000`. The [audit](scripts/check-seo.js) checks both names, the public domain, rendered HTML, internal links, metadata, structured data, social images, the favicon and a missing project.
 
-After deployment, run `bun run check:seo https://example.com` with the real production domain. Submit the public `/sitemap.xml` in [Google Search Console](https://search.google.com/search-console) and inspect the homepage and a case study. Review the profile and breadcrumb markup with the [Rich Results Test](https://search.google.com/test/rich-results).
+After deployment, run `bun run check:seo https://lord.inovext.co.uk`. In [Google Search Console](https://search.google.com/search-console), submit the [sitemap](https://lord.inovext.co.uk/sitemap.xml) and inspect the homepage and a case study. Check the Performance report for each name separately. Review the profile and breadcrumb markup with the [Rich Results Test](https://search.google.com/test/rich-results).
 
 ## Content updates
 
