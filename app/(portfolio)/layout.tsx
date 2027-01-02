@@ -1,5 +1,6 @@
 import { ArrowUpRight } from 'lucide-react'
 import { getProfile } from '@/data/portfolio'
+import { displayName } from '@/lib/seo'
 import './reading.css'
 
 export default async function PortfolioLayout({ children }: { children: React.ReactNode }) {
@@ -19,7 +20,7 @@ export default async function PortfolioLayout({ children }: { children: React.Re
       </header>
       <main id="content">{children}</main>
       <footer className="reading-bar">
-        <a href="/" className="font-serif">{profile.title}</a>
+        <a href="/" className="font-serif">{displayName(profile)}</a>
         <nav className="micro" aria-label="Professional links">
           <a href={profile.github}>GitHub <ArrowUpRight aria-hidden="true" size={15} /></a>
           <a href={profile.linkedin}>LinkedIn <ArrowUpRight aria-hidden="true" size={15} /></a>
