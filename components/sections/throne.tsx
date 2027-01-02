@@ -31,8 +31,10 @@ export function Throne({ profile }: { profile: Profile }) {
     <section id="throne" tabIndex={-1} className="throne" aria-labelledby="identity">
       <ThroneStage />
       <div className="hero-copy">
-        <p className="hero-name"><span className="name-rule" aria-hidden="true" />{profile.title}</p>
-        <h1 id="identity" className="engraved font-serif">{profile.alias}</h1>
+        <h1 id="identity">
+          <span className="hero-name"><span className="name-rule" aria-hidden="true" />{profile.title}</span>{' '}
+          <span className="hero-alias engraved font-serif">{profile.alias}</span>
+        </h1>
         <p className="hero-epithet font-serif">{profile.epithet}</p>
         <div className="hero-ornament" aria-hidden="true"><i /></div>
         <p className="hero-statement text-pretty">{profile.statement}</p>
