@@ -6,6 +6,7 @@ import type { Profile, Project } from '@/data/portfolio'
 import { findVideos, orderVideos, videoOrders, type VideoOrder } from '@/lib/activity-search'
 import { ordinal } from '@/data/realms'
 import { useRealm } from '@/components/realm-provider'
+import { ProjectLink } from '@/components/project-link'
 import { SceneArt } from '@/components/cinematic/scene-art'
 import { Poster } from './media-art'
 import { RealmHeading } from './realm-heading'
@@ -14,7 +15,7 @@ type ChannelData = Profile['youtube']
 const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' })
 
 export function Channel({ channel, projects }: { channel: ChannelData; projects: Project[] }) {
-  const { cue, open, animate, selection } = useRealm()
+  const { cue, animate, selection } = useRealm()
   const [archive, setArchive] = useState(false)
   const [order, setOrder] = useState<VideoOrder>('Newest')
   const [query, setQuery] = useState('')
@@ -104,10 +105,9 @@ export function Channel({ channel, projects }: { channel: ChannelData; projects:
                   Watch on YouTube <ArrowUpRight size={17} aria-hidden="true" />
                 </a>
                 {project && (
-                  <button type="button" className="script-link" aria-label={`Open ${project.title} project`}
-                    aria-haspopup="dialog" onClick={() => open({ project: project.slug })}>
+                  <ProjectLink project={project} className="script-link" aria-label={`Open ${project.title} project`}>
                     <CodeXml size={18} aria-hidden="true" /> Case study
-                  </button>
+                  </ProjectLink>
                 )}
               </div>
             </div>
