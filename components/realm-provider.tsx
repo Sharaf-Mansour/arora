@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { MotionConfig } from 'motion/react'
-import type { Destination, Detail, Quality } from '@/data/realms'
+import { destinations, type Destination, type Detail, type Quality } from '@/data/realms'
 import type { ActivityTarget } from '@/lib/activity-search'
 import { useDirector } from '@/hooks/use-director'
 import { Soundscape, type Cue } from '@/lib/soundscape'
@@ -56,7 +56,7 @@ export function RealmProvider({ children }: { children: ReactNode }) {
   const timeout = useRef<number>(0)
   const scroller = useDirector(animate)
 
-  // Both Steam views share a section and a waypoint. Preserve the chosen
+  // Both Steam views share a section. Preserve the chosen
   // view while scrolling elsewhere, including when using browser history.
   const syncSteam = useCallback((hash: string) => {
     if (hash === '#game-records') setSteamReplay(false)
@@ -65,8 +65,21 @@ export function RealmProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const sync = () => syncSteam(location.hash)
     sync()
+    // A reload may restore a stale pixel offset, for example if the previous
+    // Steam view changed the height above YouTube. Align the bookmarked section
+    // behind the opening, leaving normal scrolling and history alone afterward.
+    const intro = document.documentElement.dataset.intro
+    const bookmark = intro && destinations.find(({ id }) => location.hash === '#' + id)
+    const frame = bookmark && requestAnimationFrame(() => {
+      if (document.documentElement.dataset.intro === intro && location.hash === '#' + bookmark.id) {
+        document.getElementById(bookmark.id)?.scrollIntoView({ behavior: 'instant' })
+      }
+    })
     window.addEventListener('hashchange', sync)
-    return () => window.removeEventListener('hashchange', sync)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('hashchange', sync)
+    }
   }, [syncSteam])
 
   useEffect(() => {
