@@ -7,6 +7,7 @@
     "dev": "bun run --bun next dev",
     "build": "bun run --bun next build",
     "start": "bun run --bun next start",
+    "check:seo": "bun scripts/check-seo.js",
     "refresh:github": "bun scripts/refresh-github.ts",
     "refresh:procare": "bun scripts/refresh-procare.ts",
     "refresh:library": "bun scripts/refresh-library.ts",
