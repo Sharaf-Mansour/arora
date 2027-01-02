@@ -7,10 +7,6 @@
 .realm-heading .eyebrow i { width: 3.2rem; height: 1px; background: var(--imperial); }
 .realm-heading .engraved { font-size: clamp(2.8rem, 5.2vw, 6rem); letter-spacing: -.045em; margin: 1.1rem 0 0 -.04em; }
 .prose-copy { font-size: clamp(1rem,1.22vw,1.25rem); line-height: 1.58; color: var(--copy); max-width: 55ch; text-wrap: pretty; }
-.script-link { display: inline-flex; align-items: center; min-height: 40px; gap: .7rem; color: var(--light-gold); font-size: .875rem; line-height: 1.4; font-weight: 500; letter-spacing: .11em; text-transform: uppercase; transition: color .25s; }
-.script-link:hover { color: var(--foreground); }
-.script-link svg { transition: translate .25s; }
-.script-link:hover svg { translate: 2px -2px; }
 
 .record-landscape { position: absolute; z-index: -1; inset: 0 0 0 18%; overflow: hidden; }
 .chapter-camera { position: absolute; inset: 0; }
@@ -38,9 +34,6 @@
 .record-role span::before { content: ' / '; margin-inline: .8rem; color: var(--muted-foreground); }
 .record .prose-copy { margin-top: 1rem; }
 .record-actions { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-top: 1rem; }
-.chapter-links { display: flex; flex-wrap: wrap; gap: .4rem 1.5rem; margin-top: 1rem; }
-.chapter-links li:has(span) { flex-basis: 100%; display: grid; grid-template-columns: 9rem 1fr; align-items: center; }
-.chapter-links span { font-size: .96rem; line-height: 1.45; color: var(--copy); }
 
 .arsenal { background: linear-gradient(var(--background),var(--obsidian),var(--background)); color: var(--foreground); }
 .arsenal-layout { display: grid; grid-template-columns: 1.18fr .82fr; align-items: center; gap: 7vw; margin-top: 2rem; }
@@ -58,13 +51,11 @@
 .star-node[aria-pressed='true'] span, .talent-tree button[aria-pressed='true'] span { color: var(--light-gold); }
 .domain-record { min-height: 27.5rem; }
 .domain-record h3 { font-size: clamp(1.75rem, 2.6vw, 3rem); }
-.tools { display: flex; flex-wrap: wrap; gap: .66rem 1.3rem; margin-block: 1.75rem 2rem; color: var(--copy); }
-.tools li { display: flex; align-items: center; gap: .7rem; font-size: clamp(1rem,1.22vw,1.2rem); }
-.tools li::before { display: inline-block; content: ''; width: 5px; height: 5px; background: var(--flare); rotate: 45deg; }
+
 .domain-projects { border-top: 1px solid var(--border); padding-top: 1.45rem; }
 .domain-projects .micro { margin-bottom: .65rem; }
-.domain-projects button { display: flex; gap: .8rem; min-height: 38px; align-items: center; color: var(--light-gold); text-align: left; }
-.domain-projects button:hover { color: var(--foreground); }
+.domain-projects a { display: flex; width: fit-content; gap: .8rem; min-height: 38px; align-items: center; color: var(--light-gold); text-align: left; }
+.domain-projects a:hover { color: var(--foreground); }
 
 .creation-top, .gallery-controls { display: flex; justify-content: space-between; align-items: end; }
 .gallery-controls { align-items: center; gap: .8rem; }
@@ -91,8 +82,8 @@
 .project-title { font-size: clamp(1.45rem, 2.3vw, 2.65rem); font-weight: 530; line-height: 1.12; letter-spacing: -.01em; text-wrap: balance; }
 .door-label .script-link { margin-top: .4rem; }
 .door :is(button, a):hover .script-link { color: var(--foreground); }
-.browse-repos { text-align: center; margin-top: 1.75rem; }
-.browse-repos button { border-bottom: 1px solid var(--gold); }
+.browse-repos { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem 2rem; margin-top: 1.75rem; }
+.browse-repos .script-link { border-bottom: 1px solid var(--gold); }
 
 .monument { background: linear-gradient(to bottom,var(--background), var(--obsidian) 70%,var(--background)); color: var(--foreground); }
 .monument::before { content: ''; position: absolute; inset: 0; background: url('/realms/metal.webp') center/580px auto; opacity: .065; z-index: -1; mix-blend-mode: overlay; }
@@ -211,9 +202,7 @@
   .contact-links { gap: .3rem 1.3rem; }
 }
 @media (max-width: 679px) {
-  .chapter-links li:has(span) { display: block; }
-  .chapter-links span { display: block; }
-  .browse-repos button { font-size: .8rem; letter-spacing: .05em; }
+  .browse-repos .script-link { font-size: .8rem; letter-spacing: .05em; }
   .creation-top { flex-direction: column; gap: 1.5rem; align-items: start; }
   .gallery-controls { width: 100%; }
   .creation-top .gallery-controls .micro { flex: 1; }
